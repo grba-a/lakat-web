@@ -1,4 +1,4 @@
-// „Dodaj u kalendar“ (Petar w15): događaj 1. 12. 2026. u 12:00 po Zagrebu, s podsjetnikom dan prije i u podne.
+// „Dodaj u kalendar“ (Petar w15): događaj 1. 12. 2026. u 9:00 po Zagrebu, s podsjetnikom dan prije i u 9:00.
 export function GET(request) {
   const url = new URL("/", request.url).toString();
   const ics = [
@@ -9,15 +9,15 @@ export function GET(request) {
     "BEGIN:VEVENT",
     "UID:lakat-lansiranje-2026-12-01@lakat-web",
     "DTSTAMP:20261004T120000Z",
-    "DTSTART:20261201T110000Z",
-    "DTEND:20261201T113000Z",
+    "DTSTART:20261201T080000Z",
+    "DTEND:20261201T083000Z",
     "SUMMARY:LAKAT. Šank se otvara",
     `DESCRIPTION:LAKAT izlazi na iPhoneu. ${url}`,
     `URL:${url}`,
     "BEGIN:VALARM",
     "TRIGGER:-P1D",
     "ACTION:DISPLAY",
-    "DESCRIPTION:Sutra u podne LAKAT.",
+    "DESCRIPTION:Sutra u 9 LAKAT.",
     "END:VALARM",
     "BEGIN:VALARM",
     "TRIGGER:PT0M",

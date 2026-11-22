@@ -23,7 +23,7 @@ export async function GET(request) {
         <div style={{ width: 860, display: "flex", flexDirection: "column", background: "#F3F1EA", borderRadius: 40, color: "#111", transform: "rotate(-3deg)" }}>
           <div style={{ display: "flex", flexDirection: "column", padding: "64px 64px 40px", borderBottom: "6px dashed #bbb" }}>
             <div style={{ display: "flex", fontSize: 40, letterSpacing: 6 }}>LAKAT. · ULAZ NA ŠANK</div>
-            <div style={{ display: "flex", fontSize: 150, lineHeight: 1, marginTop: 30 }}>1. 12. · 12:00</div>
+            <div style={{ display: "flex", fontSize: 150, lineHeight: 1, marginTop: 30 }}>1. 12. · 9:00</div>
             <div style={{ display: "flex", fontSize: 74, marginTop: 24 }}>{name}</div>
             {mjesto && <div style={{ display: "flex", fontSize: 48, color: "#555", marginTop: 8 }}>{mjesto}</div>}
           </div>

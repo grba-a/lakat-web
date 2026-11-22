@@ -5,7 +5,7 @@ import { isLive } from "@/lib/launch";
 import { jsonLd } from "@/lib/seo";
 
 // Svaku minutu svjež HTML, da prvi prikaz timera i prelazak na store gumbe
-// u podne 1. 12. ne čekaju novi deploy.
+// 1. 12. u 9:00 ne čekaju novi deploy.
 export const revalidate = 60;
 
 export default function Page() {

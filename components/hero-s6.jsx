@@ -12,7 +12,7 @@ export function HeroS6({ live = false }) {
     <section className="relative isolate">
       <h1 className="sr-only">
         LAKAT je aplikacija za druženje s ekipom.{" "}
-        <span>{live ? "Sad je vani." : "Stiže 1. 12. u podne."}</span>
+        <span>{live ? "Sad je vani." : "Stiže 1. 12. u 9 ujutro."}</span>
       </h1>
       <S6Scroll live={live} preorder={!live && isPreorder()} initial={remaining()}>
         <header className="absolute inset-x-0 top-0 z-20 mx-auto flex max-w-6xl items-center justify-between px-5 pt-[max(14px,env(safe-area-inset-top))] pb-2">

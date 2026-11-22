@@ -39,7 +39,7 @@ export function Hero({ live = false }) {
         <div className="intro-1 grid justify-items-center md:col-start-1 md:row-start-1 md:self-end md:justify-items-start">
           <h1 className="sr-only">
             LAKAT je aplikacija za druženje s ekipom.{" "}
-            <span className="text-fg">{live ? "Sad je vani." : "Stiže 1. 12. u podne."}</span>
+            <span className="text-fg">{live ? "Sad je vani." : "Stiže 1. 12. u 9 ujutro."}</span>
           </h1>
           <p className="font-display text-[clamp(48px,14vw,62px)] leading-[0.93] uppercase text-balance md:text-[clamp(64px,7.4vw,112px)]">
             {live ? (

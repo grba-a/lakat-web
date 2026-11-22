@@ -337,7 +337,7 @@ export function Waitlist({ prefix = "", android: androidLive = false, firstRef, 
       </p>
       <p className="text-[15px] text-soft text-pretty">
         {status === "already"
-          ? "Taj mail je već potvrđen. Vidimo se 1. 12. u podne."
+          ? "Taj mail je već potvrđen. Vidimo se 1. 12."
           : `Poslao sam potvrdu na ${poslano?.email}. Klikni link u mailu${poslano?.ime ? ` i @${poslano.ime} je tvoje` : " i na listi si"}.${android ? " Javim ti kad Android stigne." : ""}`}
       </p>
       {status === "ok" && (

@@ -19,8 +19,8 @@ function line(d, n) {
         : d > 1
           ? [`Još ${d} ${dana(d)}. Ne planiraj ništa za 1. 12.`, "Skoro. Napuni mobitel."]
           : d === 1
-            ? ["Sutra u podne. Spavaj, trebat će ti snage."]
-            : ["Danas u podne. Drži mobitel napunjen."];
+            ? ["Sutra u 9. Spavaj, trebat će ti snage."]
+            : ["Danas u 9. Drži mobitel napunjen."];
   return lines[n % lines.length];
 }
 

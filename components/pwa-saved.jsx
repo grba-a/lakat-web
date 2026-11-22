@@ -59,7 +59,7 @@ export function PwaSaved({ live = false }) {
             ))}
           </div>
         )}
-        <p className="text-[15px] text-muted">{live ? "Prijavi se istim podacima." : "1. 12. u podne. Prijavi se istim podacima."}</p>
+        <p className="text-[15px] text-muted">{live ? "Prijavi se istim podacima." : "1. 12. u 9 ujutro. Prijavi se istim podacima."}</p>
         <button
           type="button"
           onClick={() => {

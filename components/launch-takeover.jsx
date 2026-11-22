@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { LAUNCH, storeLink } from "@/lib/launch";
 import { play } from "@/lib/sfx";
 
-// Podne 1. 12. (Petar q3/w04): zadnjih 60 minuta timer preuzme ekran, a u 12:00 se digne
+// 1. 12. u 9:00 (Petar q3/w04; s podneva pomaknuto 22. 11.): zadnjih 60 minuta timer preuzme ekran, a u nuli se digne
 // metalna roleta šanka. `?roleta=demo` pokaže isto s odbrojavanjem od 8 sekundi.
 function pad(n) {
   return String(n).padStart(2, "0");

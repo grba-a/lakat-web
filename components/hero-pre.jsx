@@ -58,7 +58,7 @@ export function HeroPre() {
             Ima li koga<span className="text-accent">?</span>
           </h1>
           <p className="max-w-[32ch] text-[17px] leading-relaxed text-soft text-pretty md:text-[19px]">
-            LAKAT ti javi tko je vani. Stiže 1.{"\u00a0"}12. u{"\u00a0"}podne.
+            LAKAT ti javi tko je vani. Stiže 1.{"\u00a0"}12. u{"\u00a0"}9{"\u00a0"}ujutro.
           </p>
           <p className="font-mono text-[11px] tracking-[0.16em] text-accent uppercase">Prednarudžba · iPhone · besplatno</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">

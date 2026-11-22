@@ -17,7 +17,7 @@ const archivo = Archivo({
 });
 
 // Računa se pri svakom renderu (početna se osvježava svaku minutu), ne pri učitavanju modula:
-// u podne 1. 12. naslov, opis i Smart App Banner prelaze sami (lansiranje-seo, metapodaci-lansiranje).
+// 1. 12. u 9:00 naslov, opis i Smart App Banner prelaze sami (lansiranje-seo, metapodaci-lansiranje).
 // Banner traži App Store link u envu, a NEXT_PUBLIC_ varijabla stiže tek s novim deployem.
 export function generateMetadata() {
   const live = isLive();

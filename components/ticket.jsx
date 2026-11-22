@@ -31,7 +31,7 @@ export function Ticket({ refKod, ime, mjesto, doveo }) {
       <div className="grid rotate-[-2deg] grid-cols-[1fr_84px] overflow-hidden rounded-2xl bg-[#f3f1ea] text-[#111] shadow-[0_24px_50px_-20px_rgb(0_0_0/0.8)]">
         <div className="grid gap-1 border-r-2 border-dashed border-[#bbb] p-5">
           <span className="font-mono text-[10px] tracking-[0.14em]">LAKAT. · ULAZ NA ŠANK</span>
-          <b className="font-display text-[34px] leading-none font-normal">1. 12. · 12:00</b>
+          <b className="font-display text-[34px] leading-none font-normal">1. 12. · 9:00</b>
           <span className="font-display text-[22px] leading-tight">{ime ? `@${ime}` : "Pajdaš"}</span>
           {mjesto && <span className="text-[13px] text-[#555]">{mjesto}</span>}
         </div>
