@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { KriglaSays } from "@/components/brand";
-import { FEATURES, JOS, TURA_11 } from "@/lib/features";
+import { FEATURES, JOS } from "@/lib/features";
 import { LAKAT_11, isLive, isPreorder } from "@/lib/launch";
 import { mrvice } from "@/lib/jsonld";
 import { KAD, MREZE, ODLOMAK, kadSad } from "@/lib/opis";
@@ -21,6 +21,18 @@ const POZE = [
   ["plese", "Krigla pleše"],
   ["slavi", "Krigla slavi"],
   ["duh", "Krigla kao duh"],
+];
+
+// Slike s App Storea za 1.1 (lakat-appstore-video/slike/out-2211, m-1..7, 1320×2868). Naslovi su s istih slika.
+// Crtaju se kad je 1.1 upaljen; do tada ostaju stari ekrani iz simulatora (web-1-12).
+const SLIKE = [
+  ["Sad ili nikad", "Zazvoni svima odjednom. Dvije minute."],
+  ["Nazdravi", "Krigla umjesto lajka."],
+  ["Tko je vani?", "Pajdaši na karti. Uživo, ne jučer."],
+  ["Osam igara", "Igra dana, jedan pokušaj za sve."],
+  ["Prvak igre", "Rekord vidi cijeli LAKAT."],
+  ["Zovi narod", "Mjesto i vrijeme. Pajdaši kažu Stižem."],
+  ["Krigla te zeza", "Pajdaš koji nikad ne šuti."],
 ];
 
 export const revalidate = 3600;
@@ -58,8 +70,28 @@ export default function Press() {
 
       <section className="grid gap-5">
         <h2 className="font-display text-[34px] leading-none uppercase">Funkcije</h2>
+        {LAKAT_11 ? (
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {SLIKE.map(([naslov, red], i) => (
+            <a key={naslov} href={`/img/appstore/lakat-${i + 1}.webp`} download className="grid content-start gap-2 rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-[#3f3f46]">
+              <img
+                src={`/img/appstore/lakat-${i + 1}-400.webp`}
+                srcSet={`/img/appstore/lakat-${i + 1}-400.webp 400w, /img/appstore/lakat-${i + 1}-800.webp 800w`}
+                sizes="(min-width: 768px) 240px, calc((100vw - 64px) / 2)"
+                alt={`LAKAT na App Storeu: ${naslov} ${red}`}
+                width={400}
+                height={869}
+                loading="lazy"
+                className="aspect-[1320/2868] w-full rounded-xl object-cover"
+              />
+              <b className="font-display text-[20px] leading-none font-normal uppercase">{naslov}</b>
+              <span className="text-[13px] text-muted">{red} WebP 1320 px.</span>
+            </a>
+          ))}
+        </div>
+        ) : (
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          {[...FEATURES, ...(LAKAT_11 ? TURA_11 : []), ...JOS].filter((f) => f.scr).map((f) => (
+          {[...FEATURES, ...JOS].filter((f) => f.scr).map((f) => (
             <a key={f.id} href={`/img/scr-${f.id}.webp`} download className="grid content-start gap-2 rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-[#3f3f46]">
               <img src={`/img/scr-${f.id}.webp`} alt={f.alt} width={640} height={1317} loading="lazy" className="aspect-[9/16] w-full rounded-xl object-cover object-top" />
               <b className="font-display text-[20px] leading-none font-normal uppercase">{f.name}</b>
@@ -67,6 +99,7 @@ export default function Press() {
             </a>
           ))}
         </div>
+        )}
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">

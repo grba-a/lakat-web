@@ -1,7 +1,7 @@
 import { JOS_11 } from "@/lib/features";
 import { Punct } from "./brand";
 
-// „Još u 1.1“ (Petar 5. 11., kartica „jos11“): jedna mirna traka ispod ture sa šest ostalih novosti iz 1.1,
+// „Još u 1.1“ (Petar 5. 11., kartica „jos11“): jedna mirna traka ispod ture s ostalim novostima iz 1.1,
 // svaka u jednom retku. Crta se samo kad je 1.1 upaljen (home.jsx). Ekrani su iz simulatora s DEV testnim podacima.
 const EKRANI = [
   ["globus", "LAKAT 1.1, karta odzumirana do globusa", "-rotate-[5deg] translate-y-3"],
