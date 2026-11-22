@@ -5,6 +5,8 @@ import Link from "next/link";
 // Petrov izbor (artifact pravno/, 3.10.2026.): kratki sažetak u LAKAT tonu na
 // vrhu, ispod formalni tekst. Statično, bez client JS-a, javno (proxy.js).
 
+// TODO Petar (web-1-12): voditelj je fizička osoba. Kad LAKAT pređe na obrt ili d.o.o., ovdje idu naziv, sjedište
+// i OIB/MBS (ne izmišljati), i to mijenja verziju obje stranice.
 export const VODITELJ = {
   ime: "Petar Grbić",
   adresa: "Rivjera 10, Mlini, Hrvatska",

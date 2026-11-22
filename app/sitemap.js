@@ -6,8 +6,8 @@ const IZMJENA = {
   "": "2026-10-15",
   "/sto-je-lakat": "2026-10-15",
   "/press": "2026-10-15",
-  "/privatnost": "2026-10-15",
-  "/uvjeti": "2026-10-05",
+  "/privatnost": "2026-11-22",
+  "/uvjeti": "2026-11-22",
 };
 
 export default function sitemap() {

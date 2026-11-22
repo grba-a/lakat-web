@@ -10,11 +10,13 @@ export const metadata = stranica({
 // GDPR čl. 13 + Apple 5.1.1(i). Činjenice su iz koda (inventura 3.10.2026.):
 // kad se promijeni tko dobiva podatke, mijenja se i ovo. Tekst pregledavaju
 // Petar i Claude (artifact pravno/), ne pravnik.
+// v9 (web-1-12, 22. 11.): provjereno uz lakat-ios HEAD i lakat-pwa popis-18-11. Web app i web push više ne postoje,
+// ekipe su u appu isključene (Znacajke.ekipe = false), AI roast maknut, AI filter ugašen (AIFilter.ukljucen = false).
 export default function PrivatnostPage() {
   return (
     <PravnaStranica
       naslov="Pravila privatnosti"
-      verzija="Verzija 8 · studeni 2026. (pretraga po početku usernamea)"
+      verzija="Verzija 9 · studeni 2026. (iOS 1.1: Google prijava, osobna i QR, priča, zvono na zaključanom ekranu)"
       sazetak={[
         "Tvoje runde, slike i lokaciju vide samo tvoji prihvaćeni pajdaši. Iznimka je runda koju sam staviš „Javno u blizini”.",
         "Ne prodajemo ti podatke. Nema reklama, nema praćenja po drugim appovima.",
@@ -39,11 +41,15 @@ export default function PrivatnostPage() {
               računa (čl. 6. st. 1. t. b GDPR-a, izvršenje ugovora). Pri registraciji te pitamo i kako si čuo za LAKAT;
               odgovor služi samo da znamo što radi (t. f). Ako se prijaviš s Appleom, Apple nam da oznaku tvog Apple
               računa i e-mail (može biti Appleova skrivena adresa), a ime samo ako ga sam podijeliš. Čuvamo i Appleov
-              token za tu prijavu, samo da je pri brisanju računa opozovemo.
+              token za tu prijavu, samo da je pri brisanju računa opozovemo. Ako se prijaviš s Googleom, Google nam da
+              oznaku tvog Google računa, e-mail, ime i adresu profilne slike s Googlea; ime koristimo samo da ga ne
+              upisuješ opet.
+              {/* TODO Petar: Supabase uz Google identitet sprema cijeli sadržaj Googleova tokena (i adresu slike); provjeri da ga ništa drugo ne čita. */}
             </>,
             <>
               <b>Runde</b>: fotke i video koje snimiš, tekst i naljepnice na njima, piće koje odabereš, vrijeme i
-              lokacija na kojoj je runda objavljena. To je sama svrha appa (t. b).
+              lokacija na kojoj je runda objavljena. Ako prihvatiš predloženi kafić, uz rundu spremamo samo Appleovu
+              oznaku tog mjesta; ime kafića app čita uživo s Apple karte. To je sama svrha appa (t. b).
             </>,
             <>
               <b>„Vani sam”</b>: dok je upaljen i ako na to pristaneš, tvoja zadnja lokacija i vrijeme kad je
@@ -64,7 +70,7 @@ export default function PrivatnostPage() {
             </>,
             <>
               <b>Druženje</b>: pajdaši, zahtjevi, komentari, reakcije, pozivi na laktanje (i „Stižem za 10/20/30”),
-              ekipe, aura i rezultati igara (t. b).
+              aura, rang, Magistrala i rezultati igara (t. b).
             </>,
             <>
               <b>Pogledi pina</b>: kad pajdaš otvori tvoj pin na karti, bilježimo tko je gledao i kad, jednom po danu.
@@ -78,6 +84,16 @@ export default function PrivatnostPage() {
               u bodove (t. b).
             </>,
             <>
+              <b>Osobna i QR</b>: tvoja LAKAT osobna pokazuje username, profilnu, pozivni kod i nekoliko brojki s
+              profila. Kad skeniraš pajdaševu osobnu, kamera samo pročita QR kod na mobitelu: ništa se ne snima ni
+              ne šalje. Pajdaši postajete tek kad stisneš „Postani pajdaš” (t. b).
+            </>,
+            <>
+              <b>Priča i spremanje slike</b>: priču za Instagram i spremanje u galeriju app slaže na tvom mobitelu, i
+              samo od tvojih slika. Na Instagram ili drugamo ide tek kad je sam podijeliš, i od tad vrijede pravila te
+              usluge. Nama se pri tome ništa ne šalje (t. b).
+            </>,
+            <>
               <b>Prijave i blokade</b>: tko je koga prijavio ili blokirao, razlog i napomena. Treba za sigurnost
               korisnika i za odgovor na prijavu (čl. 6. st. 1. t. f, legitimni interes).
             </>,
@@ -86,9 +102,17 @@ export default function PrivatnostPage() {
               prijetnji na našem poslužitelju. Tekst se ne šalje nikome drugome (t. f).
             </>,
             <>
-              <b>Obavijesti</b>: ako ih dopustiš na webu, preglednik nam da adresu za slanje obavijesti; na iPhoneu
-              Apple nam da oznaku uređaja (token) za slanje. Spremamo je uz tvoj račun samo za obavijesti. Odvežemo je
-              od računa kad se odjaviš, a brišemo kad obavijesti odbiješ ili obrišeš račun (t. b).
+              <b>Obavijesti</b>: Apple nam da oznaku uređaja (token) za slanje obavijesti na iPhone. Za „Sad ili nikad”
+              na zaključanom ekranu (Live Activity) Apple nam da još jednu oznaku, s kojom poslužitelj u trenutku
+              zvona pokrene i ugasi odbrojavanje. Spremamo ih uz tvoj račun samo za to. Odvežemo ih od računa kad se
+              odjaviš, a brišemo kad obavijesti odbiješ ili obrišeš račun (t. b). Obavijesti preko preglednika više
+              ne šaljemo.
+              {/* TODO Petar: provjeri brišu li se Live Activity tokeni (sad_ili_nikad_la_tokeni) pri odjavi ili samo pri brisanju računa (on delete cascade). */}
+            </>,
+            <>
+              <b>E-mail dobrodošlice</b>: nakon registracije, ako je adresa potvrđena, jednom ti pošaljemo mail
+              dobrodošlice s tvojim usernameom. Šalje ga Brevo (t. f).
+              {/* TODO Petar: pravna osnova (t. b ili t. f) i treba li u mailu link za odjavu. Izvor: lakat-pwa lib/prvi-tjedan.js, app/api/cron/prvi-tjedan. */}
             </>,
             <>
               <b>Web</b>: na laktarenje.com Vercel Analytics broji posjete stranicama, bez kolačića i bez
@@ -106,7 +130,8 @@ export default function PrivatnostPage() {
             "Komentare i reakcije na pajdaševoj rundi vide svi njegovi pajdaši. Zato tvoj komentar, username i profilnu ispod njegove runde mogu vidjeti i ljudi koji nisu tvoji pajdaši.",
             "Javnu rundu („Javno u blizini”, ugašeno dok ga sam ne upališ) 24 sata vide ljudi s LAKTOM u krugu od oko 1 km: fotku, tvoj username i profilnu. Mjesto vide zaokruženo na oko 100 m. Krug se računa iz lokacije koju javi njihov mobitel, pa javnu rundu smatraj javnom. Tko je s tobom u blokadi, ne vidi je.",
             "„Možda poznaješ”: pajdašima tvojih pajdaša možemo te predložiti. Vide tvoj username, profilnu i imena do dvoje vaših zajedničkih pajdaša. Isključiš to u Profilu.",
-            "Ekipa: ime, grb, ligu, broj izlazaka ekipe i kvartove koje drži vide svi s LAKTOM. Tko je u ekipi, vide samo njezini članovi. Oni međusobno vide koliko je tko izlazio, od dana kad je ušao u ekipu, i ekipni Wrapped.",
+            "Tko otvori tvoj pozivni link ili dobije tvoju osobnu, vidi tvoj username i profilnu, i kad nema LAKAT. Runde i lokaciju ne vidi.",
+            "Tjedni rang možeš podijeliti kao priču: na njoj su profilne tri najbolja pajdaša tog tjedna, iste koje u appu već vide svi pajdaši. Kad pajdaš podijeli svoju priču ranga, na njoj može biti i tvoja profilna.",
             "Link saziva koji sam pošalješ pokazuje tko zove, mjesto, vrijeme i koliko ljudi dolazi, bez imena. Nestaje 3 sata nakon početka.",
             "Prvak igre: ako imaš najveći rezultat u nekoj igri u appu, tvoj username, profilnu i taj rezultat vide svi s LAKTOM i mogu ti poslati zahtjev za pajdaša. Runde, lokacija i „Vani sam” i dalje ostaju samo za pajdaše. Tko je s tobom u blokadi, ne vidi te ni kao prvaka.",
             "Username i profilnu vidi svatko tko te traži po usernameu: pretraga u appu pokaže ljude čiji username počinje upisanim slovima, najviše deset odjednom. Ako si u Profilu isključio „Možda poznaješ”, nalazi te samo tko upiše tvoj točan username.",
@@ -125,11 +150,13 @@ export default function PrivatnostPage() {
               iz Singapura, pa se prijenos štiti standardnim ugovornim klauzulama EU-a (čl. 46 GDPR-a).
             </>,
             <>
+              {/* TODO Petar: API (lakat-pwa) je u fra1; lakat-web je bio u iad1 (SAD) dok vercel.json nije dobio regions fra1 (grana web-1-12). Tvrdnja vrijedi tek nakon tog deploya. */}
               <b>Vercel Inc.</b> (SAD): poslužitelj appa i weba, funkcije rade u Frankfurtu. Prijenos u SAD se
               temelji na okviru EU–SAD za privatnost podataka ili standardnim ugovornim klauzulama.
             </>,
             <>
-              <b>Brevo</b> (Francuska): šalje administratoru e-mail o svakoj prijavi (tko, koga, razlog).
+              <b>Brevo</b> (Sendinblue SAS, Francuska): šalje mail dobrodošlice (tvoj e-mail i username) i
+              administratoru e-mail o svakoj prijavi (tko, koga, razlog).
             </>,
             <>
               <b>OpenStreetMap Foundation</b> (Nominatim): iz lokacije runde, zaokružene na oko 100 m, dobivamo ime
@@ -137,8 +164,14 @@ export default function PrivatnostPage() {
             </>,
             <>
               <b>Apple</b>: prijava s Appleom (ako je odabereš) i slanje obavijesti na iPhone. Tekst obavijesti, npr.
-              ime pajdaša ili mjesto saziva, ide preko Appleovih poslužitelja. Karta i traženje kafića oko runde rade
-              kroz Appleove servise na tvom telefonu, po Appleovim pravilima privatnosti.
+              ime pajdaša ili mjesto saziva, ide preko Appleovih poslužitelja, kao i odbrojavanje zvona na zaključanom
+              ekranu. Karta i traženje kafića oko runde rade kroz Appleove servise na tvom telefonu (Apple karte), po
+              Appleovim pravilima privatnosti.
+            </>,
+            <>
+              <b>Google</b>: prijava s Googleom, samo ako je odabereš. Google pri tome obrađuje podatke po svojim
+              pravilima privatnosti.
+              {/* TODO Petar: Google Ireland Ltd. kao pružatelj prijave za korisnike u EU? Provjeri u Google Cloud projektu prije navođenja pravne osobe. */}
             </>,
           ]}
         />
@@ -154,7 +187,6 @@ export default function PrivatnostPage() {
             "Javna runda je javna 24 sata; nakon toga je vide samo pajdaši.",
             "Kad obrišeš račun (Profil → Obriši račun), brišemo profil, runde, fotke, profilnu i sve vezano uz tebe. Kopija fotke može kratko ostati u međuspremniku mreže dok ne istekne.",
             "Kad obrišeš račun prijavljen s Appleom, prijavu opozivamo i kod Applea. Ako Apple tad ne odgovori, token čuvamo i pokušavamo ponovno jednom dnevno, najviše 30 dana, pa ga brišemo.",
-            "Ako si vođa ekipe i obrišeš račun, vodstvo prelazi na člana koji je najdulje u ekipi; ekipa ostaje.",
             `Današnju rundu obrišeš sam: ⋯ na rundi → Obriši rundu (nestaje i slika). Za stariju piši na ${VODITELJ.mail} i obrisat ćemo je.`,
           ]}
         />

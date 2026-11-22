@@ -12,11 +12,13 @@ export const metadata = stranica({
 // Akt o digitalnim uslugama (pravila sadržaja, obrazloženje, žalba). Prihvaća
 // se u appu, korak „Prvo pravila." (supabase-uvjeti1.sql). Tekst pregledavaju
 // Petar i Claude (artifact pravno/, 3.10.2026.), ne pravnik.
+// 1.1 (web-1-12, 22. 11.): samo pojašnjenja (prijava s Appleom/Googleom, dijeljenje van appa).
+// TODO Petar: je li ovo „bitna promjena” (odjeljak 9) koja traži ponovno prihvaćanje u appu? Ako jest, verzija 2 + korak u appu.
 export default function UvjetiPage() {
   return (
     <PravnaStranica
       naslov="Uvjeti korištenja"
-      verzija="Verzija 1 · listopad 2026."
+      verzija="Verzija 1.1 · studeni 2026. (pojašnjenja za iOS 1.1, bez novih obveza)"
       sazetak={[
         "LAKAT je za punoljetne. Ako nisi, doviđenja.",
         "Psuj slobodno. Mržnja, prijetnje, psovanje Boga i vjere, golotinja i tuđe slike bez pristanka ne prolaze. Nula tolerancije.",
@@ -42,7 +44,7 @@ export default function UvjetiPage() {
         <Popis
           stavke={[
             "Moraš imati 18 godina ili više.",
-            "Jedan račun po osobi. Lozinku, ako je imaš, čuvaš ti.",
+            "Jedan račun po osobi. Lozinku, ako je imaš, čuvaš ti. Isto vrijedi za Apple ili Google račun s kojim se prijavljuješ.",
             "Username ne smije vrijeđati, prijetiti ni glumiti nekog drugog.",
           ]}
         />
@@ -88,6 +90,10 @@ export default function UvjetiPage() {
           Ne koristimo ih ni za što drugo i ne prodajemo ih. Pravo prestaje kad sadržaj ili račun obrišeš.
         </p>
         <p>Odgovaraš za ono što objaviš, i za to da ljudi na slici pristaju biti na njoj.</p>
+        <p>
+          Svoju rundu, priču ili osobnu možeš podijeliti i van LAKTA (Instagram, poruke, AirDrop). Tuđe runde se ne
+          dijele. Što podijeliš van appa, vidi publika te usluge i vrijede njezina pravila, a odgovornost za to je tvoja.
+        </p>
       </Odjeljak>
 
       <Odjeljak broj="6" naslov="Alkohol i sigurnost">
