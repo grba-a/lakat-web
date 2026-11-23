@@ -184,7 +184,7 @@ export function WaitlistSection({ live = false }) {
   const naslov = android ? (
     <div className="grid gap-3">
       <H2>Imaš Android?</H2>
-      <p className="max-w-[36ch] text-[17px] leading-snug text-soft text-pretty md:text-[19px]">Android stiže u siječnju 2027. Ostavi mail i javim ti kad stigne.</p>
+      <p className="max-w-[36ch] text-[17px] leading-snug text-soft text-pretty md:text-[19px]">Android stiže kasnije. Ostavi mail i javim ti kad stigne.</p>
     </div>
   ) : (
     <div className="grid gap-3">

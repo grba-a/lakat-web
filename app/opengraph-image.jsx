@@ -40,7 +40,7 @@ export default async function Image() {
             <span style={{ color: "#4ADE80" }}>.</span>
           </div>
           <div style={{ display: "flex", fontSize: 40, color: "#8B8B94", marginTop: 18, textTransform: "uppercase" }}>
-            {live ? "Na iPhoneu · Android u siječnju 2027." : preorder ? "Prednaruči na App Storeu · 1. 12. · iPhone" : "1. 12. u 9 · na iPhoneu · druženje s ekipom"}
+            {live ? "Na iPhoneu · Android stiže kasnije" : preorder ? "Prednaruči na App Storeu · 1. 12. · iPhone" : "1. 12. u 9 · na iPhoneu · druženje s ekipom"}
           </div>
         </div>
       </div>
