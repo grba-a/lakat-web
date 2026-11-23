@@ -2,12 +2,13 @@
 // Ruta ne vraća nikakve podatke, samo koliko je uzbuna aktivno i poslano.
 import { krug, tajnaOk } from "@/lib/uzbune-isporuka";
 import { otkucaj } from "@/lib/cronovi";
+import { adminUkljucen } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 export async function POST(request) {
-  if (!(await tajnaOk(request.headers.get("x-uzbune-tajna")))) return new Response("Not found", { status: 404 });
+  if (!adminUkljucen() || !(await tajnaOk(request.headers.get("x-uzbune-tajna")))) return new Response("Not found", { status: 404 });
   try {
     return Response.json({ ok: true, ...(await krug()) });
   } catch (e) {
