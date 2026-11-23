@@ -12,6 +12,7 @@ import { ZvonoEkran } from "./zvono-ekran";
 const PHONE_W = "clamp(150px, min(64vw, calc((100svh - 360px) / 2.17)), 290px)";
 
 // Slojevi su pozicionirani u postotcima originalnog ekrana (640×1317).
+// Karta, Runda i Igra ostaju na starim ekranima (tura bez 1.1 i /press bez 1.1).
 function Live({ id, on }) {
   if (id === "karta")
     return (
@@ -26,16 +27,22 @@ function Live({ id, on }) {
         ))}
       </>
     );
-  // 1.1: pin s „Vani sam“ diše, a gumb „Stižem“ svijetli (položaji iz scr-vani / scr-stizem).
+  // 1.1: tvoj pin (bijeli rub) diše, a gumb „Stižem“ svijetli. Položaji izmjereni na čistim 1.1 ekranima
+  // (lakat-appstore-video/slike/scr-1911 1-karta i 6-stizem, gornjih 141 px odrezano, 23. 11.).
   if (id === "vani")
     return (
       <>
-        <span className={`vani-ring ${on ? "on" : ""}`} style={{ left: "48.6%", top: "24.6%" }} />
-        <span className={`vani-ring ${on ? "on" : ""}`} style={{ left: "48.6%", top: "24.6%" }} />
+        <span className={`vani-ring ${on ? "on" : ""}`} style={{ left: "49.3%", top: "50.16%" }} />
+        <span className={`vani-ring ${on ? "on" : ""}`} style={{ left: "49.3%", top: "50.16%" }} />
       </>
     );
   if (id === "stizem")
-    return <span className={`absolute rounded-full ${on ? "btn-glow" : ""}`} style={{ left: "54%", top: "30.6%", width: "36.5%", height: "5.2%" }} />;
+    return (
+      <span
+        className={`absolute ${on ? "btn-glow" : ""}`}
+        style={{ left: "54.23%", top: "68.04%", width: "35.24%", height: "5.84%", borderRadius: "calc(var(--w) * 0.022)" }}
+      />
+    );
   if (id === "runda")
     return (
       <img
@@ -61,15 +68,7 @@ function Live({ id, on }) {
         />
       </div>
     );
-  if (id === "krigla")
-    return (
-      <span
-        className={`absolute font-display text-amber transition-[opacity,translate] duration-700 ${on ? "-translate-y-[180%] opacity-0 delay-500" : "translate-y-0 opacity-0"}`}
-        style={{ left: "78%", top: "8%", fontSize: "calc(var(--w) * 0.09)" }}
-      >
-        +5
-      </span>
-    );
+  // Krigla: novi ekran (razgovor s Kriglom, 1.1) nema zadatak s „+5“, pa taj sloj više nema na što sjesti.
   if (id === "igra") return <span className={`absolute rounded-full ${on ? "btn-glow" : ""}`} style={{ left: "11.5%", top: "34.7%", width: "76.8%", height: "6.6%" }} />;
   return null;
 }

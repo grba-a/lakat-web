@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { LAKAT_11 } from "@/lib/launch";
 import { play } from "@/lib/sfx";
 import { Phone, Splash } from "./phone";
 import { SplashPushes } from "./splash-pushes";
@@ -107,7 +108,7 @@ export function TiltPhone({ width, live = false }) {
       <div ref={wrap} onClick={tap} className="will-change-transform select-none">
         <Phone width={width} className="cursor-grab">
           {live ? (
-            <img src="/img/scr-karta.webp" alt="" width={640} height={1317} className="absolute inset-0 h-full w-full object-cover object-top" />
+            <img src={LAKAT_11 ? "/img/scr-vani.webp" : "/img/scr-karta.webp"} alt="" width={640} height={1317} className="absolute inset-0 h-full w-full object-cover object-top" />
           ) : (
             <>
               <div
