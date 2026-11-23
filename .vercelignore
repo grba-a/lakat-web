@@ -3,3 +3,6 @@
 .impeccable
 node_modules
 .next
+.env*
+.claude
+docs/slike-2311
