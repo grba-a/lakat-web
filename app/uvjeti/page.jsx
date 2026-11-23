@@ -13,7 +13,7 @@ export const metadata = stranica({
 // se u appu, korak „Prvo pravila." (supabase-uvjeti1.sql). Tekst pregledavaju
 // Petar i Claude (artifact pravno/, 3.10.2026.), ne pravnik.
 // 1.1 (web-1-12, 22. 11.): samo pojašnjenja (prijava s Appleom/Googleom, dijeljenje van appa).
-// TODO Petar: je li ovo „bitna promjena” (odjeljak 9) koja traži ponovno prihvaćanje u appu? Ako jest, verzija 2 + korak u appu.
+// Nije bitna promjena (Petar 23. 11., q-uvjeti): bez ponovnog prihvaćanja, app i dalje traži Uvjeti.verzija = "1".
 export default function UvjetiPage() {
   return (
     <PravnaStranica

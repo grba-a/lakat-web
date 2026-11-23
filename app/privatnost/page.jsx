@@ -44,7 +44,6 @@ export default function PrivatnostPage() {
               token za tu prijavu, samo da je pri brisanju računa opozovemo. Ako se prijaviš s Googleom, Google nam da
               oznaku tvog Google računa, e-mail, ime i adresu profilne slike s Googlea; ime koristimo samo da ga ne
               upisuješ opet.
-              {/* TODO Petar: Supabase uz Google identitet sprema cijeli sadržaj Googleova tokena (i adresu slike); provjeri da ga ništa drugo ne čita. */}
             </>,
             <>
               <b>Runde</b>: fotke i video koje snimiš, tekst i naljepnice na njima, piće koje odabereš, vrijeme i
@@ -107,12 +106,10 @@ export default function PrivatnostPage() {
               zvona pokrene i ugasi odbrojavanje. Spremamo ih uz tvoj račun samo za to. Odvežemo ih od računa kad se
               odjaviš, a brišemo kad obavijesti odbiješ ili obrišeš račun (t. b). Obavijesti preko preglednika više
               ne šaljemo.
-              {/* TODO Petar: provjeri brišu li se Live Activity tokeni (sad_ili_nikad_la_tokeni) pri odjavi ili samo pri brisanju računa (on delete cascade). */}
             </>,
             <>
               <b>E-mail dobrodošlice</b>: nakon registracije, ako je adresa potvrđena, jednom ti pošaljemo mail
-              dobrodošlice s tvojim usernameom. Šalje ga Brevo (t. f).
-              {/* TODO Petar: pravna osnova (t. b ili t. f) i treba li u mailu link za odjavu. Izvor: lakat-pwa lib/prvi-tjedan.js, app/api/cron/prvi-tjedan. */}
+              dobrodošlice s tvojim usernameom. Šalje ga Brevo (t. f). U mailu je link za odjavu; kad se odjaviš, više ti ne šaljemo mailove.
             </>,
             <>
               <b>Web</b>: na laktarenje.com Vercel Analytics broji posjete stranicama, bez kolačića i bez
@@ -150,7 +147,6 @@ export default function PrivatnostPage() {
               iz Singapura, pa se prijenos štiti standardnim ugovornim klauzulama EU-a (čl. 46 GDPR-a).
             </>,
             <>
-              {/* TODO Petar: API (lakat-pwa) je u fra1; lakat-web je bio u iad1 (SAD) dok vercel.json nije dobio regions fra1 (grana web-1-12). Tvrdnja vrijedi tek nakon tog deploya. */}
               <b>Vercel Inc.</b> (SAD): poslužitelj appa i weba, funkcije rade u Frankfurtu. Prijenos u SAD se
               temelji na okviru EU–SAD za privatnost podataka ili standardnim ugovornim klauzulama.
             </>,
@@ -171,7 +167,6 @@ export default function PrivatnostPage() {
             <>
               <b>Google</b>: prijava s Googleom, samo ako je odabereš. Google pri tome obrađuje podatke po svojim
               pravilima privatnosti.
-              {/* TODO Petar: Google Ireland Ltd. kao pružatelj prijave za korisnike u EU? Provjeri u Google Cloud projektu prije navođenja pravne osobe. */}
             </>,
           ]}
         />
