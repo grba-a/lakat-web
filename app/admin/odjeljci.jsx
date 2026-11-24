@@ -231,7 +231,7 @@ export function Rast({ p }) {
 
 function Toplina({ celije }) {
   const mapa = new Map((celije ?? []).map((c) => [`${c.d}-${c.h}`, c.n]));
-  const max = Math.max(1, ...(celije ?? []).map((c) => c.n));
+  const max = Math.max(1, ...(celije ?? []).map((c) => c.n ?? 0));
   const sati = Array.from({ length: 24 }, (_, h) => h);
   return (
     <div className="overflow-x-auto">
@@ -246,13 +246,15 @@ function Toplina({ celije }) {
           <div key={dan} className="contents">
             <span className="leading-[14px]">{dan.toUpperCase()}</span>
             {sati.map((h) => {
+              // null = u tom satu manje od 3 ljudi (Privatnost): siva ćelija bez broja.
+              const skriveno = mapa.get(`${i + 1}-${h}`) === null;
               const n = mapa.get(`${i + 1}-${h}`) ?? 0;
               return (
                 <span
                   key={h}
-                  data-tip={`${dan} ${String(h).padStart(2, "0")}–${String(h + 1).padStart(2, "0")} h: ${n} ${n === 1 ? "runda/partija" : "rundi i partija"}`}
+                  data-tip={`${dan} ${String(h).padStart(2, "0")}–${String(h + 1).padStart(2, "0")} h: ${skriveno ? "manje od 3 ljudi" : `${n} ${n === 1 ? "runda/partija" : "rundi i partija"}`}`}
                   className="cell h-[14px]"
-                  style={{ background: n ? "var(--a-live)" : "var(--a-line)", opacity: n ? 0.2 + 0.8 * (n / max) : 0.5, "--i": i * 24 + h }}
+                  style={{ background: n ? "var(--a-live)" : skriveno ? "var(--a-mute)" : "var(--a-line)", opacity: n ? 0.2 + 0.8 * (n / max) : skriveno ? 0.35 : 0.5, "--i": i * 24 + h }}
                 />
               );
             })}
@@ -276,22 +278,24 @@ export function Angazman({ p }) {
     ["Lakat", z.laktovi],
     ["Pokaži se", z.pokazi],
     ["Nađena Krigla", z.krigle],
-  ].map(([k, v]) => ({ k, v: v ?? 0 }));
-  const svaPica = (p.pica ?? []).map((x) => ({ k: PICA[x.vrsta] ?? x.vrsta, v: x.broj }));
+  ].map(([k, v]) => ({ k, v: v ?? null }));
+  // Pića koja su upisala manje od 3 ljudi dolaze bez broja: ne crtaju se ni ne zbrajaju (inače bi se oduzimanjem otkrila).
+  const skrivenaPica = (p.pica ?? []).filter((x) => x.broj == null).length;
+  const svaPica = (p.pica ?? []).filter((x) => x.broj != null).map((x) => ({ k: PICA[x.vrsta] ?? x.vrsta, v: x.broj }));
   const ukPica = svaPica.reduce((s, x) => s + x.v, 0);
   const ostalo = svaPica.slice(8).reduce((s, x) => s + x.v, 0);
   const pica = [...svaPica.slice(0, 8), ...(ostalo ? [{ k: `Ostalo (${svaPica.length - 8})`, v: ostalo }] : [])];
   const kvartovi = (p.seg_kvart_runde ?? []).map((x) => ({ k: x.kvart.replace("Ostali kvartovi", "Ostali"), v: x.runde, n: x.ljudi == null ? null : `${x.ljudi} ljudi` }));
   return (
     <Odjeljak id="angazman" naslov="Angažman." pod={`Zadnjih ${p.dana} dana.`}>
-      <Kartica id="toplina" naslov="Kad je LAKAT živ" pod="Runde i partije po danu u tjednu i satu (Zagreb). Tamnije = više.">
+      <Kartica id="toplina" naslov="Kad je LAKAT živ" pod="Runde i partije po danu u tjednu i satu (Zagreb). Tamnije = više; siva ćelija = manje od 3 ljudi.">
         <Toplina celije={p.sati} />
       </Kartica>
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         <Kartica id="znacajke" naslov="Značajke" pod={`Od ${broj(z.runde)} rundi i ostalo u razdoblju.`}>
           <Trake redovi={znacajke} />
         </Kartica>
-        <Kartica id="pica" naslov="Što se pije" pod={ukPica ? `${broj(ukPica)} upisanih pića.` : "Nema upisanih pića u razdoblju."}>
+        <Kartica id="pica" naslov="Što se pije" pod={ukPica ? `${broj(ukPica)} upisanih pića${skrivenaPica ? `; ${skrivenaPica} ${skrivenaPica === 1 ? "vrsta skrivena" : "vrsta skriveno"} (manje od 3 ljudi)` : ""}.` : "Nema pića koja su upisala barem 3 osobe."}>
           <Trake redovi={pica.map((x) => ({ ...x, n: posto(x.v, ukPica) }))} />
         </Kartica>
         <Kartica id="kvartovi" naslov="Runde po kvartu" pod="Kvartovi s manje od 3 osobe zbrojeni su zajedno, da se nitko ne prepozna.">
@@ -305,7 +309,7 @@ export function Angazman({ p }) {
 export function Igre({ p }) {
   const redovi = (p.igre ?? [])
     .filter((g) => IGRE[g.igra])
-    .map((g) => [IGRE[g.igra], broj(g.partije), broj(g.prije), malo(g.igraca)]);
+    .map((g) => [IGRE[g.igra], malo(g.partije), malo(g.prije), malo(g.igraca)]);
   return (
     <Odjeljak id="igre" naslov="Igre." pod={`Partije u zadnjih ${p.dana} dana i u ${p.dana} dana prije.`}>
       <Kartica id="igre-tablica" naslov="Po igri">

@@ -68,7 +68,7 @@ export default async function TvPage() {
   const sad = niz.slice(-30), prije = niz.slice(-60, -30);
   const zadnjih14 = (polje) => niz.slice(-14).map((d) => d[polje]);
   const pn = asc?.prednarudzbe;
-  const igre = (p?.igre ?? []).filter((g) => IGRE[g.igra]).slice(0, 6);
+  const igre = (p?.igre ?? []).filter((g) => IGRE[g.igra] && g.partije != null).slice(0, 6); // null = manje od 3 igrača
   const najIgra = Math.max(1, igre[0]?.partije ?? 1);
   const b = bz?.podaci;
 

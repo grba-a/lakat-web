@@ -180,6 +180,8 @@ function Ladica({ ladica, ucitava, igre, push, zatvori }) {
   const zatvoriGumb = useRef(null);
   useEffect(() => zatvoriGumb.current?.focus(), []);
   const sati = Array.from({ length: 24 }, (_, h) => d?.sati?.find((s) => s.h === h)?.n ?? 0);
+  // n === null: u tom satu manje od 3 ljudi (Privatnost) — siva crtica, bez broja.
+  const skriveniSati = new Set((d?.sati ?? []).filter((s) => s.n === null).map((s) => s.h));
   const maxSat = Math.max(1, ...sati);
   const vrhSat = sati.indexOf(Math.max(...sati));
   const pulsD = Object.fromEntries((d?.push ?? []).map((p) => [p.kljuc, p.broj]));
@@ -221,9 +223,9 @@ function Ladica({ ladica, ucitava, igre, push, zatvori }) {
                 {sati.map((s, h) => (
                   <span
                     key={h}
-                    data-tip={`${h}–${h + 1} h: ${s}`}
+                    data-tip={`${h}–${h + 1} h: ${skriveniSati.has(h) ? "manje od 3 ljudi" : s}`}
                     className="flex-1"
-                    style={{ height: `${Math.max(2, (s / maxSat) * 100)}%`, background: s ? "var(--a-live)" : "var(--a-line)" }}
+                    style={{ height: `${skriveniSati.has(h) ? 8 : Math.max(2, (s / maxSat) * 100)}%`, background: s ? "var(--a-live)" : skriveniSati.has(h) ? "var(--a-mute)" : "var(--a-line)" }}
                   />
                 ))}
               </div>
@@ -236,7 +238,7 @@ function Ladica({ ladica, ucitava, igre, push, zatvori }) {
                   {d.igre.map((g) => (
                     <li key={g.igra} className="flex justify-between border-b border-[color:var(--a-line)] py-1.5">
                       <span>{igre[g.igra] ?? g.igra}</span>
-                      <span className="tabular-nums">{fmt(g.partije)}</span>
+                      <span className="tabular-nums">{g.partije == null ? "< 3" : fmt(g.partije)}</span>
                     </li>
                   ))}
                 </ul>

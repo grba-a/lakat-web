@@ -100,21 +100,22 @@ export function Kartica({ naslov, pod, children, id }) {
 }
 
 export function Trake({ redovi }) {
-  const max = Math.max(1, ...redovi.map((r) => r.v));
+  // v === null: skupina manja od 3 ljudi (Privatnost) — bez trake, piše „< 3“.
+  const max = Math.max(1, ...redovi.map((r) => r.v ?? 0));
   return (
     <ul className="flex flex-col">
       {redovi.map((r, i) => (
         <li
           key={`${r.k}-${i}`}
           tabIndex={0}
-          data-tip={`${r.k}: ${broj(r.v)}${r.n ? ` · ${r.n}` : ""}`}
+          data-tip={`${r.k}: ${r.v == null ? "manje od 3 ljudi" : broj(r.v)}${r.n ? ` · ${r.n}` : ""}`}
           className="row grid grid-cols-[minmax(0,8.5rem)_1fr] items-center gap-3 border-b border-[color:var(--a-line)] py-1.5 outline-none last:border-0 focus-visible:bg-[#161a17]"
         >
           <span className="mono truncate text-[11px] text-[color:var(--a-fg)] normal-case tracking-[0.03em]">{r.k}</span>
           <span className="flex min-w-0 items-center gap-2">
-            <span className={`bar ${i ? "dim" : ""}`} style={{ width: `${Math.max(2, (r.v / max) * 68)}%`, "--i": i }} />
+            <span className={`bar ${i ? "dim" : ""}`} style={{ width: `${r.v == null ? 0 : Math.max(2, (r.v / max) * 68)}%`, "--i": i }} />
             <span className="mono shrink-0 text-[11px] tabular-nums text-[color:var(--a-fg)]">
-              {broj(r.v)}
+              {r.v == null ? "< 3" : broj(r.v)}
               {r.n ? <span className="text-[color:var(--a-mute)]"> · {r.n}</span> : null}
             </span>
           </span>
