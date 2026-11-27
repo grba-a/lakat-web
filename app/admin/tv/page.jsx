@@ -100,7 +100,7 @@ export default async function TvPage() {
           <div>
             <p className={LBL}>Do izlaska</p>
             <Odbrojavanje cilj={LAUNCH} className="num block text-[clamp(1.6rem,2.6vw,3.6rem)]" />
-            <p className="mono text-[clamp(10px,0.8vw,16px)] normal-case text-[color:var(--a-mute)]">1. 12. u podne</p>
+            <p className="mono text-[clamp(10px,0.8vw,16px)] normal-case text-[color:var(--a-mute)]">1. 12. u 9:00</p>
           </div>
         </div>
       ),

@@ -54,8 +54,8 @@ export default async function Potvrdeno({ searchParams }) {
         </h1>
         <Krigla src={KRIGLA_RAZINE.puna}>
           {row?.ime ? `@${row.ime} je tvoje. ` : ""}
-          {/* App izlazi u 9:00, a mail listi ide u podne (Petar 23. 11., q-lista). */}
-          {android ? "Javim ti kad Android stigne." : "Javim ti 1. 12. u podne."} Do tada ništa, obećajem.
+          {/* App, mail listi i push idu 1. 12. u 9:00 (Petar 27. 11.). */}
+          {android ? "Javim ti kad Android stigne." : "Javim ti 1. 12. u 9 ujutro."} Do tada ništa, obećajem.
         </Krigla>
         {row && <Ticket refKod={row.ref_kod} ime={row.ime} mjesto={mjestoNaUlaznici(row.grad)} doveo={doveo} />}
         <ConfirmedActions refKod={row?.ref_kod} />

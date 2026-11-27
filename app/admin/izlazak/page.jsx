@@ -52,7 +52,7 @@ export default async function IzlazakPage() {
   return (
     <main className="flex min-h-dvh flex-col gap-4 px-[3vw] py-4" style={{ paddingTop: "max(16px, env(safe-area-inset-top))" }}>
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <span className="lbl">[ LKT / IZLAZAK ] {"///"} 1. 12. 2026. 12:00</span>
+        <span className="lbl">[ LKT / IZLAZAK ] {"///"} 1. 12. 2026. 9:00</span>
         <div className="flex items-center gap-3">
           <Osvjezi sekundi={30} />
           <a href="/admin" className="chip mono flex h-11 items-center rounded-[var(--r-sm)] border border-[color:var(--a-line)] px-3 py-2 text-[11px] text-[color:var(--a-mute)]">

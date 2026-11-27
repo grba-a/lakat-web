@@ -190,7 +190,7 @@ export function WaitlistSection({ live = false }) {
     <div className="grid gap-3">
       <H2>{PRO ? "Rezerviraj svoje @ime." : "Javi mi prvi."}</H2>
       <p className="max-w-[36ch] text-[17px] leading-snug text-soft text-pretty md:text-[19px]">
-        {PRO ? "Jedno ime, jedan vlasnik. Tko ga prvi upiše, njegovo je." : "Potvrda sad, a 1. 12. u podne jedan mail s linkom. Ništa više."}
+        {PRO ? "Jedno ime, jedan vlasnik. Tko ga prvi upiše, njegovo je." : "Potvrda sad, a 1. 12. u 9 ujutro jedan mail s linkom. Ništa više."}
       </p>
     </div>
   );
