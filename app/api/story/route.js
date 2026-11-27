@@ -4,7 +4,8 @@ import { ImageResponse } from "next/og";
 import { isLive, kalendarskihDana } from "@/lib/launch";
 
 // „Spremi za Story“ (Petar n1): slika 1080×1920 „Još N dana do LAKTA.“ s Kriglom, svaki dan nova brojka.
-export const revalidate = 3600;
+// Brojka se mijenja u ponoć po Zagrebu (Codex 27. 11.): bez keša, slika se crta na svaki zahtjev (rijetko se traži).
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   const [anton, krigla] = await Promise.all([
@@ -51,6 +52,7 @@ export async function GET() {
       width: 1080,
       height: 1920,
       fonts: [{ name: "Anton", data: anton, style: "normal", weight: 400 }],
+      headers: { "Cache-Control": "no-store" },
     }
   );
 }
