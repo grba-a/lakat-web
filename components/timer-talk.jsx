@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { remaining } from "@/lib/launch";
+import { kalendarskihDana } from "@/lib/launch";
 import { play } from "@/lib/sfx";
 import { Countdown } from "./countdown";
 import { KriglaTyping } from "./krigla-typing";
@@ -26,7 +26,7 @@ function line(d, n) {
 
 export function TimerTalk({ initial, className }) {
   const [n, setN] = useState(-1);
-  const text = n < 0 ? "" : line(remaining().d, n);
+  const text = n < 0 ? "" : line(kalendarskihDana(), n);
 
   return (
     <div className="grid justify-items-center gap-3 md:justify-items-start">

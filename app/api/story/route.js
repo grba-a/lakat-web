@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { isLive, remaining } from "@/lib/launch";
+import { isLive, kalendarskihDana } from "@/lib/launch";
 
 // „Spremi za Story“ (Petar n1): slika 1080×1920 „Još N dana do LAKTA.“ s Kriglom, svaki dan nova brojka.
 export const revalidate = 3600;
@@ -11,7 +11,7 @@ export async function GET() {
     readFile(join(process.cwd(), "assets/Anton-Regular.ttf")),
     readFile(join(process.cwd(), "assets/krigla-og.png")),
   ]);
-  const d = remaining().d;
+  const d = kalendarskihDana();
   const big = isLive() ? "Šank je otvoren" : d > 1 ? `Još ${d} dana` : d === 1 ? "Još 1 dan" : "Danas u 9";
   const src = `data:image/png;base64,${krigla.toString("base64")}`;
 
