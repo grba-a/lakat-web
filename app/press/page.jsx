@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { KriglaSays } from "@/components/brand";
 import { APP_STORE, isLive, isPreorder } from "@/lib/launch";
-import { CINJENICE, TEKST_EN, TEKST_HR } from "@/lib/press-tekst";
+import { cinjenice, tekstEn, tekstHr } from "@/lib/press-tekst";
 import { mrvice } from "@/lib/jsonld";
 import { KAD, MREZE, ODLOMAK, kadSad } from "@/lib/opis";
 import { jsonLd, stranica } from "@/lib/seo";
@@ -47,7 +47,8 @@ function Tekst({ t, jezik }) {
   );
 }
 
-export const revalidate = 3600;
+// 60 s kao početna: gumb i tekst prijeđu na „poslije izlaska“ najviše minutu iza 1. 12. u 9 (Codex 28. 11.).
+export const revalidate = 60;
 
 export default function Press() {
   const live = isLive();
@@ -56,7 +57,7 @@ export default function Press() {
     <main className="mx-auto grid max-w-5xl gap-14 px-5 py-14 md:py-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(mrvice("Press", "/press"))} />
       <header className="grid gap-5">
-        <Link href="/" className="font-display text-[22px] leading-none">
+        <Link href="/" className="inline-flex min-h-[44px] w-fit items-center font-display text-[22px] leading-none">
           LAKAT<span className="text-accent">.</span>
         </Link>
         <h1 className="font-display text-[clamp(52px,13vw,104px)] leading-[0.92] uppercase">
@@ -90,7 +91,7 @@ export default function Press() {
       <section className="grid gap-5">
         <h2 className="font-display text-[34px] leading-none uppercase">Činjenice</h2>
         <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
-          {CINJENICE.map(([k, v]) => (
+          {cinjenice(live).map(([k, v]) => (
             <div key={k} className="grid gap-1 bg-surface px-4 py-3">
               <dt className="text-[12px] font-semibold tracking-[0.08em] text-muted uppercase">{k}</dt>
               <dd className="text-[16px] font-semibold text-fg">{v}</dd>
@@ -105,12 +106,12 @@ export default function Press() {
           <p className="text-[15px] text-muted">Slobodno ga objavite, skratite ili prilagodite. Za izjavu ili razgovor javite se na support@laktarenje.com.</p>
         </div>
         <div className="grid gap-4 rounded-2xl border border-line bg-surface p-5 md:p-7">
-          <Tekst t={TEKST_HR} jezik="hr" />
+          <Tekst t={tekstHr(live)} jezik="hr" />
         </div>
-        <details className="group rounded-2xl border border-line bg-surface p-5 md:p-7">
+        <details lang="en" className="group rounded-2xl border border-line bg-surface p-5 md:p-7">
           <summary className="flex min-h-[44px] cursor-pointer items-center font-display text-[22px] uppercase">In English</summary>
           <div className="pt-4">
-            <Tekst t={TEKST_EN} jezik="en" />
+            <Tekst t={tekstEn(live)} jezik="en" />
           </div>
         </details>
       </section>
@@ -123,7 +124,7 @@ export default function Press() {
               <img
                 src={`/img/appstore/lakat-${i + 1}-400.webp`}
                 srcSet={`/img/appstore/lakat-${i + 1}-400.webp 400w, /img/appstore/lakat-${i + 1}-800.webp 800w`}
-                sizes="(min-width: 768px) 240px, calc((100vw - 64px) / 2)"
+                sizes="(min-width: 1024px) 220px, (min-width: 768px) calc((100vw - 104px) / 4), calc((100vw - 76px) / 2)"
                 alt={`LAKAT na App Storeu: ${naslov} ${red}`}
                 width={400}
                 height={869}
