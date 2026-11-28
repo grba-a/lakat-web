@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { KriglaSays } from "@/components/brand";
-import { FEATURES, JOS } from "@/lib/features";
-import { LAKAT_11, isLive, isPreorder } from "@/lib/launch";
+import { APP_STORE, isLive, isPreorder } from "@/lib/launch";
+import { CINJENICE, TEKST_EN, TEKST_HR } from "@/lib/press-tekst";
 import { mrvice } from "@/lib/jsonld";
 import { KAD, MREZE, ODLOMAK, kadSad } from "@/lib/opis";
 import { jsonLd, stranica } from "@/lib/seo";
 
 export const metadata = stranica({
   naslov: "Press · LAKAT",
-  opis: "LAKAT za medije: opis aplikacije, ekrani, najava, Krigla i kontakt.",
+  opis: "LAKAT za medije: činjenice, gotov tekst za objavu, ekrani s App Storea, najava, Krigla i kontakt.",
   put: "/press",
 });
 
@@ -23,8 +23,8 @@ const POZE = [
   ["duh", "Krigla kao duh"],
 ];
 
-// Slike s App Storea za 1.1 (lakat-appstore-video/slike/out-2211, m-1..7, 1320×2868). Naslovi su s istih slika.
-// Crtaju se kad je 1.1 upaljen; do tada ostaju stari ekrani iz simulatora (web-1-12).
+// Ekrani s App Storea 1.1 (lakat-appstore-video/slike/out-2211, 1320×2868); naslovi su s istih slika (Petar 28. 11.: /press
+// osvježen prije maila medijima, stari ekrani iz simulatora i popis funkcija iz listopada maknuti).
 const SLIKE = [
   ["Sad ili nikad", "Zazvoni svima odjednom. Dvije minute."],
   ["Nazdravi", "Krigla umjesto lajka."],
@@ -34,6 +34,18 @@ const SLIKE = [
   ["Zovi narod", "Mjesto i vrijeme. Pajdaši kažu Stižem."],
   ["Krigla te zeza", "Pajdaš koji nikad ne šuti."],
 ];
+
+function Tekst({ t, jezik }) {
+  return (
+    <article lang={jezik} className="grid gap-3 text-[16px] leading-relaxed text-soft select-text">
+      <h3 className="text-[19px] font-bold leading-snug text-fg">{t.naslov}</h3>
+      {t.odlomci.map((o) => (
+        <p key={o.slice(0, 24)}>{o}</p>
+      ))}
+      <p className="text-[14px] text-muted">{t.kraj}</p>
+    </article>
+  );
+}
 
 export const revalidate = 3600;
 
@@ -58,6 +70,13 @@ export default function Press() {
         <div className="grid gap-3 text-[16px] text-soft">
           <p>{ODLOMAK.join(" ")}</p>
           <p>{KAD[kadSad(live, preorder)]}</p>
+          {(live || preorder) && APP_STORE ? (
+            <p>
+              <a href={APP_STORE} target="_blank" rel="noopener" className="inline-flex min-h-[48px] items-center rounded-full bg-accent px-5 text-[15px] font-bold text-black">
+                {live ? "LAKAT na App Storeu" : "Prednaruči na App Storeu"}
+              </a>
+            </p>
+          ) : null}
           <p>
             Sve činjenice na jednom mjestu:{" "}
             <Link href="/sto-je-lakat" className="text-accent underline underline-offset-4">
@@ -69,8 +88,35 @@ export default function Press() {
       </section>
 
       <section className="grid gap-5">
-        <h2 className="font-display text-[34px] leading-none uppercase">Funkcije</h2>
-        {LAKAT_11 ? (
+        <h2 className="font-display text-[34px] leading-none uppercase">Činjenice</h2>
+        <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+          {CINJENICE.map(([k, v]) => (
+            <div key={k} className="grid gap-1 bg-surface px-4 py-3">
+              <dt className="text-[12px] font-semibold tracking-[0.08em] text-muted uppercase">{k}</dt>
+              <dd className="text-[16px] font-semibold text-fg">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="grid gap-5">
+        <div className="grid gap-2">
+          <h2 className="font-display text-[34px] leading-none uppercase">Gotov tekst</h2>
+          <p className="text-[15px] text-muted">Slobodno ga objavite, skratite ili prilagodite. Za izjavu ili razgovor javite se na support@laktarenje.com.</p>
+        </div>
+        <div className="grid gap-4 rounded-2xl border border-line bg-surface p-5 md:p-7">
+          <Tekst t={TEKST_HR} jezik="hr" />
+        </div>
+        <details className="group rounded-2xl border border-line bg-surface p-5 md:p-7">
+          <summary className="flex min-h-[44px] cursor-pointer items-center font-display text-[22px] uppercase">In English</summary>
+          <div className="pt-4">
+            <Tekst t={TEKST_EN} jezik="en" />
+          </div>
+        </details>
+      </section>
+
+      <section className="grid gap-5">
+        <h2 className="font-display text-[34px] leading-none uppercase">Ekrani</h2>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {SLIKE.map(([naslov, red], i) => (
             <a key={naslov} href={`/img/appstore/lakat-${i + 1}.webp`} download className="grid content-start gap-2 rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-[#3f3f46]">
@@ -89,17 +135,6 @@ export default function Press() {
             </a>
           ))}
         </div>
-        ) : (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          {[...FEATURES, ...JOS].filter((f) => f.scr).map((f) => (
-            <a key={f.id} href={`/img/scr-${f.id}.webp`} download className="grid content-start gap-2 rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-[#3f3f46]">
-              <img src={`/img/scr-${f.id}.webp`} alt={f.alt} width={640} height={1317} loading="lazy" className="aspect-[9/16] w-full rounded-xl object-cover object-top" />
-              <b className="font-display text-[20px] leading-none font-normal uppercase">{f.name}</b>
-              <span className="text-[13px] text-muted">{f.line}</span>
-            </a>
-          ))}
-        </div>
-        )}
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
