@@ -115,6 +115,10 @@ export default function PrivatnostPage() {
               <b>Web</b>: na laktarenje.com Vercel Analytics broji posjete stranicama, bez kolačića i bez
               praćenja po drugim stranicama (t. f).
             </>,
+            <>
+              <b>Brojanje u appu</b>: app broji koliko je puta otvoren iz obavijesti, widgeta, zaključanog zaslona ili
+              linka, kao zbroj po danu, bez tvog imena, računa ili uređaja. Služi samo da znamo što ljudi koriste (t. f).
+            </>,
           ]}
         />
         <p>Fotke se ne šalju nikakvoj umjetnoj inteligenciji.</p>
