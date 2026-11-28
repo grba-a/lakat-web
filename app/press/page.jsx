@@ -47,7 +47,7 @@ function Tekst({ t, jezik }) {
   );
 }
 
-// 60 s kao početna: gumb i tekst prijeđu na „poslije izlaska“ najviše minutu iza 1. 12. u 9 (Codex 28. 11.).
+// 60 s kao početna: gumb i tekst prijeđu na „poslije izlaska“ oko minute iza 1. 12. u 9; prvi posjet nakon isteka može još dobiti staru verziju dok se stranica ne složi iznova (ISR, Codex 28. 11.).
 export const revalidate = 60;
 
 export default function Press() {
