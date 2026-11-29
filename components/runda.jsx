@@ -32,7 +32,8 @@ export function Runda() {
   const live = isLive();
   const preorder = !live && isPreorder();
   return (
-    <>
+    <div className="bez-lova">
+      <style>{`.bez-lova [data-lov] { display: none }`}</style>
       <main className="overflow-x-clip">
         <section aria-labelledby="runda-naslov" className="runda-hero relative isolate">
           <style>{`
@@ -61,8 +62,8 @@ export function Runda() {
             <img
               src="/img/krigla/mase.webp"
               alt="Krigla, LAKTOVA maskota, maše"
-              width={320}
-              height={320}
+              width={453}
+              height={480}
               fetchPriority="high"
               className="k h-auto w-[min(62vw,260px)] drop-shadow-[0_24px_48px_rgb(74_222_128/0.28)] md:w-[300px]"
             />
@@ -107,18 +108,18 @@ export function Runda() {
           <h2 id="izgled-naslov" className="px-5 font-display text-[clamp(44px,12vw,84px)] leading-[0.92] uppercase">
             Sad ili nikad<span className="text-accent">.</span>
           </h2>
-          <p className="mt-3 max-w-[34ch] px-5 text-[17px] leading-snug text-soft text-pretty">Zazvoni svima odjednom. Dvije minute da ekipa skoči van.</p>
-          <ul className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Ekrani aplikacije">
-            {SLIKE.map(([s, alt], i) => (
+          <p className="mt-3 max-w-[34ch] px-5 text-[17px] leading-snug text-soft text-pretty">Zazvoni svima odjednom. Dvije minute.</p>
+          <ul tabIndex={0} className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-scrollbar]:hidden" aria-label="Ekrani aplikacije, pomakni vodoravno">
+            {SLIKE.map(([s, alt]) => (
               <li key={s} className="w-[min(72vw,300px)] shrink-0 snap-start">
                 <img
                   src={`/img/appstore/${s}-400.webp`}
-                  srcSet={`/img/appstore/${s}-400.webp 400w, /img/appstore/${s}-800.webp 800w`}
-                  sizes="(min-width: 768px) 300px, 72vw"
+                  srcSet={`/img/appstore/${s}-400.webp 400w, /img/appstore/${s}-800.webp 800w, /img/appstore/${s}.webp 1320w`}
+                  sizes="(min-width: 417px) 300px, 72vw"
                   alt={alt}
                   width={400}
-                  height={870}
-                  loading={i < 2 ? "eager" : "lazy"}
+                  height={869}
+                  loading="lazy"
                   decoding="async"
                   className="h-auto w-full rounded-[22px] border border-line"
                 />
@@ -148,6 +149,6 @@ export function Runda() {
       <LaunchTakeover />
       <PwaSaved live={live} />
       <Reveal />
-    </>
+    </div>
   );
 }

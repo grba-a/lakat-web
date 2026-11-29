@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { isLive, isPreorder, remaining, storeLink } from "@/lib/launch";
 import { CTA_TEXT, OPEN_SHEET } from "./sticky-cta";
 
@@ -20,6 +20,22 @@ export function PwaSaved({ live: liveSaServera = false }) {
   // Prednarudžba (Petar 5. 11., „@ime: makni je"): iPhone ide na App Store, ostali na Android listu.
   const preorder = !live && sad > 0 && isPreorder(sad);
   const [iphone, setIphone] = useState(false);
+  const glavni = useRef(null);
+
+  // Codex 29. 11.: modal — fokus ulazi u ekran, Escape ga zatvara, stranica iza je inertna dok je otvoren.
+  useEffect(() => {
+    if (!on) return;
+    const iza = [...document.querySelectorAll("main, footer")];
+    iza.forEach((el) => el.setAttribute("inert", ""));
+    const t = setTimeout(() => glavni.current?.focus(), 0);
+    const esc = (e) => e.key === "Escape" && setOn(false);
+    window.addEventListener("keydown", esc);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("keydown", esc);
+      iza.forEach((el) => el.removeAttribute("inert"));
+    };
+  }, [on]);
 
   useEffect(() => {
     const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -47,7 +63,7 @@ export function PwaSaved({ live: liveSaServera = false }) {
   if (!on) return null;
 
   return (
-    <div className="fixed inset-0 z-[55] grid place-items-center overflow-y-auto bg-bg px-6 py-10 text-center" role="dialog" aria-label="Račun ti je spremljen">
+    <div className="fixed inset-0 z-[55] grid place-items-center overflow-y-auto bg-bg px-6 py-10 text-center" role="dialog" aria-modal="true" aria-label="Račun ti je spremljen">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,#12301d,transparent_70%)]" aria-hidden="true" />
       <div className="relative grid max-w-sm justify-items-center gap-5">
         <span className="font-display text-[20px] leading-none">
@@ -71,6 +87,7 @@ export function PwaSaved({ live: liveSaServera = false }) {
         )}
         <p className="text-[15px] text-muted">{live ? "Prijavi se istim podacima." : "1. 12. u 9 ujutro. Prijavi se istim podacima."}</p>
         <button
+          ref={glavni}
           type="button"
           onClick={() => {
             // Codex 29. 11.: App Store samo za iPhone; Android ide na listu i nakon lansiranja.
