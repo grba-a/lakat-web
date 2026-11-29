@@ -1,4 +1,4 @@
-import { Home } from "@/components/home";
+import { Runda } from "@/components/runda";
 import { faqZa } from "@/lib/faq";
 import { faqGraf, pocetnaGraf } from "@/lib/jsonld";
 import { isLive } from "@/lib/launch";
@@ -13,7 +13,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(pocetnaGraf(live))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqGraf(faqZa(live)))} />
-      <Home />
+      <Runda />
     </>
   );
 }
