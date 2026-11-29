@@ -40,7 +40,7 @@ export function Runda() {
             .runda-hero .ulaz > * { animation: rh-u .8s cubic-bezier(.16,1,.3,1) both; }
             .runda-hero .ulaz > :nth-child(2) { animation-delay: .1s; }
             .runda-hero .ulaz > :nth-child(3) { animation-delay: .2s; }
-            .runda-hero .pajdas { animation: rh-p .6s cubic-bezier(.34,1.56,.64,1) both; }
+            .runda-hero .pajdas { animation: rh-p .6s cubic-bezier(.16,1,.3,1) both; }
             @keyframes rh-k { from { transform: translateY(18px) scale(.94); } to { transform: none; } }
             @keyframes rh-u { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
             @keyframes rh-p { from { opacity: 0; transform: translateY(-22px) scale(.8); } to { opacity: 1; transform: none; } }

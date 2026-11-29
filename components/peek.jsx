@@ -35,7 +35,7 @@ export function Peek({ src, strana = "desno", className = "" }) {
       height={120}
       loading="lazy"
       decoding="async"
-      className={`pointer-events-none absolute z-10 h-auto w-[96px] transition-transform duration-700 ease-[cubic-bezier(.2,.9,.25,1.2)] md:w-[140px] ${pozicija} ${unutra ? izvirena : van} ${className}`}
+      className={`pointer-events-none absolute z-10 h-auto w-[96px] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] md:w-[140px] ${pozicija} ${unutra ? izvirena : van} ${className}`}
     />
   );
 }
