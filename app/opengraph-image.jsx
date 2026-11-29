@@ -8,7 +8,7 @@ import { isLive, isPreorder } from "@/lib/launch";
 export const alt = "LAKAT, aplikacija za druženje s ekipom. Na iPhoneu 1. 12. u 9 ujutro.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const revalidate = 600;
+export const revalidate = 120;
 
 export default async function Image() {
   const anton = await readFile(join(process.cwd(), "assets/Anton-Regular.ttf"));

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isPreorder, remaining, storeLink } from "@/lib/launch";
+import { isLive, isPreorder, remaining, storeLink } from "@/lib/launch";
 import { CTA_TEXT, OPEN_SHEET } from "./sticky-cta";
 
 // Ekran za ljude koji imaju staru web aplikaciju na početnom ekranu (Petar d4, 2026-10-05).
@@ -10,9 +10,12 @@ function pad(n) {
   return String(n).padStart(2, "0");
 }
 
-export function PwaSaved({ live = false }) {
+export function PwaSaved({ live: liveSaServera = false }) {
   const [on, setOn] = useState(false);
   const [t, setT] = useState(null);
+  // Stranica otvorena prije 9:00 ostaje otvorena (Codex 27. 11.): kad odbrojavanje dođe do nule, ekran prelazi
+  // u stanje nakon lansiranja bez osvježavanja. `t` se mijenja svake sekunde, pa se ovo računa svaki put.
+  const live = liveSaServera || (t !== null && isLive());
   // Prednarudžba (Petar 5. 11., „@ime: makni je"): iPhone ide na App Store, ostali na Android listu.
   const preorder = !live && isPreorder();
   const [iphone, setIphone] = useState(false);

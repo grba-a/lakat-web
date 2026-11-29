@@ -15,6 +15,9 @@ export function LaunchTakeover() {
   const [now, setNow] = useState(0);
   const [closed, setClosed] = useState(false);
   const [up, setUp] = useState(false);
+  // Je li ova stranica vidjela odbrojavanje (otvorena prije 9:00). Codex 27. 11.: ispod rolete je stranica
+  // iz stanja prije lansiranja, pa je nakon nule ne otkrivamo; „Na stranicu“ je ponovno učita.
+  const [vidio, setVidio] = useState(false);
 
   useEffect(() => {
     // Demo samo izvan prave domene (Petar, prelazak 2026-10-05): na laktarenje.com ga nitko ne vidi slučajno.
@@ -32,11 +35,20 @@ export function LaunchTakeover() {
 
   const left = target - now;
   const opened = now > 0 && left <= 0;
-  const show = now > 0 && !closed && left < 60 * 60 * 1000 && left > -15000;
+  const show = now > 0 && !closed && left < 60 * 60 * 1000 && (left > -15000 || vidio);
+
+  useEffect(() => {
+    if (now > 0 && left > 0 && left < 60 * 60 * 1000 && !vidio) {
+      const t = setTimeout(() => setVidio(true), 0);
+      return () => clearTimeout(t);
+    }
+  }, [now, left, vidio]);
 
   useEffect(() => {
     if (!opened || up) return;
     const t = setTimeout(() => {
+      // I tko je zatvorio odbrojavanje vidi otvaranje: ispod je stranica iz stanja prije lansiranja.
+      setClosed(false);
       setUp(true);
       play("kasa");
     }, 300);
@@ -81,8 +93,8 @@ export function LaunchTakeover() {
 
       <button
         type="button"
-        onClick={() => setClosed(true)}
-        aria-label="Zatvori"
+        onClick={() => (opened ? window.location.reload() : setClosed(true))}
+        aria-label={opened ? "Na stranicu" : "Zatvori"}
         className="absolute top-[max(12px,env(safe-area-inset-top))] right-3 z-10 grid size-11 place-items-center rounded-full bg-black/40 text-fg"
       >
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
