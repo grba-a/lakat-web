@@ -157,7 +157,7 @@ export function FeatureTourMobile() {
       ref={root}
       className="relative md:hidden"
       style={{ height: `calc(100svh + ${(FEATURES.length - 1) * STEP * 100}svh)` }}
-      aria-label="Što stiže"
+      aria-label="Kako izgleda LAKAT"
       data-krigla="Gle, to sam ja na ekranu."
     >
       {/* Nativni scroll-snap (bez biblioteke): skrol meko stane na svakoj funkciji. */}

@@ -18,7 +18,7 @@ export function PwaSaved({ live: liveSaServera = false }) {
   // u stanje nakon lansiranja bez osvježavanja. `t` se mijenja svake sekunde, pa se ovo računa svaki put.
   const live = liveSaServera || (sad > 0 && isLive(sad));
   // Prednarudžba (Petar 5. 11., „@ime: makni je"): iPhone ide na App Store, ostali na Android listu.
-  const preorder = !live && isPreorder(sad || undefined);
+  const preorder = !live && sad > 0 && isPreorder(sad);
   const [iphone, setIphone] = useState(false);
 
   useEffect(() => {

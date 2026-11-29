@@ -6,6 +6,7 @@ import { Ticket } from "@/components/ticket";
 import { Upisan } from "@/components/upisan";
 import { KRIGLA_RAZINE } from "@/lib/krigla-slike";
 import { mjestoNaUlaznici } from "@/lib/gradovi";
+import { AppStoreBadge } from "@/components/app-store-badge";
 import { isLive } from "@/lib/launch";
 import { dbReady, poRefu, pozvani } from "@/lib/lista";
 import { stranica } from "@/lib/seo";
@@ -56,8 +57,9 @@ export default async function Potvrdeno({ searchParams }) {
         <Krigla src={KRIGLA_RAZINE.puna}>
           {row?.ime ? `@${row.ime} je tvoje. ` : ""}
           {/* App, mail listi i push idu 1. 12. u 9:00 (Petar 27. 11.). */}
-          {android ? "Javim ti kad Android stigne. Do tada ništa, obećajem." : isLive() ? "LAKAT je vani. Skini ga na App Storeu." : "Javim ti 1. 12. u 9 ujutro. Do tada ništa, obećajem."}
+          {android ? "Javim ti kad Android stigne. Do tada ništa, obećajem." : isLive() ? "LAKAT je vani." : "Javim ti 1. 12. u 9 ujutro. Do tada ništa, obećajem."}
         </Krigla>
+        {!android && isLive() && <AppStoreBadge ct="web-potvrdeno" height={52} label="Skini LAKAT na App Storeu" />}
         {row && <Ticket refKod={row.ref_kod} ime={row.ime} mjesto={mjestoNaUlaznici(row.grad)} doveo={doveo} />}
         <ConfirmedActions refKod={row?.ref_kod} />
       </div>
