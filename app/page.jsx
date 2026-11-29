@@ -4,9 +4,8 @@ import { faqGraf, pocetnaGraf } from "@/lib/jsonld";
 import { isLive } from "@/lib/launch";
 import { jsonLd } from "@/lib/seo";
 
-// Svaku minutu svjež HTML, da prvi prikaz timera i prelazak na store gumbe
-// 1. 12. u 9:00 ne čekaju novi deploy.
-export const revalidate = 60;
+// Codex 29. 11.: ISR može nakon 9:00 vratiti stari HTML (stanje prije lansiranja), pa se stranica slaže na svaki zahtjev.
+export const dynamic = "force-dynamic";
 
 export default function Page() {
   const live = isLive();

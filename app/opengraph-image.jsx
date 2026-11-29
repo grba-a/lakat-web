@@ -5,7 +5,7 @@ import { isLive, isPreorder } from "@/lib/launch";
 
 // Slika za dijeljenje. Bio je dnevni broj („Još 57 dana.“, Petar d1), ali mreže i CDN ga čuvaju danima pa
 // ista najava pokaže krive dane (og-odbrojavanje). Sad stoji stalan datum, a 1. 12. u 9:00 prelazi na „otvoren“.
-export const alt = "LAKAT, aplikacija za druženje s ekipom. Na iPhoneu 1. 12. u 9 ujutro.";
+export const alt = "LAKAT, aplikacija za druženje s ekipom. Na iPhoneu od 1. 12.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const revalidate = 120;

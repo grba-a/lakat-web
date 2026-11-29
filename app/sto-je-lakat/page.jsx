@@ -7,7 +7,8 @@ import { LAKAT_11, isLive, isPreorder } from "@/lib/launch";
 import { KAD, MREZE, ODLOMAK, kadSad } from "@/lib/opis";
 import { jsonLd, stranica } from "@/lib/seo";
 
-export const revalidate = 60;
+// Codex 29. 11.: ISR može nakon 9:00 vratiti stari HTML (stanje prije lansiranja), pa se stranica slaže na svaki zahtjev.
+export const dynamic = "force-dynamic";
 
 export const metadata = stranica({
   naslov: "Što je LAKAT · aplikacija za druženje s ekipom",

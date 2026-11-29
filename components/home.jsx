@@ -29,7 +29,7 @@ export function Home({ challenge = null }) {
   const linkovi = [
     ["#kako-radi", "Kako radi"],
     ["#lista", live || preorder ? "Imaš Android?" : "Javi mi prvi"],
-    ["#tura", "Što stiže"],
+    ["#tura", live ? "Kako izgleda" : "Što stiže"],
     ...(LAKAT_11 ? [["#novo", "Još u 1.1"]] : []),
     ...(zvono ? [["#prvo-zvono", "Prvo zvono"]] : []),
     ["#privatnost", "Privatnost"],

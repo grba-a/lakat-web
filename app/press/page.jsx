@@ -48,7 +48,8 @@ function Tekst({ t, jezik }) {
 }
 
 // 60 s kao početna: gumb i tekst prijeđu na „poslije izlaska“ oko minute iza 1. 12. u 9; prvi posjet nakon isteka može još dobiti staru verziju dok se stranica ne složi iznova (ISR, Codex 28. 11.).
-export const revalidate = 60;
+// Codex 29. 11.: bez ISR-a, da nakon 9:00 nitko ne dobije stari tekst.
+export const dynamic = "force-dynamic";
 
 export default function Press() {
   const live = isLive();

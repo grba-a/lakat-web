@@ -35,7 +35,7 @@ export function LaunchTakeover() {
 
   const left = target - now;
   const opened = now > 0 && left <= 0;
-  const show = now > 0 && !closed && left < 60 * 60 * 1000 && (left > -15000 || vidio);
+  const show = now > 0 && !closed && left < 60 * 60 * 1000 && (left > 0 || vidio);
 
   useEffect(() => {
     if (now > 0 && left > 0 && left < 60 * 60 * 1000 && !vidio) {

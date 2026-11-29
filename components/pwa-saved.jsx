@@ -13,11 +13,12 @@ function pad(n) {
 export function PwaSaved({ live: liveSaServera = false }) {
   const [on, setOn] = useState(false);
   const [t, setT] = useState(null);
+  const [sad, setSad] = useState(0);
   // Stranica otvorena prije 9:00 ostaje otvorena (Codex 27. 11.): kad odbrojavanje dođe do nule, ekran prelazi
   // u stanje nakon lansiranja bez osvježavanja. `t` se mijenja svake sekunde, pa se ovo računa svaki put.
-  const live = liveSaServera || (t !== null && isLive());
+  const live = liveSaServera || (sad > 0 && isLive(sad));
   // Prednarudžba (Petar 5. 11., „@ime: makni je"): iPhone ide na App Store, ostali na Android listu.
-  const preorder = !live && isPreorder();
+  const preorder = !live && isPreorder(sad || undefined);
   const [iphone, setIphone] = useState(false);
 
   useEffect(() => {
@@ -28,9 +29,15 @@ export function PwaSaved({ live: liveSaServera = false }) {
     const t0 = setTimeout(() => {
       setIphone(/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
       setOn(true);
-      setT(remaining());
+      const n = Date.now();
+      setSad(n);
+      setT(remaining(n));
     }, 0);
-    const id = setInterval(() => setT(remaining()), 1000);
+    const id = setInterval(() => {
+      const n = Date.now();
+      setSad(n);
+      setT(remaining(n));
+    }, 1000);
     return () => {
       clearTimeout(t0);
       clearInterval(id);
@@ -66,16 +73,18 @@ export function PwaSaved({ live: liveSaServera = false }) {
         <button
           type="button"
           onClick={() => {
-            if ((live || (preorder && iphone)) && storeLink("web-pwa")) return void (window.location.href = storeLink("web-pwa"));
+            // Codex 29. 11.: App Store samo za iPhone; Android ide na listu i nakon lansiranja.
+            if (iphone && (live || preorder) && storeLink("web-pwa")) return void (window.location.href = storeLink("web-pwa"));
             setOn(false);
+            if (live) return void setTimeout(() => document.getElementById("lista")?.scrollIntoView({ behavior: "smooth" }), 50);
             setTimeout(() => window.dispatchEvent(new Event(OPEN_SHEET)), 50);
           }}
           className="min-h-[52px] rounded-full bg-accent px-7 text-[16px] font-bold text-[#052e16]"
         >
-          {live ? "Skini LAKAT" : preorder ? (iphone ? "Prednaruči na App Storeu" : "Javi mi za Android") : CTA_TEXT}
+          {iphone && live ? "Skini LAKAT" : live || preorder ? (iphone ? "Prednaruči na App Storeu" : "Javi mi za Android") : CTA_TEXT}
         </button>
         <button type="button" onClick={() => setOn(false)} className="text-[14px] text-muted underline underline-offset-4">
-          Pogledaj što stiže
+          {live ? "Pogledaj LAKAT" : "Pogledaj što stiže"}
         </button>
       </div>
     </div>
