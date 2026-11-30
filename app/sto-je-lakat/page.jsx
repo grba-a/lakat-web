@@ -3,7 +3,7 @@ import { AppStoreBadge } from "@/components/app-store-badge";
 import { faqZa } from "@/lib/faq";
 import { FEATURES, JOS, JOS_11, TURA_11 } from "@/lib/features";
 import { faqGraf, mrvice } from "@/lib/jsonld";
-import { LAKAT_11, isLive, isPreorder } from "@/lib/launch";
+import { APP_STORE, LAKAT_11, isLive, isPreorder } from "@/lib/launch";
 import { KAD, MREZE, ODLOMAK, kadSad } from "@/lib/opis";
 import { jsonLd, stranica } from "@/lib/seo";
 
@@ -120,6 +120,12 @@ export default function StoJeLakat() {
         <div className="grid justify-items-start gap-3">
           <p className="text-[16px] font-semibold text-fg">Prednaruči na App Storeu.</p>
           <AppStoreBadge ct="web-sto-je-lakat" height={52} />
+        </div>
+      ) : live && APP_STORE ? (
+        // Nakon lansiranja (Petar 30. 11.): službeni badge kao na naslovnoj, da ova stranica vodi ravno u App Store.
+        <div className="grid justify-items-start gap-3">
+          <p className="text-[16px] font-semibold text-fg">Skini LAKAT na App Storeu.</p>
+          <AppStoreBadge ct="web-sto-je-lakat" height={52} label="Skini LAKAT na App Storeu" />
         </div>
       ) : (
         <Link href={live ? "/" : "/#lista"} className="inline-flex min-h-[52px] items-center justify-center justify-self-start rounded-full bg-accent px-6 text-[16px] font-bold text-[#052e16]">
