@@ -35,6 +35,21 @@ const SLIKE = [
   ["Krigla te zeza", "Pajdaš koji nikad ne šuti."],
 ];
 
+// Pisali su o nama (Petar 1. 12.): članci koje je našao; naslovi doslovno, datumi provjereni na stranicama 1. 12. Najnovije prvo.
+const CLANCI = [
+  ["Dubrovnik Net", "Dubrovčanin Petar Grbić osmislio i razvio LAKAT, novu aplikaciju za druženje", "2026-12-01", "https://www.dubrovniknet.hr/dubrovcanin-petar-grbic-osmislio-i-razvio-lakat-novu-aplikaciju-za-druzenje/"],
+  ["Župski portal", "Petar Grbić student iz Mlina pokrenuo LAKAT – aplikaciju koja ekipu potiče na druženje uživo", "2026-12-01", "https://zupcica.com/index.php/figurin/prezenca/item/12699-petar-grbic-student-iz-mlina-pokrenuo-lakat-aplikaciju-koja-ekipu-potice-na-druzenje-uzivo"],
+  ["Dubrovački dnevnik", "Student iz Dubrovnika lansira aplikaciju za druženje s ekipom", "2026-11-30", "https://dubrovackidnevnik.net.hr/lifestyle/student-iz-dubrovnika-lansira-aplikaciju-za-druzenje-s-ekipom"],
+  ["Dubrovnik Portal", "Student iz Dubrovnika sutra lansira LAKAT – Aplikacija za druženje s ekipom", "2026-11-30", "https://dubrovnikportal.com/novosti/student-iz-dubrovnika-sutra-lansira-lakat-aplikacija-za-druzenje-s-ekipom/"],
+  ["DuList", "'TKO JE VANI?' Dubrovački student Petar Grbić osmislio aplikaciju LAKAT koja okuplja ekipu", "2026-11-30", "https://dulist.hr/tko-je-vani-dubrovacki-student-petar-grbic-osmislio-aplikaciju-lakat-koja-okuplja-ekipu/1059752/"],
+  ["N1", "Hrvati razvili aplikaciju za druženje: Ima jednu posebno zanimljivu mogućnost", "2026-11-23", "https://n1info.hr/magazin/tehnologija/lakat-hrvatska-aplikacija-spontana-druzenja/"],
+];
+
+function datum(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d}. ${m}. ${y}.`;
+}
+
 function Tekst({ t, jezik }) {
   return (
     <article lang={jezik} className="grid gap-3 text-[16px] leading-relaxed text-soft select-text">
@@ -87,6 +102,25 @@ export default function Press() {
             .
           </p>
         </div>
+      </section>
+
+      <section className="grid gap-5">
+        <h2 className="font-display text-[34px] leading-none uppercase">
+          Pisali su o nama<span className="text-accent">.</span>
+        </h2>
+        <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
+          {CLANCI.map(([medij, naslov, dan, href]) => (
+            <li key={href} className="bg-surface">
+              <a href={href} target="_blank" rel="noopener" className="grid min-h-[44px] gap-1 px-4 py-3 transition-colors hover:bg-[#1c1c20]">
+                <span className="flex items-baseline justify-between gap-3 text-[12px] font-semibold tracking-[0.08em] text-muted uppercase">
+                  <span>{medij}</span>
+                  <time dateTime={dan} className="shrink-0 tabular-nums">{datum(dan)}</time>
+                </span>
+                <span className="text-[16px] font-semibold leading-snug text-fg text-pretty">{naslov}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="grid gap-5">

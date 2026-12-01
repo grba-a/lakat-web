@@ -63,7 +63,7 @@ export default function StoJeLakat() {
         {LAKAT_11 && (
           <>
             <h3 className="pt-4 font-display text-[22px] leading-none text-fg uppercase">
-              Novo u 1.1<span className="text-accent">.</span>
+              Novo u 1.1 i 1.1.1<span className="text-accent">.</span>
             </h3>
             <dl className="grid gap-4">
               {[...TURA_11, ...JOS_11].map((f) => (

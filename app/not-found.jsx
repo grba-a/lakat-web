@@ -15,7 +15,7 @@ export default function NotFound() {
         href="/"
         className="inline-flex min-h-[52px] items-center justify-center justify-self-start rounded-full bg-accent px-6 text-[16px] font-bold text-[#052e16]"
       >
-        Natrag na odbrojavanje
+        Natrag za šank
       </Link>
     </main>
   );

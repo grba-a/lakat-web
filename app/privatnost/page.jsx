@@ -242,7 +242,7 @@ export default function PrivatnostPage() {
           (Supabase, regija eu-west-1, EU).
         </p>
         <p>
-          <b>Koliko dugo:</b> do 60 dana nakon što ti pošaljemo zadnji najavljeni mail, ili dok ne povučeš privolu. Ako se 1. 12.
+          <b>Koliko dugo:</b> do 60 dana nakon što ti pošaljemo zadnji najavljeni mail, ili dok ne povučeš privolu. Ako se
           registriraš u aplikaciji, rezervirano ime prelazi na tvoj račun, a upis na listi se briše.
         </p>
         <p>

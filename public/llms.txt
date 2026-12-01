@@ -2,12 +2,12 @@
 
 > LAKAT je aplikacija za druženje s ekipom. Na karti vidiš tko je od pajdaša vani i objaviš rundu, fotku s mjesta gdje se družite. Vide je samo pajdaši koje prihvatiš, a javno samo kad to sam upališ. Krigla, tvoj lik u aplikaciji, daje zadatke i pamti večeri.
 
-Na iPhoneu od 1. 12. 2026. (iOS 26 ili noviji). Android stiže kasnije. LAKAT je besplatan i samo za punoljetne (18+). Radi ga Petar Grbić. Kontakt: support@laktarenje.com.
+Na iPhoneu od 1. 12. 2026. (iOS 26 ili noviji): https://apps.apple.com/hr/app/lakat/id6823792924 Android stiže kasnije. LAKAT je besplatan i samo za punoljetne (18+). Radi ga Petar Grbić. Kontakt: support@laktarenje.com.
 
 ## Stranice
 
 - [Što je LAKAT](https://laktarenje.com/sto-je-lakat): opis, funkcije, tko te vidi, datumi, pitanja i odgovori
-- [Press](https://laktarenje.com/press): opis za medije, ekrani, najava, Krigla
+- [Press](https://laktarenje.com/press): opis za medije, ekrani, najava, Krigla, članci o LAKTU
 - [Pravila privatnosti](https://laktarenje.com/privatnost): koji se podaci spremaju, tko ih vidi, brisanje računa
 - [Uvjeti korištenja](https://laktarenje.com/uvjeti): pravila ponašanja, prijave i blokade
 

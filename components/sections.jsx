@@ -164,7 +164,7 @@ export function Privacy({ live = false }) {
   return (
     <>
       <PrivacyWords dodatak={LAKAT_11 ? <Privatnost11 /> : null}>
-        <KriglaListe />
+        {!live && <KriglaListe />}
       </PrivacyWords>
       {!live && (
         <div className="mx-auto grid max-w-6xl justify-items-center px-5 pb-16 md:justify-items-start">

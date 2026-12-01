@@ -10,7 +10,7 @@ export async function generateMetadata({ params, searchParams }) {
   const z = procitaj(await params, await searchParams);
   if (!z) return { robots: { index: false, follow: false } };
   const naslov = `${z.naziv}: ${z.od} ima ${z.broj}. Sruši to.`;
-  const opis = "Igra iz LAKTA, aplikacije za druženje s ekipom. Rekord vide samo pajdaši.";
+  const opis = "Igra iz LAKTA, aplikacije za druženje s ekipom. Prvaka igre vidi cijeli LAKAT.";
   // Pretpregled u chatu nosi rekord, ne opću najavu stranice (layout openGraph se ovdje zamjenjuje cijeli).
   // Slika je ruta, ne opengraph-image: ta ne vidi ?od=, a ime je pola poruke.
   const slika = `/z/${z.igra}/${z.broj}/slika?od=${encodeURIComponent(z.od)}`;
