@@ -562,14 +562,22 @@ export function Instagram({ ig, niz }) {
       </Odjeljak>
     );
   }
-  const { profil, objave } = ig;
+  const { profil, objave, uvidi } = ig;
   const zadnjih = objave.slice(0, 10);
   const prosjek = (k) => (zadnjih.length ? Math.round((zadnjih.reduce((x, o) => x + o[k], 0) / zadnjih.length) * 10) / 10 : null);
-  const najbolja = [...objave].sort((a, b) => b.lajkovi + b.komentari - (a.lajkovi + a.komentari))[0];
+  const imaPreglede = objave.some((o) => o.pregledi != null);
+  // Rangira samo izmjerene objave: „nema podatka“ nije nula (Codex 1. 12.).
+  const najbolja = imaPreglede
+    ? [...objave].filter((o) => o.pregledi != null).sort((a, b) => b.pregledi - a.pregledi)[0]
+    : [...objave].sort((a, b) => b.lajkovi + b.komentari - (a.lajkovi + a.komentari))[0];
+  const iliCrta = (x) => (x == null ? "—" : broj(x));
   const prvi = niz?.[0];
   const rast = prvi && niz.length > 1 ? profil.pratitelji - prvi.pratitelji : null;
+  const dani = uvidi?.dani ?? [];
+  const t = uvidi?.tjedan ?? {};
+  const zadnjiDan = dani[dani.length - 1];
   return (
-    <Odjeljak id="instagram" naslov="Instagram." pod={`@${profil.korisnik} · javni brojevi računa, uživo. Doseg i pregledi traže dodatnu Metinu dozvolu (nije uključena).`}>
+    <Odjeljak id="instagram" naslov="Instagram." pod={`@${profil.korisnik} · uživo iz Mete${uvidi ? "" : " · uvidi (doseg, pregledi) trenutno ne stižu"}.`}>
       <Plocice>
         <Plocica
           i={0}
@@ -578,40 +586,61 @@ export function Instagram({ ig, niz }) {
           trend={niz && niz.length > 1 ? niz.map((d) => d.pratitelji) : null}
           ispod={rast == null ? "rast se bilježi od 11. 11." : <Promjena sad={profil.pratitelji} prije={prvi.pratitelji} />}
         />
-        <Plocica i={1} oznaka="Objave" vrijednost={broj(profil.objave)} ispod={`prati ${broj(profil.prati)}`} />
-        <Plocica i={2} oznaka="Lajkova / objava" vrijednost={zarez(prosjek("lajkovi") ?? "—")} ispod="prosjek zadnjih 10" />
-        <Plocica i={3} oznaka="Komentara / objava" vrijednost={zarez(prosjek("komentari") ?? "—")} ispod="prosjek zadnjih 10" />
+        {uvidi ? (
+          <>
+            <Plocica i={1} oznaka="Doseg, zadnji dan" vrijednost={iliCrta(zadnjiDan?.doseg)} trend={dani.length > 1 ? dani.map((d) => d.doseg) : null} ispod={zadnjiDan ? datum(zadnjiDan.dan) : "nema podatka"} />
+            <Plocica i={2} oznaka="Pregledi, 7 dana" vrijednost={iliCrta(t.pregledi)} ispod={t.angazirani == null ? "nema podatka" : `${broj(t.angazirani)} angažiranih računa`} />
+            <Plocica i={3} oznaka="Klik na link, 7 dana" vrijednost={iliCrta(t.klikovi)} ton={t.klikovi ? "up" : undefined} ispod="link u biu → laktarenje.com" />
+          </>
+        ) : (
+          <>
+            <Plocica i={1} oznaka="Objave" vrijednost={broj(profil.objave)} ispod={`prati ${broj(profil.prati)}`} />
+            <Plocica i={2} oznaka="Lajkova / objava" vrijednost={zarez(prosjek("lajkovi") ?? "—")} ispod="prosjek zadnjih 10" />
+            <Plocica i={3} oznaka="Komentara / objava" vrijednost={zarez(prosjek("komentari") ?? "—")} ispod="prosjek zadnjih 10" />
+          </>
+        )}
       </Plocice>
       <div className="grid gap-3 xl:grid-cols-12">
+        {dani.length > 1 && (
+          <div className="min-w-0 xl:col-span-7">
+            <Kartica id="ig-doseg" naslov="Doseg po danu" pod="Različiti računi koji su vidjeli @lakat_app, 14 dana.">
+              <Stupci redovi={dani} polje="doseg" oznaka="Doseg" />
+            </Kartica>
+          </div>
+        )}
         <div className="min-w-0 xl:col-span-5">
-          <Kartica id="ig-najbolja" naslov="Najbolja objava" pod="Najviše lajkova i komentara od zadnjih 25.">
+          <Kartica id="ig-najbolja" naslov="Najbolja objava" pod={imaPreglede ? "Najviše pregleda od zadnjih 12." : "Najviše lajkova i komentara od zadnjih 25."}>
             {najbolja ? (
               <a href={najbolja.link} target="_blank" rel="noopener noreferrer" className="row flex flex-col gap-2 rounded-[var(--r-md)] border border-[color:var(--a-line)] p-3">
                 <span className="lbl">{datum(najbolja.dan)} · {najbolja.vrsta} ↗</span>
                 <span className="mono text-[12px] normal-case leading-relaxed">{najbolja.opis || "bez opisa"}</span>
-                <span className="num up text-[2.2rem]">♥ {broj(najbolja.lajkovi)} <span className="text-[color:var(--a-mute)]">· {broj(najbolja.komentari)} kom.</span></span>
+                <span className="num up text-[2.2rem]">
+                  {imaPreglede ? `${broj(najbolja.pregledi)} pregleda` : `♥ ${broj(najbolja.lajkovi)}`}{" "}
+                  <span className="text-[color:var(--a-mute)]">{imaPreglede ? `· ♥ ${broj(najbolja.lajkovi)}` : `· ${broj(najbolja.komentari)} kom.`}</span>
+                </span>
               </a>
             ) : (
               <p className="mono text-[11px] text-[color:var(--a-mute)]">Još nema objava.</p>
             )}
           </Kartica>
         </div>
-        <div className="min-w-0 xl:col-span-7">
-          <Kartica id="ig-lajkovi" naslov="Lajkovi po objavi" pod="Zadnjih 12 objava, najnovija gore.">
-            <Trake redovi={objave.slice(0, 12).map((o) => ({ k: `${datum(o.dan)} ${o.vrsta}`, v: o.lajkovi, n: `${o.komentari} kom.` }))} />
+        <div className="min-w-0 xl:col-span-12">
+          <Kartica id="ig-po-objavi" naslov={imaPreglede ? "Pregledi po objavi" : "Lajkovi po objavi"} pod="Zadnjih 12 objava, najnovija gore.">
+            <Trake
+              redovi={(imaPreglede ? objave.slice(0, 12).filter((o) => o.pregledi != null) : objave.slice(0, 12)).map((o) =>
+                imaPreglede
+                  ? { k: `${datum(o.dan)} ${o.vrsta}`, v: o.pregledi, n: `♥ ${o.lajkovi}` }
+                  : { k: `${datum(o.dan)} ${o.vrsta}`, v: o.lajkovi, n: `${o.komentari} kom.` }
+              )}
+            />
           </Kartica>
         </div>
       </div>
-      {niz && niz.length > 1 && (
-        <Kartica id="ig-rast" naslov="Pratitelji po danu" pod="Jedna snimka dnevno, od 11. 11.">
-          <Stupci redovi={niz} polje="pratitelji" oznaka="Pratitelji" />
-        </Kartica>
-      )}
       <Kartica id="ig-objave" naslov="Objave" pod="Zadnjih 25. Klik na zaglavlje sortira.">
         <Tablica
           naziv="instagram-objave"
-          stupci={["Dan", "Vrsta", "Opis", "Lajkovi", "Komentari"]}
-          redovi={objave.map((o) => [{ t: datum(o.dan), v: o.dan }, o.vrsta, { t: o.opis || "—", v: o.opis }, broj(o.lajkovi), broj(o.komentari)])}
+          stupci={["Dan", "Vrsta", "Opis", "Pregledi", "Lajkovi"]}
+          redovi={objave.map((o) => [{ t: datum(o.dan), v: o.dan }, o.vrsta, { t: o.opis || "—", v: o.opis }, o.pregledi == null ? "—" : broj(o.pregledi), broj(o.lajkovi)])}
         />
       </Kartica>
     </Odjeljak>
