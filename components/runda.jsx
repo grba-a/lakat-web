@@ -7,7 +7,7 @@ import { PrvoZvono } from "./prvo-zvono";
 import { Jos12 } from "./jos-12";
 import { Docek } from "./docek";
 import { Reveal } from "./reveal";
-import { APP_STORE, LAKAT_12, docekDolazi, isLive, isPreorder, prvoZvonoDolazi } from "@/lib/launch";
+import { APP_STORE, LAKAT_12, docekDolazi, isLive, isPreorder, nowMs, prvoZvonoDolazi } from "@/lib/launch";
 
 // Novi web, smjer A „Runda" (Petar 29. 11., artifact HcApAytkzRWt6885hJUEVf, po uzoru na Locket):
 // jedno pitanje, jedan gumb, proizvod u pokretu. Krigla izviruje sa strane dok skrolaš.
@@ -31,8 +31,10 @@ function Badge({ ct, live, preorder }) {
 }
 
 export function Runda() {
-  const live = isLive();
-  const preorder = !live && isPreorder();
+  // Jedno vrijeme za cijelu stranicu (Codex h Low): Prvo zvono i Doček se nikad ne vide zajedno na prijelazu.
+  const sad = nowMs();
+  const live = isLive(sad);
+  const preorder = !live && isPreorder(sad);
   return (
     <div className="bez-lova">
       <style>{`.bez-lova [data-lov] { display: none }`}</style>
@@ -130,9 +132,9 @@ export function Runda() {
           </ul>
         </section>
 
-        {prvoZvonoDolazi() && <PrvoZvono />}
+        {prvoZvonoDolazi(sad) && <PrvoZvono />}
         {/* Doček (Petar 2. 12.): na mjestu Prvog zvona od 5. 12. do kraja eventa 1. 1. */}
-        {docekDolazi() && <Docek />}
+        {docekDolazi(sad) && <Docek />}
 
         {/* 1.2 (Petar 2. 12.): novosti iz odobrenog „Što je novo“, tek kad je 1.2 pušten. */}
         {LAKAT_12 && <Jos12 />}
