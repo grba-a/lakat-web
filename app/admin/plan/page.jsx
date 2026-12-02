@@ -6,7 +6,7 @@ import { adminUkljucen, jesamLiAdmin } from "@/lib/admin";
 import { LAUNCH } from "@/lib/launch";
 import { REDOVI, planKartice } from "@/lib/plan";
 import { Odbrojavanje } from "../zivo";
-import { Sat, TvOkvir } from "../tv/vrtnja";
+import { PlanOkvir, Sat } from "./okvir";
 import { Kalendar } from "./kalendar";
 
 export const metadata = { title: "Plan · LAKAT", robots: { index: false, follow: false } };
@@ -80,7 +80,7 @@ export default async function PlanPage({ searchParams }) {
   };
 
   return (
-    <TvOkvir sat={<Sat />} oznaka="PLAN">
+    <PlanOkvir sat={<Sat />}>
       <Kalendar
         v={v}
         d={d}
@@ -96,6 +96,6 @@ export default async function PlanPage({ searchParams }) {
         greska={greska}
         lansiranje={<Odbrojavanje cilj={LAUNCH} className="num up block text-[clamp(1.2rem,1.8vw,2.4rem)]" />}
       />
-    </TvOkvir>
+    </PlanOkvir>
   );
 }
