@@ -41,10 +41,13 @@ export function TrebaTebe({ uzbune }) {
   );
 }
 
-export function Danas({ p, gl, por }) {
+export function Danas({ p, gl, por, niz }) {
   const g = gl?.podaci;
   const hr = por?.drustvene?.find((x) => x.zemlja === "hr");
   const ostale = (por?.drustvene ?? []).filter((x) => x.zemlja !== "hr" && x.mjesto);
+  // Najbolje mjesto u zadnjih 7 dana iz admin_poredak (upis jednom na sat).
+  const tjedan = (niz?.podaci ?? []).filter((x) => x.zemlja === "hr" && x.ljestvica === "drustvene" && x.najbolje != null).slice(-7);
+  const najbolje = tjedan.length ? Math.min(...tjedan.map((x) => x.najbolje)) : null;
   return (
     <Blok id="danas" rb="02" naslov="Danas">
       <Plocice>
@@ -64,7 +67,7 @@ export function Danas({ p, gl, por }) {
           ispod={
             por?.greska
               ? por.greska
-              : ["Društvene mreže", por?.svePlatformeHr?.mjesto ? `sve aplikacije #${por.svePlatformeHr.mjesto}` : null, ...ostale.map((x) => `${x.ime} #${x.mjesto}`)]
+              : ["Društvene mreže", najbolje ? `najbolje 7 d #${najbolje}` : null, por?.svePlatformeHr?.mjesto ? `sve aplikacije #${por.svePlatformeHr.mjesto}` : null, ...ostale.map((x) => `${x.ime} #${x.mjesto}`)]
                   .filter(Boolean)
                   .join(" · ")
           }
@@ -126,12 +129,15 @@ export function StoRade({ p, oznaka }) {
   const b = p.bodovi ?? {};
   const kupnje = (b.kupnje ?? []).reduce((s, x) => s + (Number(x.broj) || 0), 0);
   const igra = (p.igre ?? []).find((g) => g.partije != null);
+  // Odaziv na zvono (Petar 1. 12. „zvono“ Da): runde „Sad ili nikad“ prema poslanim zvonima u razdoblju.
+  const zvona = (p.puls ?? []).find((x) => x.kljuc === "push.poslano.sad_ili_nikad")?.broj ?? null;
+  const odaziv = z.sad_ili_nikad != null && zvona ? Math.round((z.sad_ili_nikad / zvona) * 100) : null;
   const radnje = { app: "Otvorio app", runda: "Objavio rundu", igra: "Igrao", reakcija: "Reagirao", komentar: "Komentirao" };
   return (
     <Blok id="sto-rade" rb="04" naslov="Što rade" desno={oznaka}>
       <Plocice>
         <Plocica i={0} oznaka="Runde" vrijednost={broj(k.runde?.sad)} ton="up" mala ispod={<Promjena sad={k.runde?.sad} prije={k.runde?.prije} />} />
-        <Plocica i={1} oznaka="Sad ili nikad" vrijednost={z.sad_ili_nikad == null ? "< 3" : broj(z.sad_ili_nikad)} mala ispod="rundi na zvono" />
+        <Plocica i={1} oznaka="Sad ili nikad" vrijednost={z.sad_ili_nikad == null ? "< 3" : broj(z.sad_ili_nikad)} mala ispod={odaziv != null ? `rundi · ${odaziv} % od ${broj(zvona)} zvona` : "rundi na zvono"} />
         <Plocica i={2} oznaka="Partije" vrijednost={broj(k.partije?.sad)} mala ispod={igra ? `najviše ${IGRE[igra.igra] ?? igra.igra} (${broj(igra.partije)})` : "—"} />
         <Plocica i={3} oznaka="Dućan" vrijednost={broj(kupnje)} mala ispod={`kupnji · ${broj(b.potroseno)} aura potrošeno`} />
       </Plocice>
@@ -165,6 +171,21 @@ export function VaniONama({ ig, asc }) {
           ispod={r?.ok ? `${broj(r.ukupno)} recenzija` : r?.greska ?? "—"}
         />
       </Plocice>
+      {(r?.zadnje ?? []).length > 0 && (
+        <Kartica id="recenzije" naslov="Zadnje recenzije" pod="App Store, bez imena autora. 1–2★ u zadnjih 48 h diže uzbunu.">
+          <ul className="mono flex flex-col text-[11.5px] normal-case">
+            {r.zadnje.slice(0, 5).map((x) => (
+              <li key={x.id} className="flex flex-wrap items-baseline gap-x-3 border-b border-[color:var(--a-line)] py-2 last:border-0">
+                <b style={{ color: x.ocjena <= 2 ? "var(--a-alarm)" : x.ocjena === 3 ? "var(--a-warn)" : "var(--a-live)" }}>{"★".repeat(x.ocjena ?? 0)}</b>
+                <span className="min-w-0 flex-1">{x.naslov || "bez naslova"}</span>
+                <span className="text-[color:var(--a-mute)]">
+                  {x.zemlja ?? ""} {x.kad ? datum(x.kad) : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Kartica>
+      )}
     </Blok>
   );
 }
