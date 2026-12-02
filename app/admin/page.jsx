@@ -148,7 +148,7 @@ export default async function AdminPage({ searchParams }) {
       ) : (
         <Upozorenje>{pr.greska}</Upozorenje>
       )}
-      <VaniONama ig={ig} asc={asc} mo={mo} oznaka={dana === 180 ? `Razdoblje od ${datum(odIzvora)}.` : null} />
+      <VaniONama ig={ig} asc={asc} mo={mo} oznaka={dana === 180 ? `razdoblje od ${datum(odIzvora)}` : null} />
       <SustavRed cr={cr} bz={bz} bk={bk} sm={sm} sp={prom} />
 
       <section aria-label="Detalji" className="flex flex-col">

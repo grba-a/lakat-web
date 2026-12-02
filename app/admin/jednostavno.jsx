@@ -165,7 +165,7 @@ export function VaniONama({ ig, asc, mo, oznaka }) {
       <Plocice>
         <Plocica i={0} oznaka="IG pratitelji" vrijednost={ig?.profil ? broj(ig.profil.pratitelji) : "—"} mala ispod={ig?.greska ? "Instagram se ne javlja" : `${broj(ig?.profil?.objave)} objava`} />
         <Plocica i={1} oznaka="IG pregledi, 7 d" vrijednost={broj(t?.pregledi)} mala ispod={zadnji ? `doseg jučer ${broj(zadnji.doseg)}` : "—"} />
-        <Plocica i={2} oznaka="IG klik na link, 7 d" vrijednost={broj(t?.klikovi)} mala ispod="Instagramov broj" />
+        <Plocica i={2} oznaka="IG klik, 7 d" vrijednost={broj(t?.klikovi)} mala ispod="Instagramov broj" />
         <Plocica
           i={3}
           oznaka="App Store ocjena"
@@ -210,7 +210,7 @@ function MetaOglasi({ mo, oznaka }) {
     <Kartica
       id="meta-oglasi"
       naslov="Meta oglasi"
-      pod={k ? `${k.ime}: ${k.stanje}${k.do ? `, do ${datum(k.do)}` : ""}. ${oznaka ?? ""}` : "Nema kampanja."}
+      pod={k ? [`${k.ime}: ${k.stanje}${k.do ? `, do ${datum(k.do)}` : ""}`, oznaka].filter(Boolean).join(" · ") : "Nema kampanja."}
     >
       <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--r-md)] border border-[color:var(--a-line)] bg-[color:var(--a-line)] md:grid-cols-4">
         {stavke.map(([ime, v]) => (
