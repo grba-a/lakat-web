@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { AppStoreBadge } from "@/components/app-store-badge";
 import { faqZa } from "@/lib/faq";
-import { FEATURES, JOS, JOS_11, TURA_11 } from "@/lib/features";
+import { FEATURES, JOS, JOS_11, JOS_12, TURA_11 } from "@/lib/features";
 import { faqGraf, mrvice } from "@/lib/jsonld";
-import { APP_STORE, LAKAT_11, isLive, isPreorder } from "@/lib/launch";
+import { APP_STORE, LAKAT_11, LAKAT_12, isLive, isPreorder } from "@/lib/launch";
 import { KAD, MREZE, ODLOMAK, kadSad } from "@/lib/opis";
 import { jsonLd, stranica } from "@/lib/seo";
 
@@ -59,6 +59,22 @@ export default function StoJeLakat() {
             </div>
           ))}
         </dl>
+        {/* 1.2 (Petar 2. 12.): novosti iz 1.2 iznad 1.1, samo kad je 1.2 pušten. */}
+        {LAKAT_12 && (
+          <>
+            <h3 className="pt-4 font-display text-[22px] leading-none text-fg uppercase">
+              Novo u 1.2<span className="text-accent">.</span>
+            </h3>
+            <dl className="grid gap-4">
+              {JOS_12.map((f) => (
+                <div key={f.id} className="grid gap-1">
+                  <dt className="font-semibold text-fg">{f.name}</dt>
+                  <dd>{f.line}</dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        )}
         {/* 1.1 (kartica „stojelakat“): novosti iz 1.1, samo kad je 1.1 upaljen. */}
         {LAKAT_11 && (
           <>

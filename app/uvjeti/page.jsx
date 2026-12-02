@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { stranica } from "@/lib/seo";
+import { LAKAT_12 } from "@/lib/launch";
 import { PravnaStranica, Odjeljak, Popis, VODITELJ } from "../pravno";
 
 export const metadata = stranica({
@@ -18,7 +19,11 @@ export default function UvjetiPage() {
   return (
     <PravnaStranica
       naslov="Uvjeti korištenja"
-      verzija="Verzija 1.1 · studeni 2026. (pojašnjenja za iOS 1.1, bez novih obveza)"
+      verzija={
+        LAKAT_12
+          ? "Verzija 1.2 · prosinac 2026. (iOS 1.2: jedna prijava gole ili tuđe slike odmah je skriva; bez novih obveza)"
+          : "Verzija 1.1 · studeni 2026. (pojašnjenja za iOS 1.1, bez novih obveza)"
+      }
       sazetak={[
         "LAKAT je za punoljetne. Ako nisi, doviđenja.",
         "Psuj slobodno. Mržnja, prijetnje, psovanje Boga i vjere, golotinja i tuđe slike bez pristanka ne prolaze. Nula tolerancije.",
@@ -71,6 +76,10 @@ export default function UvjetiPage() {
             "Automatski filter odbije komentar, username ili tekst na fotki s mržnjom, prijetnjama ili psovanjem Boga.",
             "Svaku rundu i svaki profil možeš prijaviti ili blokirati. Blokirani te više ne vidi, ni ti njega.",
             "Javna runda se sama sakrije kad je prijave dvije različite osobe, dok je ne pogledamo.",
+            // 1.2 (lakat-pwa-1-2/supabase-lakat12-moderacija.sql): razlog „neprimjereno“ ili „tuđa slika“, prijavitelj rundu vidi.
+            ...(LAKAT_12
+              ? ["Rundu s golotinjom ili s nekim tko nije pristao biti na slici dovoljno je prijaviti jednom: odmah se skrije svima osim autoru, dok je ne pogledamo."]
+              : []),
             "Prijave pregledavamo što prije, u pravilu unutar 24 sata.",
             "Kad maknemo tvoj sadržaj, u appu ti kažemo što i zašto. Ako se ne slažeš, stisni „Žali se” ili piši na e-mail i odgovorit ćemo.",
             "Za teže ili ponovljene prekršaje zatvaramo račun.",
