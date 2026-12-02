@@ -76,9 +76,10 @@ export default function UvjetiPage() {
             "Automatski filter odbije komentar, username ili tekst na fotki s mržnjom, prijetnjama ili psovanjem Boga.",
             "Svaku rundu i svaki profil možeš prijaviti ili blokirati. Blokirani te više ne vidi, ni ti njega.",
             "Javna runda se sama sakrije kad je prijave dvije različite osobe, dok je ne pogledamo.",
-            // 1.2 (lakat-pwa-1-2/supabase-lakat12-moderacija.sql): razlog „neprimjereno“ ili „tuđa slika“, prijavitelj rundu vidi.
+            // 1.2 (lakat-pwa-1-2/supabase-lakat12-moderacija.sql): razlog „neprimjereno“ ili „tuđa slika“; prijaviti može samo
+            // onaj tko rundu vidi. Skrivenu rundu vide samo autor i mi (admin) dok ne odlučimo (Codex r4b).
             ...(LAKAT_12
-              ? ["Rundu s golotinjom ili s nekim tko nije pristao biti na slici dovoljno je prijaviti jednom: odmah se skrije svima osim autoru, dok je ne pogledamo."]
+              ? ["Rundu s golotinjom ili s nekim tko nije pristao biti na slici dovoljno je prijaviti jednom: odmah se skrije svima osim autoru, dok je mi ne pogledamo."]
               : []),
             "Prijave pregledavamo što prije, u pravilu unutar 24 sata.",
             "Kad maknemo tvoj sadržaj, u appu ti kažemo što i zašto. Ako se ne slažeš, stisni „Žali se” ili piši na e-mail i odgovorit ćemo.",
