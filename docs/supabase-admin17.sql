@@ -178,13 +178,13 @@ create or replace function public.admin_izvori(p_od date)
  returns jsonb
  language sql
  stable security definer
- set search_path to public
+ set search_path to public, pg_temp
 as $function$
   with x as (
     select izvor,
       coalesce(sum(broj) filter (where korak = 'posjet'), 0) as posjet,
       coalesce(sum(broj) filter (where korak = 'app_store'), 0) as app_store
-    from web_koraci
+    from public.web_koraci
     where dan >= p_od and korak in ('posjet', 'app_store')
     group by izvor
   ),

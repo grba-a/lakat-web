@@ -67,7 +67,7 @@ export function Tablica({ stupci, redovi, naziv = "tablica" }) {
                     <button
                       type="button"
                       onClick={() => klik(i)}
-                      className={`chip inline-flex min-h-9 w-full items-center gap-1 py-1.5 pr-3 ${i ? "justify-end" : ""} ${aktivan ? "up" : ""}`}
+                      className={`chip inline-flex min-h-11 w-full items-center gap-1 py-1.5 pr-3 ${i ? "justify-end" : ""} ${aktivan ? "up" : ""}`}
                     >
                       {s}
                       <span aria-hidden="true" className={aktivan ? "" : "opacity-30"}>
@@ -99,7 +99,7 @@ export function Tablica({ stupci, redovi, naziv = "tablica" }) {
           </tbody>
         </table>
       </div>
-      <button type="button" onClick={izvoz} className="chip mono self-end border border-[color:var(--a-line)] px-2.5 py-1.5 text-[10.5px] text-[color:var(--a-mute)]">
+      <button type="button" onClick={izvoz} className="chip mono inline-flex min-h-11 min-w-11 items-center self-end border border-[color:var(--a-line)] px-3 text-[10.5px] text-[color:var(--a-mute)]">
         [ ↓ CSV ]
       </button>
     </div>

@@ -41,12 +41,13 @@ export function TrebaTebe({ uzbune }) {
   );
 }
 
-export function Danas({ p, gl, por, niz }) {
+export function Danas({ p, gl, por, niz, danas }) {
   const g = gl?.podaci;
   const hr = por?.drustvene?.find((x) => x.zemlja === "hr");
   const ostale = (por?.drustvene ?? []).filter((x) => x.zemlja !== "hr" && x.mjesto);
-  // Najbolje mjesto u zadnjih 7 dana iz admin_poredak (upis jednom na sat).
-  const tjedan = (niz?.podaci ?? []).filter((x) => x.zemlja === "hr" && x.ljestvica === "drustvene" && x.najbolje != null).slice(-7);
+  // Najbolje mjesto u zadnjih 7 kalendarskih dana (Zagreb) iz admin_poredak; stariji dani ne ulaze (Codex 2. 12. r2).
+  const prije7 = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zagreb" }).format(new Date(Date.parse(`${danas}T12:00:00Z`) - 6 * 864e5));
+  const tjedan = (niz?.podaci ?? []).filter((x) => x.zemlja === "hr" && x.ljestvica === "drustvene" && x.najbolje != null && x.dan >= prije7 && x.dan <= danas);
   const najbolje = tjedan.length ? Math.min(...tjedan.map((x) => x.najbolje)) : null;
   return (
     <Blok id="danas" rb="02" naslov="Danas">
@@ -67,7 +68,7 @@ export function Danas({ p, gl, por, niz }) {
           ispod={
             por?.greska
               ? por.greska
-              : ["Društvene mreže", najbolje ? `najbolje 7 d #${najbolje}` : null, por?.svePlatformeHr?.mjesto ? `sve aplikacije #${por.svePlatformeHr.mjesto}` : null, ...ostale.map((x) => `${x.ime} #${x.mjesto}`)]
+              : ["Društvene mreže", por?.staro ? "zadnje mjerenje" : null, najbolje ? `najbolje 7 d #${najbolje}` : null, por?.svePlatformeHr?.mjesto ? `sve aplikacije #${por.svePlatformeHr.mjesto}` : null, ...ostale.map((x) => `${x.ime} #${x.mjesto}`)]
                   .filter(Boolean)
                   .join(" · ")
           }
@@ -83,12 +84,14 @@ export function Rast({ p, nz, mjera, asc, izvori, od, oznaka }) {
   const l = p.lijevak ?? {};
   const pz = asc?.preuzimanja;
   const preuzeli = pz?.ok ? sumaOd(pz.dani, od, "narudzbe") : null;
+  // Apple daje najviše 30 dana unatrag (lib/asc.js); kad razdoblje počinje ranije, broj je samo za zadnjih 30 d.
+  const odreziano = pz?.ok && (pz.dani?.length ?? 0) >= 30 && pz.dani[0].dan > od;
   return (
     <Blok id="rast" rb="03" naslov="Rast" desno={oznaka}>
       <Plocice>
         <Plocica i={0} oznaka="Novi profili" vrijednost={broj(k.novi?.sad)} ton="up" ispod={<Promjena sad={k.novi?.sad} prije={k.novi?.prije} />} />
         <Plocica i={1} oznaka="Aktivni ljudi" vrijednost={broj(k.aktivni?.sad)} ispod={<Promjena sad={k.aktivni?.sad} prije={k.aktivni?.prije} />} />
-        <Plocica i={2} oznaka="Preuzeli (Apple)" vrijednost={broj(preuzeli)} ispod="prva preuzimanja, Apple kasni dan" />
+        <Plocica i={2} oznaka="Preuzeli (Apple)" vrijednost={broj(preuzeli)} ispod={odreziano ? "samo zadnjih 30 d, Apple kasni dan" : "prva preuzimanja, Apple kasni dan"} />
         <Plocica i={3} oznaka="Nova pajdaštva" vrijednost={broj(k.pajdastva?.sad)} ispod={<Promjena sad={k.pajdastva?.sad} prije={k.pajdastva?.prije} />} />
       </Plocice>
       {p.dana > 1 && (
@@ -152,7 +155,7 @@ export function StoRade({ p, oznaka }) {
   );
 }
 
-export function VaniONama({ ig, asc }) {
+export function VaniONama({ ig, asc, mo, oznaka }) {
   const t = ig?.uvidi?.tjedan;
   const zadnji = ig?.uvidi?.dani?.at(-1);
   const r = asc?.recenzije;
@@ -171,6 +174,7 @@ export function VaniONama({ ig, asc }) {
           ispod={r?.ok ? `${broj(r.ukupno)} recenzija` : r?.greska ?? "—"}
         />
       </Plocice>
+      {mo && <MetaOglasi mo={mo} oznaka={oznaka} />}
       {(r?.zadnje ?? []).length > 0 && (
         <Kartica id="recenzije" naslov="Zadnje recenzije" pod="App Store, bez imena autora. 1–2★ u zadnjih 48 h diže uzbunu.">
           <ul className="mono flex flex-col text-[11.5px] normal-case">
@@ -190,9 +194,41 @@ export function VaniONama({ ig, asc }) {
   );
 }
 
+// Meta oglasi: samo čitanje (lib/meta-oglasi.js). Oglase pali i gasi Petar u Ads Manageru.
+function MetaOglasi({ mo, oznaka }) {
+  if (mo.greska) return <p className="mono text-[11px] normal-case text-[color:var(--a-mute)]">Meta oglasi se ne javljaju ({mo.greska}).</p>;
+  const eur = (n) => (n == null ? "—" : `${zarez(Math.round(n * 100) / 100)} €`);
+  const k = mo.kampanje?.[0];
+  const r = mo.razdoblje;
+  const stavke = [
+    ["Potrošeno", mo.limit ? `${eur(mo.potroseno)} / ${eur(mo.limit)}` : eur(mo.potroseno)],
+    [`U razdoblju`, eur(r?.potroseno)],
+    ["Prikazi", broj(r?.prikazi)],
+    ["Klik na link", broj(r?.klikovi)],
+  ];
+  return (
+    <Kartica
+      id="meta-oglasi"
+      naslov="Meta oglasi"
+      pod={k ? `${k.ime}: ${k.stanje}${k.do ? `, do ${datum(k.do)}` : ""}. ${oznaka ?? ""}` : "Nema kampanja."}
+    >
+      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--r-md)] border border-[color:var(--a-line)] bg-[color:var(--a-line)] md:grid-cols-4">
+        {stavke.map(([ime, v]) => (
+          <li key={ime} className="flex flex-col gap-1 bg-[color:var(--a-bg)] px-3 py-2.5">
+            <span className="lbl">{ime}</span>
+            <span className="mono text-[15px] font-bold" style={{ color: ime === "Potrošeno" && k?.upaljena ? "var(--a-live)" : "var(--a-fg)" }}>
+              {v}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Kartica>
+  );
+}
+
 const pctBoja = (n, zuto, crveno) => (n == null ? undefined : n >= crveno ? "var(--a-alarm)" : n >= zuto ? "var(--a-warn)" : "var(--a-live)");
 
-export function SustavRed({ cr, bz, bk, sm }) {
+export function SustavRed({ cr, bz, bk, sm, sp }) {
   const redovi = cr?.redovi ?? [];
   const okPoslova = redovi.filter((r) => r.stanje === "ok" || r.stanje === "ugasen").length;
   const b = bz?.podaci;
@@ -203,10 +239,17 @@ export function SustavRed({ cr, bz, bk, sm }) {
     ["Disk baze", sm?.disk != null ? `${sm.disk} %` : "—", pctBoja(sm?.disk, 70, 85)],
     ["Spajanja", sm?.spajanja != null ? broj(sm.spajanja) : b ? broj(b.spajanja) : "—"],
     ["Brevo", bk?.ostalo != null ? `${broj(bk.ostalo)} mailova` : "—", bk?.ostalo != null ? pctBoja(5000 - bk.ostalo, 4000, 4800) : undefined],
+    // Supabase Management API (lib/supabase-promet.js): zahtjevi prema bazi i greške savjetnika sigurnosti.
+    ["Zahtjevi " + (sp?.raspon ?? "7 d"), sp?.zbroj != null ? broj(sp.zbroj) : "—"],
+    [
+      "Savjetnik",
+      sp?.savjetnik ? (sp.savjetnik.greske ? `${sp.savjetnik.greske} greš.` : "bez grešaka") : "—",
+      sp?.savjetnik ? (sp.savjetnik.greske ? "var(--a-alarm)" : "var(--a-live)") : undefined,
+    ],
   ];
   return (
     <Blok id="sustav-kratko" rb="06" naslov="Sustav" desno={sm?.greska ?? (bk?.do ? `Brevo do ${datum(bk.do)}` : null)}>
-      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--r-md)] border border-[color:var(--a-line)] bg-[color:var(--a-line)] md:grid-cols-6">
+      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--r-md)] border border-[color:var(--a-line)] bg-[color:var(--a-line)] md:grid-cols-4">
         {stavke.map(([ime, v, boja]) => (
           <li key={ime} className="flex flex-col gap-1 bg-[color:var(--a-bg)] px-3 py-2.5">
             <span className="lbl">{ime}</span>

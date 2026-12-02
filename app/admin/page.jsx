@@ -16,6 +16,8 @@ import { Kartica, Naslov, Plocica, Plocice, Stupci, Trake, Upozorenje, broj, dat
 import { Osvjezi } from "./zivo";
 import { poredak } from "@/lib/poredak";
 import { supabaseMetrike } from "@/lib/supabase-metrike";
+import { supabasePromet } from "@/lib/supabase-promet";
+import { metaOglasi } from "@/lib/meta-oglasi";
 import { Danas, Detalj, Rast as RastKratko, STANJA, StoRade, SustavRed, TrebaTebe, VaniONama } from "./jednostavno";
 import { Angazman, Baza, Cronovi, Glavni, Gradovi, Igre, Instagram, Kafici, Pregled, Push, Rast, Sustav, odjeljak } from "./odjeljci";
 
@@ -65,13 +67,14 @@ export default async function AdminPage({ searchParams }) {
   // Početak tekućeg razdoblja; izvori i preuzimanja nikad prije izlaska 1. 12. (UTM i klik na App Store broje se od tada).
   const od1 = dan(dana - 1);
   const odIzvora = od1 > "2026-12-01" ? od1 : "2026-12-01";
-  const [pr, asc, bz, nz, ig, mail, prijave, incidenti, cr, gl, aa, gr, bk, iz, por, sm, pn] = await Promise.all([
+  const [pr, asc, bz, nz, ig, mail, prijave, incidenti, cr, gl, aa, gr, bk, iz, por, sm, pn, prom, mo] = await Promise.all([
     pregled(dana), ascPregled(), bazaZdravlje(), dnevno(od2, danas), instagram(), mailovi(Math.min(dana, 90)), zadnjePrijave(), povijestUzbuna(),
     cronovi(), glavni(8), appleAnalitika(), gradovi(), brevoKrediti(), izvori(odIzvora), poredak(), supabaseMetrike(), poredakNiz(14),
+    supabasePromet(dana), metaOglasi(odIzvora),
   ]);
   // Instagram ne daje povijest pratitelja: svako otvaranje upiše današnju snimku i vrati niz.
   const igNiz = ig?.profil ? await igSnimka(ig.profil.pratitelji, ig.profil.objave) : [];
-  const uzbune = provjere({ pregled: pr, asc, baza: bz, cronovi: cr, brevo: bk, stroj: sm });
+  const uzbune = provjere({ pregled: pr, asc, baza: bz, cronovi: cr, brevo: bk, stroj: sm, oglasi: mo, promet: prom });
   const p = pr.podaci;
   const oznaka = dana === 180 ? `sve, od ${datum(p?.od ?? "2026-10-20")}` : dana === 1 ? "danas prema jučer" : `${dana} dana prema ${dana} prije`;
   // App Store odjeljak čita web korake i listu čekanja u starom obliku.
@@ -138,15 +141,15 @@ export default async function AdminPage({ searchParams }) {
       <TrebaTebe uzbune={uzbune} />
       {p ? (
         <>
-          <Danas p={p} gl={gl} por={por} niz={pn} />
+          <Danas p={p} gl={gl} por={por} niz={pn} danas={danas} />
           <RastKratko p={p} nz={nz.podaci} mjera={mjera} asc={asc} izvori={iz} od={odIzvora} oznaka={oznaka} />
           <StoRade p={p} oznaka={oznaka} />
         </>
       ) : (
         <Upozorenje>{pr.greska}</Upozorenje>
       )}
-      <VaniONama ig={ig} asc={asc} />
-      <SustavRed cr={cr} bz={bz} bk={bk} sm={sm} />
+      <VaniONama ig={ig} asc={asc} mo={mo} oznaka={dana === 180 ? `Razdoblje od ${datum(odIzvora)}.` : null} />
+      <SustavRed cr={cr} bz={bz} bk={bk} sm={sm} sp={prom} />
 
       <section aria-label="Detalji" className="flex flex-col">
         <h2 className="lbl border-b border-[color:var(--a-line)] pb-2">Detalji</h2>

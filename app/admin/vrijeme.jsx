@@ -79,7 +79,7 @@ export function Vrijeme({ sad, prije, mjere, pocetna, igre, push }) {
               type="button"
               onClick={() => setMjera(k)}
               aria-pressed={k === mjera}
-              className="filtar mono -ml-px flex h-9 items-center border border-[color:var(--a-line)] px-3 text-[11px] text-[color:var(--a-mute)] first:ml-0"
+              className="filtar mono -ml-px flex h-11 items-center border border-[color:var(--a-line)] px-3 text-[11px] text-[color:var(--a-mute)] first:ml-0"
             >
               {t}
             </button>
