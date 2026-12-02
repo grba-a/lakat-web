@@ -100,9 +100,9 @@ export function Osvjezi({ sekundi = 60 }) {
     return () => clearInterval(id);
   }, [router, sekundi]);
   return (
-    <span className="mono text-[11px] text-[color:var(--a-mute)]" aria-live="off">
-      <span className="live-dot mr-2 align-middle" aria-hidden="true" />
-      LIVE · SYNC {String(ostalo).padStart(2, "0")}s
+    <span className="mono shrink-0 whitespace-nowrap text-[11px] text-[color:var(--a-mute)]" aria-live="off">
+      <span className="live-dot mr-1.5 align-middle" aria-hidden="true" />
+      {String(ostalo).padStart(2, "0")}s
     </span>
   );
 }

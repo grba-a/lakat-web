@@ -67,7 +67,7 @@ const malo = (n) => (n == null ? "< 3" : broj(n));
 const zarez = (n) => String(n).replace(".", ",");
 
 // Promjena prema prethodnom razdoblju iste duljine. `obrnuto` = manje je bolje (npr. greške).
-function Promjena({ sad, prije, obrnuto }) {
+export function Promjena({ sad, prije, obrnuto }) {
   if (sad == null || prije == null) return null;
   const r = Number(sad) - Number(prije);
   if (r === 0) return <span>= isto kao prije</span>;
@@ -95,6 +95,24 @@ function Odjeljak({ id, naslov, pod, children }) {
   );
 }
 
+const MJERE = [
+  ["aktivni", "Aktivni"],
+  ["runde", "Runde"],
+  ["partije", "Partije"],
+  ["reakcije", "Reakcije"],
+  ["komentari", "Komentari"],
+  ["pajdastva", "Pajdaštva"],
+  ["novi", "Novi"],
+];
+
+// Graf po danu za jednostavnu ploču (Petar 2. 12.): isti Vrijeme kao u Pregledu, bez pločica oko njega.
+export function GrafPoDanu({ p, niz, mjera }) {
+  const svi = niz ?? p.dnevno ?? [];
+  const sad = svi.slice(-p.dana);
+  const prije = svi.length >= 2 * p.dana ? svi.slice(0, p.dana) : [];
+  return <Vrijeme sad={sad} prije={prije} mjere={MJERE} pocetna={mjera} igre={IGRE} push={PUSH} />;
+}
+
 export function Pregled({ p, mjera, niz }) {
   const k = p.kpi ?? {};
   const kpi = [
@@ -106,15 +124,6 @@ export function Pregled({ p, mjera, niz }) {
     ["reakcije", "Reakcije"],
     ["komentari", "Komentari"],
     ["pajdastva", "Nova pajdaštva"],
-  ];
-  const MJERE = [
-    ["aktivni", "Aktivni"],
-    ["runde", "Runde"],
-    ["partije", "Partije"],
-    ["reakcije", "Reakcije"],
-    ["komentari", "Komentari"],
-    ["pajdastva", "Pajdaštva"],
-    ["novi", "Novi"],
   ];
   const radnje = Object.entries(p.aktivni_po_radnji ?? {})
     .map(([key, v]) => ({ k: RADNJE[key] ?? key, v }))
