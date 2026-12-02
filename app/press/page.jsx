@@ -35,8 +35,9 @@ const SLIKE = [
   ["Krigla te zeza", "Pajdaš koji nikad ne šuti."],
 ];
 
-// Pisali su o nama (Petar 1. 12.): članci koje je našao; naslovi doslovno, datumi provjereni na stranicama 1. 12. Najnovije prvo.
+// Pisali su o nama (Petar 1. 12., DuList 2. 12. dodan 2. 12.): naslovi doslovno (og:title), datumi provjereni na stranicama. Najnovije prvo.
 const CLANCI = [
+  ["DuList", "'NISAM OČEKIVAO OVAKAV ODJEK' Mladi Dubrovčanin Petar Grbić s LAKTOM prestigao Facebook, Viber i Telegram", "2026-12-02", "https://dulist.hr/nisam-ocekivao-ovakav-odjek-mladi-dubrovcanin-petar-grbic-s-laktom-prestigao-facebook-viber-i-telegram/1060197/"],
   ["Dubrovnik Net", "Dubrovčanin Petar Grbić osmislio i razvio LAKAT, novu aplikaciju za druženje", "2026-12-01", "https://www.dubrovniknet.hr/dubrovcanin-petar-grbic-osmislio-i-razvio-lakat-novu-aplikaciju-za-druzenje/"],
   ["Župski portal", "Petar Grbić student iz Mlina pokrenuo LAKAT – aplikaciju koja ekipu potiče na druženje uživo", "2026-12-01", "https://zupcica.com/index.php/figurin/prezenca/item/12699-petar-grbic-student-iz-mlina-pokrenuo-lakat-aplikaciju-koja-ekipu-potice-na-druzenje-uzivo"],
   ["Dubrovački dnevnik", "Student iz Dubrovnika lansira aplikaciju za druženje s ekipom", "2026-11-30", "https://dubrovackidnevnik.net.hr/lifestyle/student-iz-dubrovnika-lansira-aplikaciju-za-druzenje-s-ekipom"],
