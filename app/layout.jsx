@@ -1,5 +1,6 @@
 import { Anton, Archivo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { KlikAppStore } from "@/components/klik-app-store";
 import { TabTitle } from "@/components/tab-title";
 import { APP_STORE_ID, isLive, isPreorder } from "@/lib/launch";
 import { NASLOV, OPIS, kadSad } from "@/lib/opis";
@@ -46,6 +47,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-dvh">
         {children}
         <TabTitle />
+        <KlikAppStore />
         <Analytics />
       </body>
     </html>

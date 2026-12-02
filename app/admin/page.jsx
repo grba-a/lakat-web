@@ -1,9 +1,9 @@
 // LAKAT /admin (Petar 11. 11.): App Store stanje i brojke aplikacije na jednom mjestu, pod šifrom.
 // SAMO ZBROJEVI: nijedno ime, slika ni lokacija (pravilo 3.0 vrijedi i za admina).
 import { notFound } from "next/navigation";
-import { adminUkljucen, baza as bazaZdravlje, dnevno, glavni, gradovi, igSnimka, jesamLiAdmin, pregled, zadnjePrijave } from "@/lib/admin";
+import { adminUkljucen, baza as bazaZdravlje, dnevno, glavni, gradovi, igSnimka, izvori, jesamLiAdmin, pregled, zadnjePrijave } from "@/lib/admin";
 import { instagram } from "@/lib/instagram";
-import { mailovi } from "@/lib/brevo-statistika";
+import { brevoKrediti, mailovi } from "@/lib/brevo-statistika";
 import { dvaFaktora } from "@/lib/totp";
 import { povijestUzbuna } from "@/lib/uzbune-isporuka";
 import { provjere } from "@/lib/upozorenja";
@@ -98,10 +98,13 @@ export default async function AdminPage({ searchParams }) {
   // Današnji dan u Zagrebu (kao u SQL-u); niz 2n dana daje i duh prethodnog razdoblja.
   const danas = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zagreb" }).format(new Date());
   const od2 = new Date(Date.parse(`${danas}T12:00:00Z`) - (2 * dana - 1) * 864e5).toISOString().slice(0, 10);
-  const [pr, asc, bz, nz, ig, mail, prijave, incidenti, cr, gl, aa, gr] = await Promise.all([pregled(dana), ascPregled(), bazaZdravlje(), dnevno(od2, danas), instagram(), mailovi(dana), zadnjePrijave(), povijestUzbuna(), cronovi(), glavni(8), appleAnalitika(), gradovi()]);
+  // Izvori: od početka tekućeg razdoblja, ali nikad prije izlaska 1. 12. (UTM i klik na App Store broje se od tada).
+  const od1 = new Date(Date.parse(`${danas}T12:00:00Z`) - (dana - 1) * 864e5).toISOString().slice(0, 10);
+  const odIzvora = od1 > "2026-12-01" ? od1 : "2026-12-01";
+  const [pr, asc, bz, nz, ig, mail, prijave, incidenti, cr, gl, aa, gr, bk, iz] = await Promise.all([pregled(dana), ascPregled(), bazaZdravlje(), dnevno(od2, danas), instagram(), mailovi(dana), zadnjePrijave(), povijestUzbuna(), cronovi(), glavni(8), appleAnalitika(), gradovi(), brevoKrediti(), izvori(odIzvora)]);
   // Instagram ne daje povijest pratitelja: svako otvaranje upiše današnju snimku i vrati niz.
   const igNiz = ig?.profil ? await igSnimka(ig.profil.pratitelji, ig.profil.objave) : [];
-  const uzbune = provjere({ pregled: pr, asc, baza: bz, cronovi: cr });
+  const uzbune = provjere({ pregled: pr, asc, baza: bz, cronovi: cr, brevo: bk });
   const p = pr.podaci;
   // App Store odjeljak čita web korake i listu čekanja u starom obliku.
   const s = p
@@ -153,7 +156,7 @@ export default async function AdminPage({ searchParams }) {
         </div>
         <div className="boot flex flex-wrap items-end justify-between gap-3" style={{ "--i": 2 }}>
           <p className="mono max-w-[52ch] text-[11px] normal-case leading-relaxed tracking-[0.04em] text-[color:var(--a-mute)]">
-            {p ? `Stanje ${vrijeme(p.generirano)}. Broji od 20. 10. (iOS app); stariji web sadržaj ostaje u bazi, ali se ne broji. Samo zbrojevi; uključeni i tvoji testni računi.` : " "}
+            {p ? `Stanje ${vrijeme(p.generirano)}. Broji od 20. 10. (iOS app); stariji web sadržaj ostaje u bazi, ali se ne broji. Samo zbrojevi; bez testnih i demo računa (popis u admin_testni).` : " "}
           </p>
           <div className="flex gap-2">
           <a href="/admin/plan" className="chip mono flex h-11 items-center border border-[color:var(--a-line)] px-4 text-[11px] text-[color:var(--a-mute)] lg:hidden">
@@ -261,7 +264,7 @@ export default async function AdminPage({ searchParams }) {
               <Glavni g={gl} />
               <Pregled p={p} mjera={mjera} niz={nz.podaci} />
               <Gradovi g={gr} />
-              <Rast p={p} />
+              <Rast p={p} izvori={iz} odIzvora={odIzvora} />
               <Angazman p={p} />
               <Igre p={p} />
               <Push p={p} />
@@ -274,7 +277,7 @@ export default async function AdminPage({ searchParams }) {
           ) : (
             <Upozorenje>{pr.greska}</Upozorenje>
           )}
-          <AppStore asc={asc} s={s} mail={mail} dana={dana} aa={aa} />
+          <AppStore asc={asc} s={s} mail={mail} dana={dana} aa={aa} bk={bk} />
         </div>
       </div>
       <Savjet />
@@ -293,7 +296,7 @@ export default async function AdminPage({ searchParams }) {
   );
 }
 
-function AppStore({ asc, s, mail, dana, aa }) {
+function AppStore({ asc, s, mail, dana, aa, bk }) {
   const web = Object.fromEntries((s?.web ?? []).map((w) => [w.korak, w.broj]));
   const lista = s?.lista;
   const v = asc?.verzija, b = asc?.build, t = asc?.testeri, r = asc?.recenzije;
@@ -367,7 +370,11 @@ function AppStore({ asc, s, mail, dana, aa }) {
             <span aria-hidden="true">→</span>
           </a>
         </Kartica>
-        <Kartica id="mailovi" naslov="Mailovi (Brevo)" pod={`Potvrde liste i ostali mailovi, zadnjih ${dana} dana. Samo zbrojevi.`}>
+        <Kartica
+          id="mailovi"
+          naslov="Mailovi (Brevo)"
+          pod={`${bk?.ostalo != null ? `Ostalo ${broj(bk.ostalo)} od 5.000 do ${datum(bk.do)}. ` : ""}Zadnjih ${dana} dana, samo zbrojevi.`}
+        >
           {mail && !mail.greska ? (
             <Trake
               redovi={[

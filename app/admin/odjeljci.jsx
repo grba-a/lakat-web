@@ -187,7 +187,7 @@ function Lijevak({ koraci }) {
   );
 }
 
-export function Rast({ p }) {
+export function Rast({ p, izvori, odIzvora }) {
   const l = p.lijevak ?? {};
   const web = Object.fromEntries((p.web ?? []).map((w) => [w.korak, w.broj]));
   const v = p.viralnost ?? {};
@@ -195,8 +195,18 @@ export function Rast({ p }) {
   return (
     <Odjeljak id="rast" naslov="Rast." pod={`Kako ljudi dolaze i ostaju. Zadnjih ${p.dana} dana.`}>
       <div className="grid gap-3 xl:grid-cols-2">
-        <Kartica id="lijevak" naslov="Lijevak · laktarenje.com" pod="Posjeti stranice do potvrđenog upisa na listu čekanja.">
-          <Lijevak koraci={[["Posjet", web.posjet ?? 0], ["Počeo obrazac", web.obrazac_start ?? 0], ["Poslao obrazac", web.form_ok ?? 0], ["Potvrdio e-mail", web.potvrda ?? 0]]} />
+        <Kartica id="lijevak" naslov="Lijevak · laktarenje.com" pod="Posjet početnoj do klika na App Store (svaki gumb). Lista čekanja ostaje samo za Android.">
+          <Lijevak koraci={[["Posjet", web.posjet ?? 0], ["Klik na App Store", web.app_store ?? 0]]} />
+          <p className="mono mt-3 text-[10.5px] normal-case text-[color:var(--a-mute)]">Android lista: {broj(web.form_ok ?? 0)} upisa u razdoblju.</p>
+        </Kartica>
+        <Kartica id="izvori" naslov="Odakle dolaze" pod={`Od ${datum(odIzvora)} po izvoru: src ili utm_source (i utm_content za oglas). Manje od 3 ide u „ostalo“.`}>
+          {izvori?.greska ? (
+            <p className="mono text-[11px] normal-case text-[color:var(--a-mute)]">{izvori.greska}</p>
+          ) : (izvori?.podaci ?? []).length ? (
+            <Tablica naziv="izvori" stupci={["Izvor", "Posjet", "App Store"]} redovi={izvori.podaci.map((x) => [x.izvor, broj(x.posjet), broj(x.app_store)])} />
+          ) : (
+            <p className="mono text-[11px] normal-case text-[color:var(--a-mute)]">Još nema posjeta s oznakom izvora.</p>
+          )}
         </Kartica>
         <Kartica id="lijevak-app" naslov="Lijevak · aplikacija" pod="Novi profili iz ovog razdoblja: koliko ih je objavilo prvu rundu i dobilo prvog pajdaša.">
           <Lijevak koraci={[["Registracija", l.registracija ?? 0], ["Prva runda", l.prva_runda ?? 0], ["Prvi pajdaš", l.prvi_pajdas ?? 0]]} />
@@ -403,7 +413,7 @@ export function Sustav({ p, baza: bz, prijave, dvaFaktora, incidenti }) {
           {(b.kupnje ?? []).length ? (
             <Trake redovi={b.kupnje.map((x) => ({ k: x.artikl, v: x.broj }))} />
           ) : (
-            <p className="mono text-[11px] normal-case text-[color:var(--a-mute)]">Nitko nije kupovao u dućanu u ovom razdoblju.</p>
+            <p className="mono text-[11px] normal-case text-[color:var(--a-mute)]">Nema kupnji u Dućanu u ovom razdoblju. Dućan je u verziji 1.2.</p>
           )}
         </Kartica>
         <Kartica id="incidenti" naslov="Povijest uzbuna" pod="Provjera svakih 5 min, mail samo tebi. Tihi sati 00–08 osim kritičnog.">
