@@ -36,8 +36,10 @@ const SLIKE = [
 ];
 
 // Pisali su o nama (Petar 1. 12., DuList 2. 12. dodan 2. 12.): naslovi doslovno (og:title), datumi provjereni na stranicama. Najnovije prvo.
+// Dva različita „Župska portala“: zupskiportal.hr (ime „Župskiportal.hr“ iz og:title) i zupcica.hr (u footeru „Župski portal“).
 const CLANCI = [
   ["DuList", "'NISAM OČEKIVAO OVAKAV ODJEK' Mladi Dubrovčanin Petar Grbić s LAKTOM prestigao Facebook, Viber i Telegram", "2026-12-02", "https://dulist.hr/nisam-ocekivao-ovakav-odjek-mladi-dubrovcanin-petar-grbic-s-laktom-prestigao-facebook-viber-i-telegram/1060197/"],
+  ["Župskiportal.hr", "Dosta mu je dopisivanja po grupama: Petar Grbić osmislio aplikaciju za spontana druženja", "2026-12-01", "https://www.zupskiportal.hr/novost/9017/dosta-mu-je-dopisivanja-po-grupama_-petar-grbi%C4%87-osmislio-aplikaciju-za-spontana-dru%C5%BEenja"],
   ["Dubrovnik Net", "Dubrovčanin Petar Grbić osmislio i razvio LAKAT, novu aplikaciju za druženje", "2026-12-01", "https://www.dubrovniknet.hr/dubrovcanin-petar-grbic-osmislio-i-razvio-lakat-novu-aplikaciju-za-druzenje/"],
   ["Župski portal", "Petar Grbić student iz Mlina pokrenuo LAKAT – aplikaciju koja ekipu potiče na druženje uživo", "2026-12-01", "https://zupcica.com/index.php/figurin/prezenca/item/12699-petar-grbic-student-iz-mlina-pokrenuo-lakat-aplikaciju-koja-ekipu-potice-na-druzenje-uzivo"],
   ["Dubrovački dnevnik", "Student iz Dubrovnika lansira aplikaciju za druženje s ekipom", "2026-11-30", "https://dubrovackidnevnik.net.hr/lifestyle/student-iz-dubrovnika-lansira-aplikaciju-za-druzenje-s-ekipom"],
