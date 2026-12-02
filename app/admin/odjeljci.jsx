@@ -366,9 +366,9 @@ export function Push({ p }) {
 }
 
 export function Kafici({ p }) {
-  const redovi = (p.kafici ?? []).map((x) => [`${x.kafic}${x.partner ? " ★" : ""}`, broj(x.runde), malo(x.gostiju)]);
+  const redovi = (p.kafici ?? []).map((x) => [x.kafic, broj(x.runde), malo(x.gostiju)]);
   return (
-    <Odjeljak id="kafici" naslov="Kafići." pod={`Runde u kafićima, zadnjih ${p.dana} dana. ★ = partner.`}>
+    <Odjeljak id="kafici" naslov="Kafići." pod={`Runde u kafićima, zadnjih ${p.dana} dana.`}>
       <Kartica id="kafici-tablica" naslov="Po kafiću" pod="Bez imena gostiju. Kafići s manje od 3 gosta zbrojeni su u „ostali“ ili izostavljeni.">
         {redovi.length ? <Tablica naziv="kafici" stupci={["Kafić", "Runde", "Gostiju"]} redovi={redovi} /> : <p className="mono text-[11px] normal-case text-[color:var(--a-mute)]">Nema rundi u kafićima u razdoblju.</p>}
       </Kartica>
