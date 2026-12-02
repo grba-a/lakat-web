@@ -46,8 +46,8 @@ create or replace view admin_cisto.pozivnica_upotrebe as
   select x.* from public.pozivnica_upotrebe x where not exists (select 1 from public.admin_testni t where t.user_id = x.user_id);
 create or replace view admin_cisto.vani as
   select x.* from public.vani x where not exists (select 1 from public.admin_testni t where t.user_id = x.user_id);
-create or replace view admin_cisto.apns_tokens as
-  select x.* from public.apns_tokens x where not exists (select 1 from public.admin_testni t where t.user_id = x.user_id);
+-- apns_tokens namjerno NIJE ovdje: zdravlje sustava broji sve uređaje (Codex 2. 12.); demo računi ionako nemaju token.
+drop view if exists admin_cisto.apns_tokens;
 create or replace view admin_cisto.saziv_odazivi as
   select x.* from public.saziv_odazivi x where not exists (select 1 from public.admin_testni t where t.user_id = x.user_id);
 create or replace view admin_cisto.sazivi as
@@ -65,17 +65,17 @@ revoke all on all tables in schema admin_cisto from public, anon, authenticated;
 
 -- 3. Admin funkcije čitaju poglede. Prijave, blokade, token_promasaji i push_subscriptions namjerno ostaju public:
 -- prijava s demo računa i dalje traži odluku, a zdravlje sustava broji sve uređaje.
-alter function public.admin_pregled(integer) set search_path = admin_cisto, public;
-alter function public.admin_dnevno(date, date) set search_path = admin_cisto, public;
-alter function public.admin_dan(date) set search_path = admin_cisto, public;
-alter function public.admin_statistika(integer) set search_path = admin_cisto, public;
+alter function public.admin_pregled(integer) set search_path = admin_cisto, public, pg_temp;
+alter function public.admin_dnevno(date, date) set search_path = admin_cisto, public, pg_temp;
+alter function public.admin_dan(date) set search_path = admin_cisto, public, pg_temp;
+alter function public.admin_statistika(integer) set search_path = admin_cisto, public, pg_temp;
 
 -- admin_glavni i admin_gradovi pisali su „public.“ ispred tablica; isto tijelo bez toga prefiksa.
 create or replace function public.admin_glavni(p_tjedana integer default 8)
  returns jsonb
  language sql
  stable security definer
- set search_path to admin_cisto, public
+ set search_path to admin_cisto, public, pg_temp
 as $function$
   with granice as (
     select
@@ -130,7 +130,7 @@ create or replace function public.admin_gradovi()
  returns jsonb
  language sql
  stable security definer
- set search_path to admin_cisto, public
+ set search_path to admin_cisto, public, pg_temp
 as $function$
   with app as (
     select k.grad,

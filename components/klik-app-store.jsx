@@ -7,8 +7,8 @@ import { korak } from "@/lib/korak";
 // s izvorom posjeta, da admin vidi koji izvor stvarno šalje ljude na App Store. Jedan slušač za cijeli web.
 export function KlikAppStore() {
   useEffect(() => {
-    if (location.pathname.startsWith("/admin")) return;
     const klik = (e) => {
+      if (location.pathname.startsWith("/admin")) return; // provjera pri kliku: layout ostaje kroz navigaciju (Codex 2. 12.)
       const a = e.target instanceof Element ? e.target.closest('a[href*="apps.apple.com"]') : null;
       if (a) korak("app_store");
     };

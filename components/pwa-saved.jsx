@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { isLive, isPreorder, remaining, storeLink } from "@/lib/launch";
 import { CTA_TEXT, OPEN_SHEET } from "./sticky-cta";
+import { korak } from "@/lib/korak";
 
 // Ekran za ljude koji imaju staru web aplikaciju na početnom ekranu (Petar d4, 2026-10-05).
 // Prepozna se po načinu otvaranja (standalone). `?pwa=demo` ga pokaže u običnom pregledniku.
@@ -91,7 +92,10 @@ export function PwaSaved({ live: liveSaServera = false }) {
           type="button"
           onClick={() => {
             // Codex 29. 11.: App Store samo za iPhone; Android ide na listu i nakon lansiranja.
-            if (iphone && (live || preorder) && storeLink("web-pwa")) return void (window.location.href = storeLink("web-pwa"));
+            if (iphone && (live || preorder) && storeLink("web-pwa")) {
+              korak("app_store"); // gumb, ne link: KlikAppStore ga ne vidi (Codex 2. 12.)
+              return void (window.location.href = storeLink("web-pwa"));
+            }
             setOn(false);
             if (live) return void setTimeout(() => document.getElementById("lista")?.scrollIntoView({ behavior: "smooth" }), 50);
             setTimeout(() => window.dispatchEvent(new Event(OPEN_SHEET)), 50);

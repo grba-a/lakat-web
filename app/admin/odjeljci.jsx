@@ -204,8 +204,9 @@ export function Rast({ p, izvori, odIzvora }) {
   return (
     <Odjeljak id="rast" naslov="Rast." pod={`Kako ljudi dolaze i ostaju. Zadnjih ${p.dana} dana.`}>
       <div className="grid gap-3 xl:grid-cols-2">
-        <Kartica id="lijevak" naslov="Lijevak · laktarenje.com" pod="Posjet početnoj do klika na App Store (svaki gumb). Lista čekanja ostaje samo za Android.">
-          <Lijevak koraci={[["Posjet", web.posjet ?? 0], ["Klik na App Store", web.app_store ?? 0]]} />
+        <Kartica id="lijevak" naslov="Lijevak · laktarenje.com" pod="Dva odvojena brojača, ne lijevak. Lista čekanja ostaje samo za Android.">
+          {/* Posjet je jednom po sesiji na početnoj, klik sa svake stranice: nisu ista skupina, pa bez postotaka (Codex 2. 12.). */}
+          <Trake redovi={[{ k: "Posjet početnoj", v: web.posjet ?? 0 }, { k: "Klik na App Store", v: web.app_store ?? 0 }]} />
           <p className="mono mt-3 text-[10.5px] normal-case text-[color:var(--a-mute)]">Android lista: {broj(web.form_ok ?? 0)} upisa u razdoblju.</p>
         </Kartica>
         <Kartica id="izvori" naslov="Odakle dolaze" pod={`Od ${datum(odIzvora)} po izvoru: src ili utm_source (i utm_content za oglas). Manje od 3 ide u „ostalo“.`}>
