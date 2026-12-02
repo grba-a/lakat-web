@@ -5,8 +5,9 @@ import { PwaSaved } from "./pwa-saved";
 import { LaunchTakeover } from "./launch-takeover";
 import { PrvoZvono } from "./prvo-zvono";
 import { Jos12 } from "./jos-12";
+import { Docek } from "./docek";
 import { Reveal } from "./reveal";
-import { APP_STORE, LAKAT_12, isLive, isPreorder, prvoZvonoDolazi } from "@/lib/launch";
+import { APP_STORE, LAKAT_12, docekDolazi, isLive, isPreorder, prvoZvonoDolazi } from "@/lib/launch";
 
 // Novi web, smjer A „Runda" (Petar 29. 11., artifact HcApAytkzRWt6885hJUEVf, po uzoru na Locket):
 // jedno pitanje, jedan gumb, proizvod u pokretu. Krigla izviruje sa strane dok skrolaš.
@@ -130,6 +131,8 @@ export function Runda() {
         </section>
 
         {prvoZvonoDolazi() && <PrvoZvono />}
+        {/* Doček (Petar 2. 12.): na mjestu Prvog zvona od 5. 12. do kraja eventa 1. 1. */}
+        {docekDolazi() && <Docek />}
 
         {/* 1.2 (Petar 2. 12.): novosti iz odobrenog „Što je novo“, tek kad je 1.2 pušten. */}
         {LAKAT_12 && <Jos12 />}
