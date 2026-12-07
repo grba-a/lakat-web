@@ -18,6 +18,7 @@ export async function generateMetadata({ params, searchParams }) {
     title: `${naslov} · LAKAT`,
     description: opis,
     robots: { index: false, follow: true },
+    alternates: { canonical: null },
     openGraph: {
       locale: "hr_HR",
       type: "website",

@@ -395,10 +395,16 @@ export function Waitlist({ prefix = "", android: androidLive = false, firstRef, 
     </div>
   );
 
+  // Desktop (Petar 7. 12.: „Imaš Android?“ obrazac je na desktopu ogroman): naslov lijevo, obrazac desno. Mobitel isto kao prije.
+  const dvaStupca = velik && !sImenom && Boolean(naslov);
   // U sekciji su polja u jednoj mirnoj kartici; u listu odozdo list je sam kartica, pa okvira nema (bez kutije u kutiji).
   const sadrzaj = (
-    <div className={`grid ${velik ? "gap-8" : "gap-6"}`}>
-      {naslov}
+    <div
+      className={`grid ${velik ? "gap-8" : "gap-6"} ${
+        dvaStupca ? "md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start md:gap-x-16" : ""
+      }`}
+    >
+      {dvaStupca ? <div className="md:row-span-3 md:self-center">{naslov}</div> : naslov}
       {sImenom && aktivan && (
         <div className={velik ? "md:hidden" : ""}>
           <ImeUzivoMali ime={prikazIme} razina={razina} />

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Stranica } from "@/components/stranica";
 
 // Zajednički izgled za /uvjeti i /privatnost (Apple 1.2 i 5.1.1, GDPR čl. 13).
 // Preneseno iz lakat-pwa 2026-10-05 (Petar d2): iOS aplikacija otvara laktarenje.com/uvjeti i /privatnost.
@@ -15,18 +16,23 @@ export const VODITELJ = {
 
 export function PravnaStranica({ naslov, verzija, sazetak, children }) {
   return (
-    <main className="mx-auto min-h-dvh max-w-[42rem] px-4 pb-24 pt-10">
-      <Link href="/" className="font-display text-2xl uppercase leading-none">
-        Lakat<span className="text-accent">.</span>
-      </Link>
-
-      <h1 className="mt-10 font-display text-5xl uppercase leading-[0.95] tracking-tight text-balance">
+    // Desktop (Petar 7. 12.: isti okvir kao početna): naslov i poveznice lijevo (ostaju dok čitaš), tekst desno u širini za čitanje.
+    <Stranica className="grid gap-10 pb-24 pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-16 md:pt-16 lg:gap-24">
+      <div className="md:sticky md:top-24 md:self-start">
+      <h1 className="font-display text-5xl uppercase leading-[0.95] tracking-tight text-balance md:text-[clamp(56px,5.6vw,88px)]">
         {naslov}
         <span className="text-accent">.</span>
       </h1>
       <p className="mt-3 text-sm text-muted">{verzija}</p>
+      <nav className="mt-8 hidden flex-col gap-3 text-sm text-muted md:flex">
+        <Link href="/uvjeti" className="underline underline-offset-4 hover:text-fg">Uvjeti korištenja</Link>
+        <Link href="/privatnost" className="underline underline-offset-4 hover:text-fg">Pravila privatnosti</Link>
+        <a href={`mailto:${VODITELJ.mail}`} className="underline underline-offset-4 hover:text-fg">{VODITELJ.mail}</a>
+      </nav>
+      </div>
 
-      <section className="mt-8 rounded-3xl border border-line bg-surface p-5">
+      <div className="max-w-[68ch]">
+      <section className="rounded-3xl border border-line bg-surface p-5 md:p-7">
         <h2 className="font-display text-2xl uppercase leading-none">
           Ukratko<span className="text-accent">.</span>
         </h2>
@@ -44,12 +50,13 @@ export function PravnaStranica({ naslov, verzija, sazetak, children }) {
         {children}
       </div>
 
-      <nav className="mt-14 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+      <nav className="mt-14 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted md:hidden">
         <Link href="/uvjeti" className="underline underline-offset-4">Uvjeti korištenja</Link>
         <Link href="/privatnost" className="underline underline-offset-4">Pravila privatnosti</Link>
         <a href={`mailto:${VODITELJ.mail}`} className="underline underline-offset-4">{VODITELJ.mail}</a>
       </nav>
-    </main>
+      </div>
+    </Stranica>
   );
 }
 

@@ -1,3 +1,4 @@
+import { DOMENA } from "@/lib/opis";
 // lastModified = dan zadnje stvarne promjene sadržaja, ne dan builda (SEO pregled sitemap-lastmod).
 // Kad mijenjaš tekst stranice, promijeni i datum. 1. 12. početna dobiva datum lansiranja.
 import { LAKAT_12, isLive } from "@/lib/launch";
@@ -5,6 +6,8 @@ import { LAKAT_12, isLive } from "@/lib/launch";
 // 1.2 mijenja početnu (traka + FAQ), /sto-je-lakat i /uvjeti. Pušten 2. 12. 2026. (19:17), datum zakucan (Codex f Low).
 const DAN_12 = LAKAT_12 ? "2026-12-02" : null;
 const PROMJENA_12 = new Set(["", "/sto-je-lakat", "/uvjeti"]);
+
+const WEB_8_12 = "2026-12-08";
 
 const IZMJENA = {
   "": "2026-10-15",
@@ -15,10 +18,11 @@ const IZMJENA = {
 };
 
 export default function sitemap() {
-  const base = process.env.SITE_URL || "https://lakat-web.vercel.app";
+  const base = process.env.SITE_URL || DOMENA;
   return Object.entries(IZMJENA).map(([p, d]) => ({
     url: `${base}${p}`,
-    lastModified: DAN_12 && PROMJENA_12.has(p) ? DAN_12 : p === "" && isLive() ? "2026-12-01" : d,
+    // 8. 12. 2026.: novo zaglavlje, navigacija, okvir i footer na svim stranicama (Krigla putuje).
+    lastModified: WEB_8_12,
     changeFrequency: p === "" ? "daily" : "monthly",
     priority: p === "" ? 1 : p === "/sto-je-lakat" ? 0.6 : 0.3,
   }));

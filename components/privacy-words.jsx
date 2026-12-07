@@ -73,8 +73,8 @@ export function PrivacyWords({ children = null, dodatak = null }) {
       ))}
       {/* Raspored (Petar 5. 11., „bolji raspored, posebno na desktopu“): na mobitelu naslov, pa istine kao kartice,
           pa link na pravila. Na desktopu naslov i link lijevo, kartice desno, cijela širina iskorištena. */}
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-24 md:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] md:gap-x-16 md:gap-y-10 md:py-32">
-        <h2 className="font-display text-[clamp(52px,15vw,64px)] leading-[0.92] uppercase text-balance md:col-start-1 md:row-start-1 md:self-end md:text-[clamp(64px,7.4vw,120px)]">
+      <div className="okvir grid gap-10 py-24 md:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] md:gap-x-16 md:gap-y-10 md:py-32">
+        <h2 data-perch="psst" data-at="top" className="font-display text-[clamp(52px,15vw,64px)] leading-[0.92] uppercase text-balance md:col-start-1 md:row-start-1 md:self-end md:text-[clamp(64px,7.4vw,120px)]">
           {WORDS.map((w, i) => (
             <span key={w} className={`transition-colors duration-300 ${i < lit ? (i === WORDS.length - 1 ? "text-accent" : "text-fg") : "text-[#2e2e34]"}`}>
               {w}

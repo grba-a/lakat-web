@@ -24,3 +24,34 @@ export function MrezaIkona({ id, size = 20 }) {
     );
   return null;
 }
+
+// Znak mreže u bojama brenda (Petar 7. 12.: „social ikone u bojama brendova“), za izbornik.
+// Instagram: pločica s Instagramovim prijelazom; TikTok: crna pločica, nota s cijan/crvenim pomakom kao njihov znak.
+export function MrezaZnak({ id, size = 52 }) {
+  const ikona = Math.round(size * 0.5);
+  if (id === "instagram")
+    return (
+      <span
+        aria-hidden="true"
+        className="grid place-items-center rounded-[30%] text-white"
+        style={{ width: size, height: size, background: "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%)" }}
+      >
+        <MrezaIkona id="instagram" size={ikona} />
+      </span>
+    );
+  if (id === "tiktok")
+    return (
+      <span aria-hidden="true" className="relative grid place-items-center rounded-[30%] border border-[#27272a] bg-black" style={{ width: size, height: size }}>
+        <span className="absolute text-[#25F4EE]" style={{ translate: "-1.5px -1.5px" }}>
+          <MrezaIkona id="tiktok" size={ikona} />
+        </span>
+        <span className="absolute text-[#FE2C55]" style={{ translate: "1.5px 1.5px" }}>
+          <MrezaIkona id="tiktok" size={ikona} />
+        </span>
+        <span className="relative text-white">
+          <MrezaIkona id="tiktok" size={ikona} />
+        </span>
+      </span>
+    );
+  return null;
+}

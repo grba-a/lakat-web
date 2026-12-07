@@ -8,7 +8,7 @@ import { Punct } from "./brand";
 export function Docek() {
   const live = isLive();
   return (
-    <section id="docek" aria-labelledby="docek-naslov" data-krigla="U ponoć zvoni svima. Imaš 2 minute." className="mx-auto grid max-w-5xl scroll-mt-4 gap-8 px-5 py-16 md:grid-cols-[1.15fr_0.85fr] md:items-center md:gap-12 md:py-24">
+    <section id="docek" aria-labelledby="docek-naslov" data-krigla="U ponoć zvoni svima. Imaš 2 minute." className="okvir grid scroll-mt-4 gap-8 py-16 md:grid-cols-[1.15fr_0.85fr] md:items-center md:gap-16 md:py-28">
       <img
         src="/img/docek/docek-800.webp"
         srcSet="/img/docek/docek-480.webp 480w, /img/docek/docek-800.webp 800w, /img/docek/docek-1280.webp 1280w"
@@ -22,7 +22,7 @@ export function Docek() {
       />
       <div className="grid justify-items-start gap-4">
         <span data-reveal className="font-mono text-[12px] tracking-[0.16em] text-accent uppercase">31. 12., u ponoć</span>
-        <h2 id="docek-naslov" data-reveal style={{ "--rv-d": "80ms" }} className="font-display text-[clamp(48px,13vw,68px)] leading-[0.92] text-balance uppercase md:text-[clamp(60px,6vw,96px)]">
+        <h2 id="docek-naslov" data-perch="djed" data-at="top" data-reveal style={{ "--rv-d": "80ms" }} className="font-display text-[clamp(48px,13vw,68px)] leading-[0.92] text-balance uppercase md:text-[clamp(60px,6vw,96px)]">
           <Punct>Doček s Kriglom.</Punct>
         </h2>
         <p data-reveal style={{ "--rv-d": "160ms" }} className="max-w-[34ch] text-[17px] leading-snug text-soft text-pretty md:text-[19px]">

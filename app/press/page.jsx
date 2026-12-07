@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Stranica } from "@/components/stranica";
 import { KriglaSays } from "@/components/brand";
 import { APP_STORE, isLive, isPreorder } from "@/lib/launch";
 import { cinjenice, tekstEn, tekstHr } from "@/lib/press-tekst";
@@ -73,13 +74,10 @@ export default function Press() {
   const live = isLive();
   const preorder = !live && isPreorder();
   return (
-    <main className="mx-auto grid max-w-5xl gap-14 px-5 py-14 md:py-20">
+    <Stranica ct="web-press-zaglavlje" className="grid gap-14 py-12 md:gap-20 md:py-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(mrvice("Press", "/press"))} />
       <header className="grid gap-5">
-        <Link href="/" className="inline-flex min-h-[44px] w-fit items-center font-display text-[22px] leading-none">
-          LAKAT<span className="text-accent">.</span>
-        </Link>
-        <h1 className="font-display text-[clamp(52px,13vw,104px)] leading-[0.92] uppercase">
+        <h1 className="font-display text-[clamp(52px,13vw,128px)] leading-[0.9] uppercase">
           Press<span className="text-accent">.</span>
         </h1>
         <KriglaSays size={56}>Pišeš o nama? Ovdje je sve. Ako fali nešto, javi se.</KriglaSays>
@@ -215,6 +213,6 @@ export default function Press() {
           ))}
         </div>
       </section>
-    </main>
+    </Stranica>
   );
 }

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { AppStoreBadge } from "@/components/app-store-badge";
+import { Stranica } from "@/components/stranica";
 import { faqZa } from "@/lib/faq";
-import { FEATURES, JOS, JOS_11, JOS_12, TURA_11 } from "@/lib/features";
+import { FEATURES, JOS, JOS_11, TURA_11, jos12Sad } from "@/lib/features";
 import { faqGraf, mrvice } from "@/lib/jsonld";
 import { APP_STORE, LAKAT_11, LAKAT_12, isLive, isPreorder } from "@/lib/launch";
 import { KAD, MREZE, ODLOMAK, kadSad } from "@/lib/opis";
@@ -19,9 +20,9 @@ export const metadata = stranica({
 // Mirna, činjenična stranica za ljude, Google i AI alate (SEO pregled sto-je-lakat). Samo potvrđene činjenice.
 function Blok({ naslov, children }) {
   return (
-    <section className="grid gap-4 border-t border-line pt-8 md:grid-cols-[1fr_1.6fr] md:gap-10">
-      <h2 className="font-display text-[30px] leading-none uppercase">{naslov}</h2>
-      <div className="grid gap-3 text-[16px] leading-relaxed text-soft">{children}</div>
+    <section className="grid gap-4 border-t border-line pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:pt-12">
+      <h2 className="font-display text-[30px] leading-none uppercase md:text-[clamp(34px,3.4vw,48px)]">{naslov}</h2>
+      <div className="grid max-w-[70ch] gap-3 text-[16px] leading-relaxed text-soft md:text-[17px]">{children}</div>
     </section>
   );
 }
@@ -32,14 +33,11 @@ export default function StoJeLakat() {
   const kad = KAD[kadSad(live, preorder)];
   const faq = faqZa(live);
   return (
-    <main className="mx-auto grid max-w-4xl gap-12 px-5 py-14 md:py-20">
+    <Stranica ct="web-sto-je-lakat-zaglavlje" className="grid gap-12 py-12 md:gap-16 md:py-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(mrvice("Što je LAKAT", "/sto-je-lakat"))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqGraf(faq))} />
       <header className="grid gap-6">
-        <Link href="/" className="font-display text-[22px] leading-none">
-          LAKAT<span className="text-accent">.</span>
-        </Link>
-        <h1 className="font-display text-[clamp(48px,12vw,96px)] leading-[0.92] uppercase">
+        <h1 className="font-display text-[clamp(48px,12vw,128px)] leading-[0.9] uppercase">
           Što je LAKAT<span className="text-accent">?</span>
         </h1>
         <div className="grid max-w-[60ch] gap-3 text-[18px] leading-relaxed text-fg">
@@ -62,11 +60,11 @@ export default function StoJeLakat() {
         {/* 1.2 (Petar 2. 12.): novosti iz 1.2 iznad 1.1, samo kad je 1.2 pušten. */}
         {LAKAT_12 && (
           <>
-            <h3 className="pt-4 font-display text-[22px] leading-none text-fg uppercase">
+            <h3 id="novo-12" className="scroll-mt-24 pt-4 font-display text-[22px] leading-none text-fg uppercase">
               Novo u 1.2<span className="text-accent">.</span>
             </h3>
             <dl className="grid gap-4">
-              {JOS_12.map((f) => (
+              {jos12Sad().map((f) => (
                 <div key={f.id} className="grid gap-1">
                   <dt className="font-semibold text-fg">{f.name}</dt>
                   <dd>{f.line}</dd>
@@ -148,6 +146,6 @@ export default function StoJeLakat() {
           {live ? "Natrag na LAKAT" : "Rezerviraj svoje @ime"}
         </Link>
       )}
-    </main>
+    </Stranica>
   );
 }

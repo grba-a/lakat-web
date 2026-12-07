@@ -21,9 +21,9 @@ import { Waitlist } from "./waitlist";
 
 const PRO = process.env.NEXT_PUBLIC_LISTA_PRO === "1";
 
-function H2({ children, className = "", id }) {
+function H2({ children, className = "", id, ...rest }) {
   return (
-    <h2 id={id} className={`font-display text-[clamp(40px,11vw,52px)] leading-[0.95] uppercase text-balance md:text-[clamp(56px,5.6vw,84px)] ${className}`}>
+    <h2 id={id} {...rest} className={`font-display text-[clamp(40px,11vw,52px)] leading-[0.95] uppercase text-balance md:text-[clamp(56px,5.6vw,84px)] ${className}`}>
       <Punct>{children}</Punct>
     </h2>
   );
@@ -183,7 +183,7 @@ export function WaitlistSection({ live = false }) {
   const android = live || preorder;
   const naslov = android ? (
     <div className="grid gap-3">
-      <H2>Imaš Android?</H2>
+      <H2 data-perch="mobitel" data-at="top">Imaš Android?</H2>
       <p className="max-w-[36ch] text-[17px] leading-snug text-soft text-pretty md:text-[19px]">Android stiže kasnije. Ostavi mail i javim ti kad stigne.</p>
     </div>
   ) : (
@@ -195,7 +195,7 @@ export function WaitlistSection({ live = false }) {
     </div>
   );
   return (
-    <section id="lista" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-20 md:py-28">
+    <section id="lista" className="okvir scroll-mt-6 py-20 md:py-28">
       {/* Prednarudžba na desktopu (Petar 5. 11.): dva stupca, Android obrazac lijevo, iPhone i App Store desno.
           Mobitel ostaje jedan stupac: obrazac, pa ispod crte iPhone. */}
       <div className={`mx-auto max-w-md md:max-w-none ${preorder ? "grid gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-center md:gap-16" : ""}`}>
@@ -277,9 +277,9 @@ export function PlayGame({ challenge = null, live = false }) {
 // 8. FAQ (B): chat, odgovori su u HTML-u (faq-u-html).
 export function Faq({ live }) {
   return (
-    <section id="faq" data-krigla="Pitaj što god hoćeš." aria-labelledby="faq-naslov" className="relative scroll-mt-4 mx-auto grid max-w-2xl gap-6 px-5 py-20 md:py-24">
+    <section id="faq" data-krigla="Pitaj što god hoćeš." aria-labelledby="faq-naslov" className="okvir relative scroll-mt-4 grid gap-6 py-20 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-start md:gap-16 md:py-28">
       <HuntKrigla id="faq" size={22} className="right-1 bottom-6" />
-      <H2 id="faq-naslov">Pitaš se?</H2>
+      <H2 id="faq-naslov" data-perch="slijeze" data-at="top">Pitaš se?</H2>
       <FaqChat items={faqZa(live)} />
     </section>
   );
@@ -323,12 +323,13 @@ export function Mreze({ live }) {
 }
 
 // 9b. Footer (C): Krigla maše i čuva tajnu (isto-dvaput: Tajna je sad ovdje). Bez potpisa (Petar d5).
-export function Footer() {
+export function Footer({ krevet = false }) {
   return (
     <footer className="relative border-t border-line px-5 pt-14 pb-36 text-center">
       <HuntKrigla id="footer" size={20} className="top-4 right-4" />
       <div className="mx-auto grid max-w-6xl justify-items-center gap-4">
-        <SecretKrigla />
+        {/* Na početnoj (Petar 7. 12.): umjesto Krigle s tajnom tu skoči Krigla koja putuje i legne (krigla-putuje.jsx). */}
+        {krevet ? <div data-perch="spava" data-at="bed" data-scale="1.6" aria-hidden="true" className="h-[clamp(130px,36vw,180px)] w-full" /> : <SecretKrigla />}
         <div className="mt-8 grid w-full max-w-sm gap-3">
           <p className="text-[14px] font-semibold text-soft">Prati LAKAT</p>
           <div className="flex justify-center gap-3">
@@ -362,10 +363,10 @@ export function Footer() {
             LAKAT<span className="text-accent">.</span>
           </span>
           <nav aria-label="Podnožje" className="flex flex-wrap gap-x-5">
-            <a className="py-2 hover:text-fg" href="/sto-je-lakat">Što je LAKAT</a>
-            <a className="py-2 hover:text-fg" href="/privatnost">Privatnost</a>
-            <a className="py-2 hover:text-fg" href="/uvjeti">Uvjeti</a>
-            <a className="py-2 hover:text-fg" href="/press">Press</a>
+            <a className="inline-flex min-h-11 items-center hover:text-fg" href="/sto-je-lakat">Što je LAKAT</a>
+            <a className="inline-flex min-h-11 items-center hover:text-fg" href="/privatnost">Privatnost</a>
+            <a className="inline-flex min-h-11 items-center hover:text-fg" href="/uvjeti">Uvjeti</a>
+            <a className="inline-flex min-h-11 items-center hover:text-fg" href="/press">Press</a>
           </nav>
         </div>
       </div>

@@ -13,6 +13,7 @@ export async function generateMetadata({ params }) {
     title: `Pajdaš ima ${r}. Možeš li bolje? · LAKAT`,
     description: "Igra dana na LAKTU: ista staza za sve. LAKAT je aplikacija za druženje s ekipom, besplatna na iPhoneu.",
     robots: { index: false, follow: true },
+    alternates: { canonical: null },
   };
 }
 

@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { KriglaTyping } from "@/components/krigla-typing";
+import { Stranica } from "@/components/stranica";
 
 export const metadata = { title: "Nema ničega · LAKAT", robots: { index: false, follow: true } };
 
 // 404 s Kriglom (Petar k8).
 export default function NotFound() {
   return (
-    <main className="mx-auto grid min-h-dvh max-w-md content-center gap-8 px-5 py-16">
+    <Stranica className="grid min-h-[70dvh] content-center py-16">
+      <div className="grid max-w-md gap-8">
       <h1 className="font-display text-[64px] leading-[0.92] uppercase">
         Krivi šank<span className="text-accent">.</span>
       </h1>
@@ -17,6 +19,7 @@ export default function NotFound() {
       >
         Natrag za šank
       </Link>
-    </main>
+      </div>
+    </Stranica>
   );
 }

@@ -3,7 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { KlikAppStore } from "@/components/klik-app-store";
 import { TabTitle } from "@/components/tab-title";
 import { APP_STORE_ID, isLive, isPreorder } from "@/lib/launch";
-import { NASLOV, OPIS, kadSad } from "@/lib/opis";
+import { DOMENA, NASLOV, OPIS, kadSad } from "@/lib/opis";
 import "./globals.css";
 
 const anton = Anton({
@@ -27,7 +27,7 @@ export function generateMetadata() {
   return {
     // Appleov banner na vrhu Safarija pali se već u prednarudžbi (kartica „meta“), ne tek 1. 12.
     ...(APP_STORE_ID && (live || preorder) ? { itunes: { appId: APP_STORE_ID } } : {}),
-    metadataBase: new URL(process.env.SITE_URL || "https://lakat-web.vercel.app"),
+    metadataBase: new URL(process.env.SITE_URL || DOMENA),
     title: NASLOV[kad],
     description: OPIS[kad],
     alternates: { canonical: "/" },
@@ -43,7 +43,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="hr" className={`${anton.variable} ${archivo.variable} antialiased`}>
+    <html lang="hr" data-scroll-behavior="smooth" className={`${anton.variable} ${archivo.variable} antialiased`}>
       <body className="min-h-dvh">
         {children}
         <TabTitle />
