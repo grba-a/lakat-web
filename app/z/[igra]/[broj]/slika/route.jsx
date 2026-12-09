@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import { procitaj } from "@/lib/izazov";
 
 // Pretpregled izazova u chatu (/z/[igra]/[broj]?od=…): „Gajba: mate ima 120." + „Sruši to.".
-// Ruta, ne opengraph-image, jer ta ne dobije ?od=. Isti izgled kao app/opengraph-image.jsx i
+// Ruta, ne opengraph-image, jer ta ne dobije ?od=. Isti izgled kao nekadašnja app/opengraph-image.jsx i
 // pozivnica /f u lakat-pwa: Anton, LAKAT. sa zelenom točkom, Krigla desno. Na slici je samo ono što
 // je i u linku (igra, broj, ime), pa za isti URL slika uvijek ista.
 
