@@ -10,18 +10,19 @@ export const metadata = stranica({
 // GDPR čl. 13 + Apple 5.1.1(i). Činjenice su iz koda (inventura 3.10.2026.):
 // kad se promijeni tko dobiva podatke, mijenja se i ovo. Tekst pregledavaju
 // Petar i Claude (artifact pravno/), ne pravnik.
+// v10 (9. 12. 2026.): Android port (FCM, Google karte), brisanje bez appa za Google Play.
 // v9 (web-1-12, 22. 11.): provjereno uz lakat-ios HEAD i lakat-pwa popis-18-11. Web app i web push više ne postoje,
 // ekipe su u appu isključene (Znacajke.ekipe = false), AI roast maknut, AI filter ugašen (AIFilter.ukljucen = false).
 export default function PrivatnostPage() {
   return (
     <PravnaStranica
       naslov="Pravila privatnosti"
-      verzija="Verzija 9 · studeni 2026. (iOS 1.1: Google prijava, osobna i QR, priča, zvono na zaključanom ekranu)"
+      verzija="Verzija 10 · prosinac 2026. (Android: obavijesti i karta preko Googlea, brisanje računa bez appa)"
       sazetak={[
         "Tvoje runde, slike i lokaciju vide samo tvoji prihvaćeni pajdaši. Iznimka je runda koju sam staviš „Javno u blizini”.",
         "Ne prodajemo ti podatke. Nema reklama, nema praćenja po drugim appovima.",
         "Lokaciju šaljemo kad objaviš rundu ili upališ „Vani sam”. Dok je app otvoren, svake 2 minute šalje i lokaciju zaokruženu na oko 100 m, da ti pokaže javne runde u blizini. Tu lokaciju ne spremamo.",
-        "Račun obrišeš kad hoćeš, u Profilu. S njim ide sve tvoje.",
+        "Račun obrišeš kad hoćeš, u Profilu ili bez appa preko laktarenje.com/obrisi-racun. S njim ide sve tvoje.",
         `Pitanja i zahtjevi: ${VODITELJ.mail}.`,
       ]}
     >
@@ -104,8 +105,8 @@ export default function PrivatnostPage() {
               <b>Obavijesti</b>: Apple nam da oznaku uređaja (token) za slanje obavijesti na iPhone. Za „Sad ili nikad”
               na zaključanom ekranu (Live Activity) Apple nam da još jednu oznaku, s kojom poslužitelj u trenutku
               zvona pokrene i ugasi odbrojavanje. Spremamo ih uz tvoj račun samo za to. Odvežemo ih od računa kad se
-              odjaviš, a brišemo kad obavijesti odbiješ ili obrišeš račun (t. b). Obavijesti preko preglednika više
-              ne šaljemo.
+              odjaviš, a brišemo kad obavijesti odbiješ ili obrišeš račun (t. b). Na Androidu istu oznaku daje
+              Googleov Firebase Cloud Messaging. Obavijesti preko preglednika više ne šaljemo.
             </>,
             <>
               <b>E-mail dobrodošlice</b>: nakon registracije, ako je adresa potvrđena, jednom ti pošaljemo mail
@@ -169,8 +170,10 @@ export default function PrivatnostPage() {
               Appleovim pravilima privatnosti.
             </>,
             <>
-              <b>Google</b>: prijava s Googleom, samo ako je odabereš. Google pri tome obrađuje podatke po svojim
-              pravilima privatnosti.
+              <b>Google</b>: prijava s Googleom, samo ako je odabereš. Na Androidu Google šalje i obavijesti
+              (Firebase Cloud Messaging), pa tekst obavijesti, npr. ime pajdaša ili mjesto saziva, ide preko
+              Googleovih poslužitelja, a karta radi kroz Google karte na tvom telefonu. Google pri tome obrađuje
+              podatke po svojim pravilima privatnosti.
             </>,
           ]}
         />
@@ -184,7 +187,7 @@ export default function PrivatnostPage() {
             "„Vani sam” s lokacijom brišemo najkasnije dan nakon što istekne.",
             "Poglede pina, poslane laktove i zahtjeve „Pokaži se” brišemo nakon 7 dana, u dnevnom čišćenju.",
             "Javna runda je javna 24 sata; nakon toga je vide samo pajdaši.",
-            "Kad obrišeš račun (Profil → Obriši račun), brišemo profil, runde, fotke, profilnu i sve vezano uz tebe. Kopija fotke može kratko ostati u međuspremniku mreže dok ne istekne.",
+            "Kad obrišeš račun (Profil → Obriši račun, ili mailom bez appa, vidi laktarenje.com/obrisi-racun), brišemo profil, runde, fotke, profilnu i sve vezano uz tebe. Kopija fotke može kratko ostati u međuspremniku mreže dok ne istekne.",
             "Kad obrišeš račun prijavljen s Appleom, prijavu opozivamo i kod Applea. Ako Apple tad ne odgovori, token čuvamo i pokušavamo ponovno jednom dnevno, najviše 30 dana, pa ga brišemo.",
             `Današnju rundu obrišeš sam: ⋯ na rundi → Obriši rundu (nestaje i slika). Za stariju piši na ${VODITELJ.mail} i obrisat ćemo je.`,
           ]}

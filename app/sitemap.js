@@ -13,7 +13,8 @@ const IZMJENA = {
   "": "2026-10-15",
   "/sto-je-lakat": "2026-10-15",
   "/press": "2026-12-02",
-  "/privatnost": "2026-11-22",
+  "/privatnost": "2026-12-09",
+  "/obrisi-racun": "2026-12-09",
   "/uvjeti": "2026-11-22",
 };
 
