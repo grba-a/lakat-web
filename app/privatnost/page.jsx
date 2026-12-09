@@ -172,8 +172,8 @@ export default function PrivatnostPage() {
             </>,
             <>
               <b>Google (Firebase Cloud Messaging)</b>: na Androidu šalje obavijesti, pa tekst obavijesti, npr. ime
-              pajdaša ili mjesto saziva, ide preko Googleovih poslužitelja. Prijenos izvan EU-a štiti se standardnim
-              ugovornim klauzulama iz Googleovih uvjeta obrade podataka.
+              pajdaša ili mjesto saziva, ide preko Googleovih poslužitelja. Prijenos izvan EU-a štiti se okvirom EU–SAD
+              ili standardnim ugovornim klauzulama, prema Googleovim uvjetima obrade podataka.
             </>,
           ]}
         />
@@ -192,7 +192,7 @@ export default function PrivatnostPage() {
             "„Vani sam” s lokacijom brišemo najkasnije dan nakon što istekne.",
             "Poglede pina, poslane laktove i zahtjeve „Pokaži se” brišemo nakon 7 dana, u dnevnom čišćenju.",
             "Javna runda je javna 24 sata; nakon toga je vide samo pajdaši.",
-            "Kad obrišeš račun (Profil → Obriši račun, ili mailom bez appa, vidi laktarenje.com/obrisi-racun), brišemo profil, runde, fotke, profilnu i sve vezano uz tebe. Fotke brišemo s poslužitelja; kopija koju je nečiji uređaj ili međuspremnik mreže već spremio može ostati dok ne istekne ili dok je uređaj ne izbriše.",
+            "Kad obrišeš račun (Profil → Obriši račun, ili mailom bez appa, vidi laktarenje.com/obrisi-racun), brišemo profil, runde, fotke, profilnu i sve vezano uz tebe. Fotke brišemo s poslužitelja; kopija u međuspremniku mreže može ostati najviše godinu dana, a kopiju koju je app nekog pajdaša već spremio na njegov mobitel briše taj mobitel kad mu zatreba mjesta.",
             "Kad obrišeš račun prijavljen s Appleom, prijavu opozivamo i kod Applea. Ako za stari račun nemamo Appleov token, opozovi je sam u postavkama Apple računa, pod Prijava s Appleom. Ako Apple tad ne odgovori, token čuvamo i pokušavamo ponovno jednom dnevno, najviše 30 dana, pa ga brišemo.",
             `Današnju rundu obrišeš sam: ⋯ na rundi → Obriši rundu (nestaje i slika). Za stariju piši na ${VODITELJ.mail} i obrisat ćemo je.`,
           ]}

@@ -46,7 +46,7 @@ export default function ObrisiRacunPage() {
             "Sve tvoje runde i fotke, komentari, nazdravice i pajdaši.",
             "Lokacija iz „Vani sam”, oznake za obavijesti i sve ostalo vezano uz tvoj račun.",
             "Ako si se prijavio s Appleom, prijavu opozivamo i kod Applea. Kad to ne uspije, opozovi je sam u postavkama Apple računa, pod Prijava s Appleom.",
-            "Fotke brišemo s poslužitelja. Kopija koju je nečiji uređaj ili međuspremnik mreže već spremio može ostati dok ne istekne ili dok je uređaj ne izbriše.",
+            "Fotke brišemo s poslužitelja. Kopija u međuspremniku mreže može ostati najviše godinu dana. Kopiju koju je app nekog pajdaša već spremio na njegov mobitel briše taj mobitel kad mu zatreba mjesta.",
           ]}
         />
         <p>
