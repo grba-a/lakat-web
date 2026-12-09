@@ -23,7 +23,7 @@ export default function sitemap() {
   return Object.entries(IZMJENA).map(([p, d]) => ({
     url: `${base}${p}`,
     // 8. 12. 2026.: novo zaglavlje, navigacija, okvir i footer na svim stranicama (Krigla putuje).
-    lastModified: WEB_8_12,
+    lastModified: d > WEB_8_12 ? d : WEB_8_12,
     changeFrequency: p === "" ? "daily" : "monthly",
     priority: p === "" ? 1 : p === "/sto-je-lakat" ? 0.6 : 0.3,
   }));

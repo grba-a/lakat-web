@@ -106,7 +106,8 @@ export default function PrivatnostPage() {
               na zaključanom ekranu (Live Activity) Apple nam da još jednu oznaku, s kojom poslužitelj u trenutku
               zvona pokrene i ugasi odbrojavanje. Spremamo ih uz tvoj račun samo za to. Odvežemo ih od računa kad se
               odjaviš, a brišemo kad obavijesti odbiješ ili obrišeš račun (t. b). Na Androidu istu oznaku daje
-              Googleov Firebase Cloud Messaging. Obavijesti preko preglednika više ne šaljemo.
+              Googleov Firebase Cloud Messaging: odvežemo je kad se odjaviš, a brišemo kad obrišeš račun. Ako obavijesti
+              isključiš u postavkama telefona, oznaka ostaje uz račun, ali ih telefon ne prikazuje. Obavijesti preko preglednika više ne šaljemo.
             </>,
             <>
               <b>E-mail dobrodošlice</b>: nakon registracije, ako je adresa potvrđena, jednom ti pošaljemo mail
@@ -170,13 +171,17 @@ export default function PrivatnostPage() {
               Appleovim pravilima privatnosti.
             </>,
             <>
-              <b>Google</b>: prijava s Googleom, samo ako je odabereš. Na Androidu Google šalje i obavijesti
-              (Firebase Cloud Messaging), pa tekst obavijesti, npr. ime pajdaša ili mjesto saziva, ide preko
-              Googleovih poslužitelja, a karta radi kroz Google karte na tvom telefonu. Google pri tome obrađuje
-              podatke po svojim pravilima privatnosti.
+              <b>Google (Firebase Cloud Messaging)</b>: na Androidu šalje obavijesti, pa tekst obavijesti, npr. ime
+              pajdaša ili mjesto saziva, ide preko Googleovih poslužitelja. Prijenos izvan EU-a štiti se standardnim
+              ugovornim klauzulama iz Googleovih uvjeta obrade podataka.
             </>,
           ]}
         />
+        <p>
+          Google je sam voditelj obrade, po svojim pravilima privatnosti (policies.google.com/privacy), za prijavu s
+          Googleom, ako je odabereš, i za kartu na Androidu: Google karte od tvog telefona dobiju ono što treba za
+          prikaz karte, npr. IP adresu i dio karte koji gledaš.
+        </p>
         <p>Kopiju zaštitnih mjera za prijenos dobiješ na zahtjev, mailom.</p>
       </Odjeljak>
 
@@ -187,8 +192,8 @@ export default function PrivatnostPage() {
             "„Vani sam” s lokacijom brišemo najkasnije dan nakon što istekne.",
             "Poglede pina, poslane laktove i zahtjeve „Pokaži se” brišemo nakon 7 dana, u dnevnom čišćenju.",
             "Javna runda je javna 24 sata; nakon toga je vide samo pajdaši.",
-            "Kad obrišeš račun (Profil → Obriši račun, ili mailom bez appa, vidi laktarenje.com/obrisi-racun), brišemo profil, runde, fotke, profilnu i sve vezano uz tebe. Kopija fotke može kratko ostati u međuspremniku mreže dok ne istekne.",
-            "Kad obrišeš račun prijavljen s Appleom, prijavu opozivamo i kod Applea. Ako Apple tad ne odgovori, token čuvamo i pokušavamo ponovno jednom dnevno, najviše 30 dana, pa ga brišemo.",
+            "Kad obrišeš račun (Profil → Obriši račun, ili mailom bez appa, vidi laktarenje.com/obrisi-racun), brišemo profil, runde, fotke, profilnu i sve vezano uz tebe. Fotke brišemo s poslužitelja; kopija koju je nečiji uređaj ili međuspremnik mreže već spremio može ostati dok ne istekne ili dok je uređaj ne izbriše.",
+            "Kad obrišeš račun prijavljen s Appleom, prijavu opozivamo i kod Applea. Ako za stari račun nemamo Appleov token, opozovi je sam u postavkama Apple računa, pod Prijava s Appleom. Ako Apple tad ne odgovori, token čuvamo i pokušavamo ponovno jednom dnevno, najviše 30 dana, pa ga brišemo.",
             `Današnju rundu obrišeš sam: ⋯ na rundi → Obriši rundu (nestaje i slika). Za stariju piši na ${VODITELJ.mail} i obrisat ćemo je.`,
           ]}
         />
