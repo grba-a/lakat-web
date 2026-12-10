@@ -55,8 +55,8 @@ export default function SigurnostDjecePage() {
         <Popis
           stavke={[
             "Sadržaj odmah uklanjamo i račun trajno zatvaramo.",
-            "Prijave koje se tiču djece pregledavamo prve, odmah kad stignu.",
-            "Prijavljujemo nadležnim tijelima, u Hrvatskoj policiji (MUP RH), i čuvamo podatke koje zakon traži za istragu.",
+            "Prijave koje se tiču djece imaju prednost: gledamo ih što prije, u pravilu unutar 24 sata.",
+            "Prijavljujemo nadležnim tijelima, u Hrvatskoj policiji (MUP RH). Prijavljeni sadržaj i podatke potrebne za istragu čuvamo koliko zakon traži (vidi pravila privatnosti).",
             "Surađujemo s tijelima vlasti kad zatraže podatke u skladu sa zakonom.",
           ]}
         />

@@ -183,6 +183,10 @@ export default function PrivatnostPage() {
           prikaz karte, npr. IP adresu i dio karte koji gledaš.
         </p>
         <p>Kopiju zaštitnih mjera za prijenos dobiješ na zahtjev, mailom.</p>
+        <p>
+          Tijelima vlasti podatke dajemo samo kad to zakon traži: kad prijavljujemo kazneno djelo, npr. sadržaj sa
+          seksualnim zlostavljanjem djece (vidi laktarenje.com/sigurnost-djece), ili kad stigne zakonit nalog.
+        </p>
       </Odjeljak>
 
       <Odjeljak broj="5" naslov="Koliko dugo">
@@ -194,6 +198,7 @@ export default function PrivatnostPage() {
             "Javna runda je javna 24 sata; nakon toga je vide samo pajdaši.",
             "Kad obrišeš račun (Profil → Obriši račun, ili mailom bez appa, vidi laktarenje.com/obrisi-racun), brišemo profil, runde, fotke, profilnu i sve vezano uz tebe. Fotke brišemo s poslužitelja; kopija u međuspremniku mreže može ostati najviše godinu dana, a kopiju koju je app nekog pajdaša već spremio na njegov mobitel briše taj mobitel kad mu zatreba mjesta.",
             "Kad obrišeš račun prijavljen s Appleom, prijavu opozivamo i kod Applea. Ako za stari račun nemamo Appleov token, opozovi je sam u postavkama Apple računa, pod Prijava s Appleom. Ako Apple tad ne odgovori, token čuvamo i pokušavamo ponovno jednom dnevno, najviše 30 dana, pa ga brišemo.",
+            "Iznimka: ako smo nešto prijavili policiji ili drugom nadležnom tijelu, prijavljeni sadržaj i podatke potrebne za istragu čuvamo koliko zakon traži, i nakon brisanja računa.",
             `Današnju rundu obrišeš sam: ⋯ na rundi → Obriši rundu (nestaje i slika). Za stariju piši na ${VODITELJ.mail} i obrisat ćemo je.`,
           ]}
         />
