@@ -15,6 +15,7 @@ const IZMJENA = {
   "/press": "2026-12-02",
   "/privatnost": "2026-12-09",
   "/obrisi-racun": "2026-12-09",
+  "/sigurnost-djece": "2026-12-10",
   "/uvjeti": "2026-11-22",
 };
 
