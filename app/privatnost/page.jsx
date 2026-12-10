@@ -17,7 +17,7 @@ export default function PrivatnostPage() {
   return (
     <PravnaStranica
       naslov="Pravila privatnosti"
-      verzija="Verzija 10 · prosinac 2026. (Android: obavijesti i karta preko Googlea, brisanje računa bez appa)"
+      verzija="Verzija 10.1 · prosinac 2026. (prijave nadležnima i sigurnost djece; v10: Android, obavijesti i karta preko Googlea, brisanje računa bez appa)"
       sazetak={[
         "Tvoje runde, slike i lokaciju vide samo tvoji prihvaćeni pajdaši. Iznimka je runda koju sam staviš „Javno u blizini”.",
         "Ne prodajemo ti podatke. Nema reklama, nema praćenja po drugim appovima.",
