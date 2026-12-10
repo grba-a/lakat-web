@@ -16,6 +16,13 @@ export function MrezaIkona({ id, size = 20 }) {
         <path d="M14 3c.4 2.6 2.2 4.4 5 4.7" />
       </svg>
     );
+  if (id === "youtube")
+    return (
+      <svg {...p}>
+        <rect x="2.5" y="5" width="19" height="14" rx="4" />
+        <path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor" />
+      </svg>
+    );
   if (id === "facebook")
     return (
       <svg {...p}>
@@ -51,6 +58,12 @@ export function MrezaZnak({ id, size = 52 }) {
         <span className="relative text-white">
           <MrezaIkona id="tiktok" size={ikona} />
         </span>
+      </span>
+    );
+  if (id === "youtube")
+    return (
+      <span aria-hidden="true" className="grid place-items-center rounded-[30%] bg-[#FF0000] text-white" style={{ width: size, height: size }}>
+        <MrezaIkona id="youtube" size={ikona} />
       </span>
     );
   return null;

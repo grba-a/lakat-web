@@ -339,7 +339,7 @@ export function Footer({ krevet = false }) {
                 href={m.href}
                 target="_blank"
                 rel="noopener"
-                aria-label={`LAKAT na ${m.ime === "TikTok" ? "TikToku" : m.ime === "Facebook" ? "Facebooku" : "Instagramu"}`}
+                aria-label={`LAKAT na ${m.na}`}
                 className="grid size-12 place-items-center rounded-full border border-line bg-surface text-fg transition-colors hover:border-accent hover:text-accent"
               >
                 <MrezaIkona id={m.id} />

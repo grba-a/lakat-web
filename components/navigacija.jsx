@@ -106,7 +106,7 @@ export function Navigacija() {
             href={m.href}
             target="_blank"
             rel="noopener"
-            aria-label={`LAKAT na ${m.id === "tiktok" ? "TikToku" : "Instagramu"}`}
+            aria-label={`LAKAT na ${m.na}`}
             className="grid size-11 place-items-center rounded-xl transition-transform duration-200 hover:-translate-y-0.5 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <MrezaZnak id={m.id} size={34} />
@@ -178,7 +178,7 @@ export function Navigacija() {
                     href={m.href}
                     target="_blank"
                     rel="noopener"
-                    aria-label={`LAKAT na ${m.id === "tiktok" ? "TikToku" : "Instagramu"}`}
+                    aria-label={`LAKAT na ${m.na}`}
                     className="block rounded-[30%] transition-transform active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                   >
                     <MrezaZnak id={m.id} />
