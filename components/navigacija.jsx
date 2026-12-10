@@ -98,7 +98,7 @@ export function Navigacija() {
           </a>
         ))}
       </nav>
-      {/* Desktop (Petar 7. 12.): uz linkove Instagram i TikTok u bojama brenda. */}
+      {/* Desktop (Petar 7. 12.): uz linkove Instagram i TikTok u bojama brenda; YouTube (10. 12.) tek od lg, jer između md i lg s App Store gumbom gura izbornik preko loga (Codex). */}
       <div className="hidden items-center gap-1 pl-2 md:flex">
         {DRUSTVENE.map((m) => (
           <a
@@ -107,7 +107,7 @@ export function Navigacija() {
             target="_blank"
             rel="noopener"
             aria-label={`LAKAT na ${m.na}`}
-            className="grid size-11 place-items-center rounded-xl transition-transform duration-200 hover:-translate-y-0.5 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className={`${m.id === "youtube" ? "hidden lg:grid" : "grid"} size-11 place-items-center rounded-xl transition-transform duration-200 hover:-translate-y-0.5 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
           >
             <MrezaZnak id={m.id} size={34} />
           </a>
