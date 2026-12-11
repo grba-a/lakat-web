@@ -15,6 +15,8 @@ export const STANJA = {
 };
 
 const zarez = (n) => String(n).replace(".", ",");
+// „iOS 18 · Android 3“ (admin19); manje od 3 ljudi dolazi kao null i piše se „< 3“. Bez admin19 → null (stari tekst).
+const poPlatformi = (d) => (d ? `iOS ${d.ios == null ? "< 3" : broj(d.ios)} · Android ${d.android == null ? "< 3" : broj(d.android)}` : null);
 const sumaOd = (dani, od, polje) => (dani ?? []).filter((d) => d.dan >= od).reduce((s, d) => s + (Number(d[polje]) || 0), 0);
 
 function Blok({ id, rb, naslov, desno, children }) {
@@ -33,6 +35,41 @@ function Blok({ id, rb, naslov, desno, children }) {
   );
 }
 
+// Android zatvoreni test (docs/supabase-admin19.sql, Petar 11. 12. „test“ Da): jedan redak u „Treba tebe“.
+// Google traži ≥ 12 prijavljenih 14 dana zaredom. Dan = koliko je zadnjih uzastopnih upisanih dana imalo ≥ 12.
+// Ide u popis na ploči, NE u provjere(), pa ga /admin/provjera nikad ne šalje. Upis stariji od 3 dana = test gotov, redak nestaje.
+export const ANDROID_TEST_PRAG = 12;
+export const ANDROID_TEST_DANA = 14;
+export function androidTestRedak(niz, danas) {
+  const redovi = (niz ?? []).filter((r) => r?.dan && Number.isFinite(Number(r.prijavljeni))).sort((a, b) => (a.dan < b.dan ? -1 : 1));
+  const zadnji = redovi.at(-1);
+  if (!zadnji || !danas) return null;
+  const dana = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
+  if (dana(zadnji.dan, danas) > 3) return null;
+  let niz12 = 0;
+  for (let i = redovi.length - 1; i >= 0; i--) {
+    const r = redovi[i];
+    if (Number(r.prijavljeni) < ANDROID_TEST_PRAG) break;
+    if (i < redovi.length - 1 && dana(r.dan, redovi[i + 1].dan) !== 1) break;
+    niz12++;
+  }
+  const n = Number(zadnji.prijavljeni);
+  const popis = zadnji.popis != null ? ` · popis ${zadnji.popis}` : "";
+  const upisano = ` · upisano ${datum(zadnji.dan)}`;
+  if (n < ANDROID_TEST_PRAG) {
+    return {
+      kljuc: "android-test",
+      razina: "vazno",
+      naslov: `Android test: ${n}/${ANDROID_TEST_PRAG} prijavljenih`,
+      detalj: `dan 0 od ${ANDROID_TEST_DANA}${popis}${upisano}`,
+    };
+  }
+  if (niz12 >= ANDROID_TEST_DANA) {
+    return { kljuc: "android-test", razina: "vazno", naslov: "Android test gotov: prijavi produkciju", detalj: `${n} prijavljenih, ${niz12} dana${popis}` };
+  }
+  return { kljuc: "android-test", razina: "info", naslov: `Android test: dan ${niz12} od ${ANDROID_TEST_DANA}`, detalj: `${n} prijavljenih${popis}${upisano}` };
+}
+
 export function TrebaTebe({ uzbune }) {
   return (
     <Blok id="treba-tebe" rb="01" naslov="Treba tebe" desno={uzbune.length ? `${uzbune.length} ${uzbune.length === 1 ? "stvar" : "stvari"}` : null}>
@@ -41,7 +78,7 @@ export function TrebaTebe({ uzbune }) {
   );
 }
 
-export function Danas({ p, gl, por, niz, danas }) {
+export function Danas({ p, gl, por, niz, danas, plat }) {
   const g = gl?.podaci;
   const hr = por?.drustvene?.find((x) => x.zemlja === "hr");
   const ostale = (por?.drustvene ?? []).filter((x) => x.zemlja !== "hr" && x.mjesto);
@@ -52,7 +89,7 @@ export function Danas({ p, gl, por, niz, danas }) {
   return (
     <Blok id="danas" rb="02" naslov="Danas">
       <Plocice>
-        <Plocica i={0} oznaka="Aktivni danas" vrijednost={broj(p.ukupno?.aktivni_danas)} ton="up" ispod="otvorili app, rundu, igru ili reakciju" />
+        <Plocica i={0} oznaka="Aktivni danas" vrijednost={broj(p.ukupno?.aktivni_danas)} ton="up" ispod={poPlatformi(plat?.podaci?.danas) ?? "otvorili app, rundu, igru ili reakciju"} />
         <Plocica i={1} oznaka="Vani sad" vrijednost={broj(p.ukupno?.vani_sad)} ispod="upaljen „Vani sam“" />
         <Plocica
           i={2}

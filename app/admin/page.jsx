@@ -1,7 +1,7 @@
 // LAKAT /admin (Petar 11. 11.): App Store stanje i brojke aplikacije na jednom mjestu, pod šifrom.
 // SAMO ZBROJEVI: nijedno ime, slika ni lokacija (pravilo 3.0 vrijedi i za admina).
 import { notFound } from "next/navigation";
-import { adminUkljucen, baza as bazaZdravlje, dnevno, glavni, gradovi, igSnimka, izvori, jesamLiAdmin, poredakNiz, pregled, zadnjePrijave } from "@/lib/admin";
+import { adminUkljucen, androidTest, baza as bazaZdravlje, dnevno, glavni, gradovi, igSnimka, izvori, jesamLiAdmin, platforme, poredakNiz, pregled, zadnjePrijave } from "@/lib/admin";
 import { instagram } from "@/lib/instagram";
 import { brevoKrediti, mailovi } from "@/lib/brevo-statistika";
 import { dvaFaktora } from "@/lib/totp";
@@ -18,7 +18,7 @@ import { poredak } from "@/lib/poredak";
 import { supabaseMetrike } from "@/lib/supabase-metrike";
 import { supabasePromet } from "@/lib/supabase-promet";
 import { metaOglasi } from "@/lib/meta-oglasi";
-import { Danas, Detalj, Rast as RastKratko, STANJA, StoRade, SustavRed, TrebaTebe, VaniONama } from "./jednostavno";
+import { Danas, Detalj, Rast as RastKratko, STANJA, StoRade, SustavRed, TrebaTebe, VaniONama, androidTestRedak } from "./jednostavno";
 import { Angazman, Baza, Cronovi, Glavni, Gradovi, Igre, Instagram, Kafici, Pregled, Push, Rast, Sustav, odjeljak } from "./odjeljci";
 
 export const metadata = {
@@ -67,10 +67,10 @@ export default async function AdminPage({ searchParams }) {
   // Početak tekućeg razdoblja; izvori i preuzimanja nikad prije izlaska 1. 12. (UTM i klik na App Store broje se od tada).
   const od1 = dan(dana - 1);
   const odIzvora = od1 > "2026-12-01" ? od1 : "2026-12-01";
-  const [pr, asc, bz, nz, ig, mail, prijave, incidenti, cr, gl, aa, gr, bk, iz, por, sm, pn, prom, mo] = await Promise.all([
+  const [pr, asc, bz, nz, ig, mail, prijave, incidenti, cr, gl, aa, gr, bk, iz, por, sm, pn, prom, mo, plat, at] = await Promise.all([
     pregled(dana), ascPregled(), bazaZdravlje(), dnevno(od2, danas), instagram(), mailovi(Math.min(dana, 90)), zadnjePrijave(), povijestUzbuna(),
     cronovi(), glavni(8), appleAnalitika(), gradovi(), brevoKrediti(), izvori(odIzvora), poredak(), supabaseMetrike(), poredakNiz(14),
-    supabasePromet(dana), metaOglasi(odIzvora),
+    supabasePromet(dana), metaOglasi(odIzvora), platforme(), androidTest(),
   ]);
   // Instagram ne daje povijest pratitelja: svako otvaranje upiše današnju snimku i vrati niz.
   const igNiz = ig?.profil ? await igSnimka(ig.profil.pratitelji, ig.profil.objave) : [];
@@ -138,10 +138,10 @@ export default async function AdminPage({ searchParams }) {
         </p>
       </header>
 
-      <TrebaTebe uzbune={uzbune} />
+      <TrebaTebe uzbune={[androidTestRedak(at?.podaci, danas), ...uzbune].filter(Boolean)} />
       {p ? (
         <>
-          <Danas p={p} gl={gl} por={por} niz={pn} danas={danas} />
+          <Danas p={p} gl={gl} por={por} niz={pn} danas={danas} plat={plat} />
           <RastKratko p={p} nz={nz.podaci} mjera={mjera} asc={asc} izvori={iz} od={odIzvora} oznaka={oznaka} />
           <StoRade p={p} oznaka={oznaka} />
         </>
