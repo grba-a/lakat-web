@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.grbaa.lakat",
+      "sha256_cert_fingerprints": [
+        "71:06:AF:A4:42:45:8E:C6:73:89:A2:35:16:9C:49:34:5A:6A:67:8A:39:7D:3E:11:00:D0:1E:D8:5F:F8:97:8A",
+        "21:2B:94:20:0F:B0:59:6B:3C:3A:5D:C2:41:F8:1C:76:18:EA:3C:22:10:3D:BD:7B:A8:B6:4E:7F:8A:4C:43:8A",
+        "A5:31:AC:AB:6D:90:90:C2:3C:BB:4F:17:0F:6C:DC:D7:1F:00:6B:AB:C2:12:C0:6F:D2:5F:0A:31:8C:53:B1:B8"
+      ]
+    }
+  }
+]
