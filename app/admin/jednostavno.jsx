@@ -36,12 +36,16 @@ function Blok({ id, rb, naslov, desno, children }) {
 }
 
 // Android zatvoreni test (docs/supabase-admin19.sql, Petar 11. 12. „test“ Da): jedan redak u „Treba tebe“.
-// Google traži ≥ 12 prijavljenih 14 dana zaredom. Dan = koliko je zadnjih uzastopnih upisanih dana imalo ≥ 12.
+// Google traži ≥ 12 prijavljenih 14 dana zaredom. Dan = koliko je zadnjih uzastopnih upisanih dana imalo ≥ 12 (procjena;
+// presudna je Play konzola).
 // Ide u popis na ploči, NE u provjere(), pa ga /admin/provjera nikad ne šalje. Upis stariji od 3 dana = test gotov, redak nestaje.
 export const ANDROID_TEST_PRAG = 12;
 export const ANDROID_TEST_DANA = 14;
 export function androidTestRedak(niz, danas) {
-  const redovi = (niz ?? []).filter((r) => r?.dan && Number.isFinite(Number(r.prijavljeni))).sort((a, b) => (a.dan < b.dan ? -1 : 1));
+  // Upis s budućim datumom (tipfeler) ne smije gurati brojanje (Codex r1 Low).
+  const redovi = (niz ?? [])
+    .filter((r) => r?.dan && r.dan <= (danas ?? "") && Number.isFinite(Number(r.prijavljeni)))
+    .sort((a, b) => (a.dan < b.dan ? -1 : 1));
   const zadnji = redovi.at(-1);
   if (!zadnji || !danas) return null;
   const dana = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
@@ -64,10 +68,15 @@ export function androidTestRedak(niz, danas) {
       detalj: `dan 0 od ${ANDROID_TEST_DANA}${popis}${upisano}`,
     };
   }
-  if (niz12 >= ANDROID_TEST_DANA) {
-    return { kljuc: "android-test", razina: "vazno", naslov: "Android test gotov: prijavi produkciju", detalj: `${n} prijavljenih, ${niz12} dana${popis}` };
-  }
-  return { kljuc: "android-test", razina: "info", naslov: `Android test: dan ${niz12} od ${ANDROID_TEST_DANA}`, detalj: `${n} prijavljenih${popis}${upisano}` };
+  // Ploča nikad ne kaže „gotovo“ (Codex r1 Medium): dnevni zbroj ne dokazuje da je istih 12 ostalo 14 dana,
+  // pa o produkciji odlučuje Play konzola. Nakon 14 dana redak samo kaže da je vrijeme pogledati tamo.
+  const dan = Math.min(niz12, ANDROID_TEST_DANA);
+  return {
+    kljuc: "android-test",
+    razina: "info",
+    naslov: `Android test: dan ${dan} od ${ANDROID_TEST_DANA}`,
+    detalj: niz12 >= ANDROID_TEST_DANA ? `${n} prijavljenih · pogledaj u Play konzoli smiješ li prijaviti produkciju${upisano}` : `${n} prijavljenih${popis}${upisano}`,
+  };
 }
 
 export function TrebaTebe({ uzbune }) {
