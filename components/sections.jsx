@@ -322,6 +322,11 @@ export function Mreze({ live }) {
   );
 }
 
+const FOOTER_STUPCI = [
+  ["LAKAT", [["/sto-je-lakat", "Što je LAKAT"], ["/press", "Press"]]],
+  ["Pravno", [["/privatnost", "Privatnost"], ["/uvjeti", "Uvjeti"], ["/obrisi-racun", "Obriši račun"], ["/sigurnost-djece", "Sigurnost djece"]]],
+];
+
 // 9b. Footer (C): Krigla maše i čuva tajnu (isto-dvaput: Tajna je sad ovdje). Bez potpisa (Petar d5).
 export function Footer({ krevet = false }) {
   return (
@@ -357,17 +362,22 @@ export function Footer({ krevet = false }) {
             support@laktarenje.com
           </a>
         </div>
-        {/* Jedan opis LAKTA, isti kao u tražilicama i na mrežama (rijeci-namjere, entitet-mreze). */}
-        <div className="mt-4 flex w-full max-w-sm flex-wrap items-center justify-between gap-y-2 border-t border-line pt-5 text-[13px] text-muted">
-          <span className="font-display text-[18px] leading-none text-fg">
-            LAKAT<span className="text-accent">.</span>
-          </span>
-          <nav aria-label="Podnožje" className="flex flex-wrap gap-x-5">
-            <a className="inline-flex min-h-11 items-center hover:text-fg" href="/sto-je-lakat">Što je LAKAT</a>
-            <a className="inline-flex min-h-11 items-center hover:text-fg" href="/privatnost">Privatnost</a>
-            <a className="inline-flex min-h-11 items-center hover:text-fg" href="/uvjeti">Uvjeti</a>
-            <a className="inline-flex min-h-11 items-center hover:text-fg" href="/press">Press</a>
-          </nav>
+        {/* Dva stupca (pregled WEB-05/08, Petar 14. 12. „lijepo i smisleno posloženo“): lijevo LAKAT (što je, press),
+            desno sve pravno, uključujući brisanje računa i sigurnost djece. Svaki link je visok 44 px. */}
+        <div className="mt-4 grid w-full max-w-sm grid-cols-2 gap-x-6 border-t border-line pt-6 text-left text-[14px] text-muted">
+          {FOOTER_STUPCI.map(([naslov, linkovi]) => (
+            <nav key={naslov} aria-label={naslov === "LAKAT" ? "O LAKTU" : naslov} className="grid content-start">
+              <p className="pb-1 font-display text-[18px] leading-none uppercase text-fg">
+                {naslov}
+                <span className="text-accent">.</span>
+              </p>
+              {linkovi.map(([href, ime]) => (
+                <a key={href} className="inline-flex min-h-11 items-center transition-colors hover:text-fg" href={href}>
+                  {ime}
+                </a>
+              ))}
+            </nav>
+          ))}
         </div>
       </div>
     </footer>

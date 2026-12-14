@@ -109,9 +109,9 @@ export default function StoJeLakat() {
         <p>
           Za novinare: <Link href="/press" className="text-accent underline underline-offset-4">press</Link>, s ekranima i najavom.
         </p>
-        <p className="flex flex-wrap gap-x-4 gap-y-1">
+        <p className="flex flex-wrap gap-x-5">
           {MREZE.map((m) => (
-            <a key={m.id} href={m.href} target="_blank" rel="noopener" className="text-accent underline underline-offset-4">
+            <a key={m.id} href={m.href} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
               {m.ime}
             </a>
           ))}

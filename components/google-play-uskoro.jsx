@@ -54,7 +54,7 @@ export function GooglePlayUskoro() {
         aria-label="Google Play: LAKAT za Android stiže uskoro"
         className={`block cursor-pointer rounded-[10px] transition-[opacity,filter] duration-200 ${android ? "" : "opacity-40 grayscale hover:opacity-60 aria-expanded:opacity-70 aria-expanded:grayscale-0"} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent`}
       >
-        <img src="/badges/google-play.webp" alt="" width={175} height={52} className="block h-11 w-auto md:h-[52px]" />
+        <img src="/badges/google-play.webp" alt="" width={175} height={52} loading="lazy" className="block h-11 w-auto md:h-[52px]" />
       </button>
       <div id={id} role="status" aria-live="polite" className="absolute bottom-full right-0 z-20 mb-3">
         {open && (

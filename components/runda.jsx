@@ -205,7 +205,7 @@ export function Runda() {
               <li key={s} className="w-[min(72vw,300px)] shrink-0 snap-start md:w-[300px] lg:w-[320px]">
                 <img
                   src={`/img/appstore/${s}-400.webp`}
-                  srcSet={`/img/appstore/${s}-400.webp 400w, /img/appstore/${s}-800.webp 800w, /img/appstore/${s}.webp 1320w`}
+                  srcSet={`/img/appstore/${s}-400.webp 400w, /img/appstore/${s}-800.webp 800w, /img/appstore/${s}-960.webp 960w, /img/appstore/${s}.webp 1320w`}
                   sizes="(min-width: 417px) 300px, 72vw"
                   alt={alt}
                   width={400}

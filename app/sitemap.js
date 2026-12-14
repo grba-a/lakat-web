@@ -16,7 +16,7 @@ const IZMJENA = {
   "/privatnost": "2026-12-14",
   "/obrisi-racun": "2026-12-09",
   "/sigurnost-djece": "2026-12-10",
-  "/uvjeti": "2026-11-22",
+  "/uvjeti": "2026-12-14",
 };
 
 export default function sitemap() {

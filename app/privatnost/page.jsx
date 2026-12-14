@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { stranica } from "@/lib/seo";
 import { PravnaStranica, Odjeljak, Popis, VODITELJ } from "../pravno";
 
@@ -10,6 +11,8 @@ export const metadata = stranica({
 // GDPR čl. 13 + Apple 5.1.1(i). Činjenice su iz koda (inventura 3.10.2026.):
 // kad se promijeni tko dobiva podatke, mijenja se i ovo. Tekst pregledavaju
 // Petar i Claude (artifact pravno/), ne pravnik.
+// v11 (14. 12. 2026., pregled 1.3 PRAVO-01/03/05, WEB-02/08): Imenik t. a + t. f i čl. 14, Pajdaš je blizu uz privolu
+// „Točno”, bez „kako si čuo”, 72 h i za javne runde, misije bez slika, brojač web_koraci + sessionStorage, pristup/prijenos.
 // v10 (9. 12. 2026.): Android port (FCM, Google karte), brisanje bez appa za Google Play.
 // v9 (web-1-12, 22. 11.): provjereno uz lakat-ios HEAD i lakat-pwa popis-18-11. Web app i web push više ne postoje,
 // ekipe su u appu isključene (Znacajke.ekipe = false), AI roast maknut, AI filter ugašen (AIFilter.ukljucen = false).
@@ -17,12 +20,16 @@ export default function PrivatnostPage() {
   return (
     <PravnaStranica
       naslov="Pravila privatnosti"
-      verzija="Verzija 11 · prosinac 2026. (iOS 1.2 i 1.3: Imenik, Faca, Pajdaš je blizu, slike rundi 72 sata, misije, rekorderi, Dućan)"
+      verzija="Verzija 11 · 14. 12. 2026. (iOS 1.3: Imenik, Faca, Pajdaš je blizu, slike rundi 72 sata, misije, rekorderi)"
       sazetak={[
         "Tvoje runde, slike i lokaciju vide samo tvoji prihvaćeni pajdaši. Iznimka je runda koju sam staviš „Javno u blizini”.",
         "Ne prodajemo ti podatke. Nema reklama, nema praćenja po drugim appovima.",
         "Lokaciju šaljemo kad objaviš rundu ili upališ „Vani sam”. Dok je app otvoren, svake 2 minute šalje i lokaciju zaokruženu na oko 100 m, da ti pokaže javne runde u blizini. Tu lokaciju ne spremamo.",
-        "Račun obrišeš kad hoćeš, u Profilu ili bez appa preko laktarenje.com/obrisi-racun. S njim ide sve tvoje.",
+        <>
+          Račun obrišeš kad hoćeš, u Profilu ili bez appa preko{" "}
+          <Link className="whitespace-nowrap text-accent underline underline-offset-4" href="/obrisi-racun">laktarenje.com/obrisi-racun</Link>.
+          S njim ide sve tvoje.
+        </>,
         `Pitanja i zahtjevi: ${VODITELJ.mail}.`,
       ]}
     >
@@ -39,8 +46,7 @@ export default function PrivatnostPage() {
           stavke={[
             <>
               <b>Račun</b>: e-mail, lozinka (ne spremamo je u čitljivom obliku), ime, username i profilna. Bez toga nema
-              računa (čl. 6. st. 1. t. b GDPR-a, izvršenje ugovora). Pri registraciji te pitamo i kako si čuo za LAKAT;
-              odgovor služi samo da znamo što radi (t. f). Ako se prijaviš s Appleom, Apple nam da oznaku tvog Apple
+              računa (čl. 6. st. 1. t. b GDPR-a, izvršenje ugovora). Ako se prijaviš s Appleom, Apple nam da oznaku tvog Apple
               računa i e-mail (može biti Appleova skrivena adresa), a ime samo ako ga sam podijeliš. Čuvamo i Appleov
               token za tu prijavu, samo da je pri brisanju računa opozovemo. Ako se prijaviš s Googleom, Google nam da
               oznaku tvog Google računa, e-mail, ime i adresu profilne slike s Googlea; ime koristimo samo da ga ne
@@ -73,30 +79,37 @@ export default function PrivatnostPage() {
               aura, kupnje u Dućanu (za auru), rang, Magistrala i rezultati igara (t. b).
             </>,
             <>
-              <b>Imenik (neobavezno)</b>: ako sam upišeš svoj broj mobitela, ne spremamo broj nego samo njegov otisak (s
-              tajnim ključem koji postoji samo na našem serveru), iz kojeg se broj ne može pročitati. Kad tapneš
-              „Sinkroniziraj” i dopustiš pristup kontaktima, aplikacija šifriranom vezom šalje brojeve iz tvog imenika
-              (najviše 2000) na naš server u EU. Server od njih napravi otiske, usporedi ih s otiscima brojeva koje su
-              korisnici LAKTA sami upisali i odmah ih odbaci: ne spremamo ni tvoj imenik, ni imena, ni brojeve, a ljudi iz
-              imenika koji nisu na LAKTU ne ostavljaju nikakav trag. Pamtimo samo to da imaš nekog korisnika LAKTA u
-              imeniku (bez broja), 30 dana. Drugi korisnik ti se pokaže (samo username i profilna) jedino ako i on ima
-              tebe u imeniku i sam je sinkronizirao svoj; pajdaš postaje tek kad pošalješ zahtjev i on ga prihvati. Broj
-              i sve te veze brišeš u aplikaciji ili brisanjem računa. Ovo radimo samo uz tvoj pristanak (čl. 6. st. 1.
-              t. a GDPR-a) i možeš ga povući kad hoćeš.
+              <b>Imenik (neobavezno)</b>: svoj broj mobitela upisuješ sam, ako hoćeš. Ne spremamo broj, nego njegov
+              otisak (HMAC) napravljen tajnim ključem koji drži samo naš server: bez tog ključa iz otiska se broj ne može
+              pročitati. Za tvoj broj osnova je tvoja privola (čl. 6. st. 1. t. a GDPR-a); povlačiš je kad makneš broj u
+              appu. Kad tapneš „Sinkroniziraj” i dopustiš pristup kontaktima, app šifriranom vezom pošalje brojeve iz
+              tvog imenika (najviše 2000) na naš server u EU. Server od njih napravi otiske, usporedi ih s otiscima
+              brojeva koje su korisnici LAKTA sami upisali i odmah ih odbaci: ne spremamo ni tvoj imenik, ni imena, ni
+              brojeve. Pamtimo samo to da imaš nekog korisnika LAKTA u imeniku (bez broja), 30 dana. Drugi korisnik ti se
+              pokaže (samo username i profilna) jedino ako i on ima tebe u imeniku i sam je sinkronizirao svoj; pajdaš
+              postaje tek kad pošalješ zahtjev i on ga prihvati. Brojeve drugih ljudi iz tvog imenika obrađujemo na
+              temelju legitimnog interesa (čl. 6. st. 1. t. f): samo da ti pokažemo koji tvoji kontakti već imaju LAKAT,
+              i samo kad se imate s obje strane. Broj i sve te veze brišeš u appu ili brisanjem računa. Ako nemaš LAKAT,
+              a netko te ima u imeniku: tvoj broj prođe kroz naš server samo dok se ne usporedi, ne spremamo ga i od
+              njega ne ostaje ništa (obavijest prema čl. 14 GDPR-a); pitanja i prigovor na {VODITELJ.mail}.
             </>,
             <>
               <b>Faca</b>: mirna slika lica (prednja kamera) koju pošalješ kao reakciju na pajdaševu rundu. Vidi je autor
               runde i tvoji pajdaši koji vide tu rundu, samo taj dan; sljedeće jutro brišemo i sliku i zapis.
             </>,
             <>
-              <b>Pajdaš je blizu</b>: ako ste ti i pajdaš oboje „Vani sam” na „Točno” i unutar 200 m, jednom dnevno
+              <b>Pajdaš je blizu</b>: ako ste ti i pajdaš oboje „Vani sam” na „Točno” i do 200 m, jednom dnevno
               javimo jednom drugome. Ne uzimamo nikakvu novu lokaciju, nego točku koju već dijeliš s pajdašima; pamtimo
-              samo da je obavijest za taj par danas poslana. Uključeno je od početka, a gasiš ga u Postavkama („Kad
-              pajdaš izađe”).
+              samo da je obavijest za taj par danas poslana. Osnova je privola koju daješ kad upališ „Vani sam” na
+              „Točno”: tamo piše i da pajdaši dobiju obavijest kad si do 200 m od njih (t. a). Obavijesti za sebe gasiš
+              u Profil → Postavke („Javi mi kad je pajdaš blizu”). Da pajdaš ne dobije obavijest o tebi, prebaci se s
+              „Točno” ili se od njega sakrij.
             </>,
             <>
-              <b>Misije</b>: kad aplikacija na tvom mobitelu prepozna kriglu na slici runde, zapamtimo mjesto i vrijeme
-              te runde za misiju. Slika se za to ne šalje nikamo; podatak vidiš samo ti.
+              <b>Misije</b>: napredak računamo iz onoga što već imamo: runde (vrijeme i mjesto), laktovi i igre dana
+              (t. b). Nijedna misija ne gleda što je na slici. Jedino što na slici runde gleda tvoj mobitel je Appleovo
+              upozorenje za osjetljiv sadržaj, i to samo ako si ga uključio u postavkama iPhonea: radi samo na
+              mobitelu i slika zbog toga ne ide nikamo.
             </>,
             <>
               <b>Pogledi pina</b>: kad pajdaš otvori tvoj pin na karti, bilježimo tko je gledao i kad, jednom po danu.
@@ -141,7 +154,10 @@ export default function PrivatnostPage() {
             </>,
             <>
               <b>Web</b>: na laktarenje.com Vercel Analytics broji posjete stranicama, bez kolačića i bez
-              praćenja po drugim stranicama (t. f).
+              praćenja po drugim stranicama. Uz to imamo svoj brojač (tablica web_koraci): zbirno po danu broji posjete,
+              korake na stranici i klikove na App Store, s izvorom (npr. Instagram) i A/B inačicom stranice, bez imena,
+              IP adrese i kolačića. Da isti posjet ne brojimo dvaput, u sessionStorage preglednika zapišemo samo oznaku
+              da je izbrojen i odakle si došao; briše se kad zatvoriš karticu (t. f).
             </>,
             <>
               <b>Brojanje u appu</b>: app broji koliko je puta otvoren iz obavijesti, widgeta, zaključanog zaslona ili
@@ -211,7 +227,9 @@ export default function PrivatnostPage() {
         <p>Kopiju zaštitnih mjera za prijenos dobiješ na zahtjev, mailom.</p>
         <p>
           Tijelima vlasti podatke dajemo samo kad to zakon traži: kad prijavljujemo kazneno djelo, npr. sadržaj sa
-          seksualnim zlostavljanjem djece (vidi laktarenje.com/sigurnost-djece), ili kad stigne zakonit nalog.
+          seksualnim zlostavljanjem djece (vidi{" "}
+          <Link className="whitespace-nowrap text-accent underline underline-offset-4" href="/sigurnost-djece">laktarenje.com/sigurnost-djece</Link>),
+          ili kad stigne zakonit nalog.
         </p>
       </Odjeljak>
 
@@ -222,11 +240,16 @@ export default function PrivatnostPage() {
             "„Vani sam” s lokacijom brišemo najkasnije dan nakon što istekne.",
             "Poglede pina, poslane laktove i zahtjeve „Pokaži se” brišemo nakon 7 dana, u dnevnom čišćenju.",
             "Javna runda je javna 24 sata; nakon toga je vide samo pajdaši.",
-            "Slike rundi žive 72 sata nakon kraja večeri (06:00), a onda ih brišemo sa servera. Ostaje zapis da je runda bila (vrijeme, piće, mjesto, za rang i statistiku) i jedna slika večeri koju sam odabereš kao uspomenu; nju vidiš samo ti.",
-            "Kad obrišeš račun (Profil → Obriši račun, ili mailom bez appa, vidi laktarenje.com/obrisi-racun), brišemo profil, runde, fotke, profilnu i sve vezano uz tebe. Fotke brišemo s poslužitelja; kopija u međuspremniku mreže može ostati najviše godinu dana, a kopiju koju je app nekog pajdaša već spremio na njegov mobitel briše taj mobitel kad mu zatreba mjesta.",
+            "Fotke i videe rundi, i javnih, brišemo sa servera 72 sata nakon kraja večeri (kraj večeri je 06:00 sljedećeg jutra). Ostaje zapis da je runda bila (vrijeme, piće, mjesto, za rang i statistiku).",
+            "Iznimka od 72 sata: prijavljeni sadržaj čuvamo dok ga ne pregledamo, najdulje 30 dana.",
+            "Uspomena, jedna slika večeri koju sam odabereš, ostaje dok je ne obrišeš; vidiš je samo ti. Kad obrišeš rundu, briše se i uspomena napravljena od nje.",
+            <>
+              Kad obrišeš račun (Profil → Obriši račun, ili mailom bez appa, vidi{" "}
+              <Link className="whitespace-nowrap text-accent underline underline-offset-4" href="/obrisi-racun">laktarenje.com/obrisi-racun</Link>), brišemo profil, runde, fotke, profilnu i sve vezano uz tebe. Fotke brišemo s poslužitelja; kopija u međuspremniku mreže može ostati najviše godinu dana, a kopiju koju je app nekog pajdaša već spremio na njegov mobitel briše taj mobitel kad mu zatreba mjesta.
+            </>,
             "Kad obrišeš račun prijavljen s Appleom, prijavu opozivamo i kod Applea. Ako za stari račun nemamo Appleov token, opozovi je sam u postavkama Apple računa, pod Prijava s Appleom. Ako Apple tad ne odgovori, token čuvamo i pokušavamo ponovno jednom dnevno, najviše 30 dana, pa ga brišemo.",
             "Iznimka: ako smo nešto prijavili policiji ili drugom nadležnom tijelu, prijavljeni sadržaj i podatke potrebne za istragu čuvamo koliko zakon traži, i nakon brisanja računa.",
-            `Današnju rundu obrišeš sam: ⋯ na rundi → Obriši rundu (nestaje i slika). Za stariju piši na ${VODITELJ.mail} i obrisat ćemo je.`,
+            `Današnju rundu obrišeš sam: ⋯ na rundi → Obriši rundu (nestaje i slika, i uspomena od nje). Za stariju piši na ${VODITELJ.mail} i obrisat ćemo je.`,
           ]}
         />
       </Odjeljak>
@@ -234,10 +257,13 @@ export default function PrivatnostPage() {
       <Odjeljak broj="6" naslov="Tvoja prava">
         <p>
           Imaš pravo na pristup svojim podacima, ispravak, brisanje, ograničenje obrade, prijenos podataka i
-          prigovor na obradu koja se temelji na legitimnom interesu. Privolu (npr. lokaciju „Uvijek”) možeš povući
-          kad hoćeš; to ne mijenja zakonitost onoga što je bilo prije. Piši na{" "}
-          <a className="text-accent underline underline-offset-4" href={`mailto:${VODITELJ.mail}`}>{VODITELJ.mail}</a>,
-          odgovaramo najkasnije u roku od mjesec dana.
+          prigovor na obradu koja se temelji na legitimnom interesu. Privolu (npr. za „Vani sam” ili Imenik) možeš povući
+          kad hoćeš; to ne mijenja zakonitost onoga što je bilo prije.
+        </p>
+        <p>
+          Kopiju svojih podataka (pristup i prijenos) i sve ostale zahtjeve traži mailom na{" "}
+          <a className="text-accent underline underline-offset-4" href={`mailto:${VODITELJ.mail}`}>{VODITELJ.mail}</a>.
+          Odgovaramo najkasnije u roku od mjesec dana.
         </p>
         <p>
           Pritužbu možeš podnijeti Agenciji za zaštitu osobnih podataka (AZOP), Ulica Metela Ožegovića 16,
@@ -286,7 +312,8 @@ export default function PrivatnostPage() {
           registriraš u aplikaciji, rezervirano ime prelazi na tvoj račun, a upis na listi se briše.
         </p>
         <p>
-          <b>Na ovoj stranici:</b> posjete brojimo preko Vercel Web Analyticsa, bez kolačića i bez praćenja po drugim stranicama.
+          <b>Na ovoj stranici:</b> posjete brojimo preko Vercel Web Analyticsa i svog zbirnog brojača (vidi „Web” u točki 2),
+          bez kolačića i bez praćenja po drugim stranicama.
           Kad potvrdiš mail, postavimo kolačić lakat_upis na 30 dana, samo da ti možemo spremiti grad i kvart bez nove prijave.
           Postavke zvuka, tvoj rekord u igri i lov na Krigle pamti samo tvoj preglednik i ne šalju se nama.
         </p>

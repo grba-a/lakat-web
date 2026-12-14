@@ -1,8 +1,19 @@
 import Link from "next/link";
 import { KriglaTyping } from "@/components/krigla-typing";
 import { Stranica } from "@/components/stranica";
+import { SLIKA } from "@/lib/seo";
 
-export const metadata = { title: "Nema ničega · LAKAT", robots: { index: false, follow: true } };
+// Vlastiti metapodaci (pregled WEB-03): bez canonicala i og:url početne, da podijeljeni krivi link ne pokaže karticu početne.
+const NASLOV = "Krivi šank · LAKAT";
+const OPIS = "Ova stranica ne postoji. Krigla je tu, šanka nema. Vrati se na laktarenje.com.";
+export const metadata = {
+  title: NASLOV,
+  description: OPIS,
+  robots: { index: false, follow: true },
+  alternates: { canonical: null },
+  openGraph: { locale: "hr_HR", type: "website", siteName: "LAKAT", title: NASLOV, description: OPIS, images: [SLIKA] },
+  twitter: { card: "summary_large_image", title: NASLOV, description: OPIS, images: [SLIKA.url] },
+};
 
 // 404 s Kriglom (Petar k8).
 export default function NotFound() {

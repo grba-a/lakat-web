@@ -25,11 +25,13 @@ export function AndroidRedak() {
 export function ZaglavljeGumb({ ct, label }) {
   if (useAndroid())
     return (
-      <Link href="/#lista" className="inline-flex h-10 items-center rounded-full bg-accent px-4 text-[14px] font-bold whitespace-nowrap text-[#052e16] active:scale-95">
-        Android? Javi mi
+      // Tap cilj 44 px (WEB-05), gumb ostaje 40.
+      <Link href="/#lista" className="inline-flex h-11 items-center active:scale-95">
+        <span className="inline-flex h-10 items-center rounded-full bg-accent px-4 text-[14px] font-bold whitespace-nowrap text-[#052e16]">Android? Javi mi</span>
       </Link>
     );
-  return <AppStoreBadge ct={ct} height={40} label={label} />;
+  // Badge 40 px (Appleov minimum), link 44 px visok (tap cilj, WEB-05).
+  return <AppStoreBadge ct={ct} height={40} label={label} className="py-0.5" />;
 }
 
 // Kraj početne (Petar 8. 12., „insta: Da“): tko nema iPhone, prati Kriglu dok čeka.

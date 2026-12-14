@@ -59,9 +59,9 @@ export function HuntKrigla({ id, className = "", size = 26 }) {
       onClick={grab}
       aria-label="Skrivena Krigla"
       data-lov=""
-      className={`absolute z-[3] grid place-items-center rounded-full p-2 opacity-60 transition-[opacity,scale] hover:opacity-100 ${pop ? "scale-150 opacity-0 duration-500" : ""} ${className}`}
+      className={`absolute z-[3] grid min-h-11 min-w-11 place-items-center rounded-full p-2 opacity-60 transition-[opacity,scale] hover:opacity-100 ${pop ? "scale-150 opacity-0 duration-500" : ""} ${className}`}
     >
-      <img src="/img/krigla-lik-128.webp" alt="" width={size} height={size} style={{ width: size, height: size }} className="rotate-[-12deg] object-contain" />
+      <img src="/img/krigla-lik-128.webp" alt="" width={size} height={size} style={{ width: size, height: size }} loading="lazy" className="rotate-[-12deg] object-contain" />
     </button>
   );
 }
