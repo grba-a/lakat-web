@@ -41,6 +41,7 @@ const IGRE = {
   burek_u_cetiri: "Pekara",
   gajba: "Gajba",
   do_krigle: "Spoji",
+  pikado: "Pikado",
 };
 const PUSH = {
   runda: "Runda",
