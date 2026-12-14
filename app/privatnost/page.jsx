@@ -17,7 +17,7 @@ export default function PrivatnostPage() {
   return (
     <PravnaStranica
       naslov="Pravila privatnosti"
-      verzija="Verzija 10.1 · prosinac 2026. (prijave nadležnima i sigurnost djece; v10: Android, obavijesti i karta preko Googlea, brisanje računa bez appa)"
+      verzija="Verzija 11 · prosinac 2026. (iOS 1.2 i 1.3: Imenik, Faca, Pajdaš je blizu, slike rundi 72 sata, misije, rekorderi, Dućan)"
       sazetak={[
         "Tvoje runde, slike i lokaciju vide samo tvoji prihvaćeni pajdaši. Iznimka je runda koju sam staviš „Javno u blizini”.",
         "Ne prodajemo ti podatke. Nema reklama, nema praćenja po drugim appovima.",
@@ -70,7 +70,33 @@ export default function PrivatnostPage() {
             </>,
             <>
               <b>Druženje</b>: pajdaši, zahtjevi, komentari, reakcije, pozivi na laktanje (i „Stižem za 10/20/30”),
-              aura, rang, Magistrala i rezultati igara (t. b).
+              aura, kupnje u Dućanu (za auru), rang, Magistrala i rezultati igara (t. b).
+            </>,
+            <>
+              <b>Imenik (neobavezno)</b>: ako sam upišeš svoj broj mobitela, ne spremamo broj nego samo njegov otisak (s
+              tajnim ključem koji postoji samo na našem serveru), iz kojeg se broj ne može pročitati. Kad tapneš
+              „Sinkroniziraj” i dopustiš pristup kontaktima, aplikacija šifriranom vezom šalje brojeve iz tvog imenika
+              (najviše 2000) na naš server u EU. Server od njih napravi otiske, usporedi ih s otiscima brojeva koje su
+              korisnici LAKTA sami upisali i odmah ih odbaci: ne spremamo ni tvoj imenik, ni imena, ni brojeve, a ljudi iz
+              imenika koji nisu na LAKTU ne ostavljaju nikakav trag. Pamtimo samo to da imaš nekog korisnika LAKTA u
+              imeniku (bez broja), 30 dana. Drugi korisnik ti se pokaže (samo username i profilna) jedino ako i on ima
+              tebe u imeniku i sam je sinkronizirao svoj; pajdaš postaje tek kad pošalješ zahtjev i on ga prihvati. Broj
+              i sve te veze brišeš u aplikaciji ili brisanjem računa. Ovo radimo samo uz tvoj pristanak (čl. 6. st. 1.
+              t. a GDPR-a) i možeš ga povući kad hoćeš.
+            </>,
+            <>
+              <b>Faca</b>: mirna slika lica (prednja kamera) koju pošalješ kao reakciju na pajdaševu rundu. Vidi je autor
+              runde i tvoji pajdaši koji vide tu rundu, samo taj dan; sljedeće jutro brišemo i sliku i zapis.
+            </>,
+            <>
+              <b>Pajdaš je blizu</b>: ako ste ti i pajdaš oboje „Vani sam” na „Točno” i unutar 200 m, jednom dnevno
+              javimo jednom drugome. Ne uzimamo nikakvu novu lokaciju, nego točku koju već dijeliš s pajdašima; pamtimo
+              samo da je obavijest za taj par danas poslana. Uključeno je od početka, a gasiš ga u Postavkama („Kad
+              pajdaš izađe”).
+            </>,
+            <>
+              <b>Misije</b>: kad aplikacija na tvom mobitelu prepozna kriglu na slici runde, zapamtimo mjesto i vrijeme
+              te runde za misiju. Slika se za to ne šalje nikamo; podatak vidiš samo ti.
             </>,
             <>
               <b>Pogledi pina</b>: kad pajdaš otvori tvoj pin na karti, bilježimo tko je gledao i kad, jednom po danu.
@@ -136,7 +162,7 @@ export default function PrivatnostPage() {
             "Tko otvori tvoj pozivni link ili dobije tvoju osobnu, vidi tvoj username i profilnu, i kad nema LAKAT. Runde i lokaciju ne vidi.",
             "Tjedni rang možeš podijeliti kao priču: na njoj su profilne tri najbolja pajdaša tog tjedna, iste koje u appu već vide svi pajdaši. Kad pajdaš podijeli svoju priču ranga, na njoj može biti i tvoja profilna.",
             "Link saziva koji sam pošalješ pokazuje tko zove, mjesto, vrijeme i koliko ljudi dolazi, bez imena. Nestaje 3 sata nakon početka.",
-            "Prvak igre: ako imaš najveći rezultat u nekoj igri u appu, tvoj username, profilnu i taj rezultat vide svi s LAKTOM i mogu ti poslati zahtjev za pajdaša. Runde, lokacija i „Vani sam” i dalje ostaju samo za pajdaše. Tko je s tobom u blokadi, ne vidi te ni kao prvaka.",
+            "Rekorderi: ako si u top 5 neke igre u cijelom LAKTU, tvoj username, profilnu i rezultat vide svi s LAKTOM i mogu ti poslati zahtjev za pajdaša. Runde, lokacija i „Vani sam” i dalje ostaju samo za pajdaše. Tko je s tobom u blokadi, ne vidi te ni među rekorderima.",
             "Username i profilnu vidi svatko tko te traži po usernameu: pretraga u appu pokaže ljude čiji username počinje upisanim slovima, najviše deset odjednom. Ako si u Profilu isključio „Možda poznaješ”, nalazi te samo tko upiše tvoj točan username.",
             "Prijavljeni sadržaj vidi administrator, samo da bi odlučio o prijavi.",
             "Nikome ne prodajemo podatke i ne dijelimo ih za reklame.",
@@ -196,6 +222,7 @@ export default function PrivatnostPage() {
             "„Vani sam” s lokacijom brišemo najkasnije dan nakon što istekne.",
             "Poglede pina, poslane laktove i zahtjeve „Pokaži se” brišemo nakon 7 dana, u dnevnom čišćenju.",
             "Javna runda je javna 24 sata; nakon toga je vide samo pajdaši.",
+            "Slike rundi žive 72 sata nakon kraja večeri (06:00), a onda ih brišemo sa servera. Ostaje zapis da je runda bila (vrijeme, piće, mjesto, za rang i statistiku) i jedna slika večeri koju sam odabereš kao uspomenu; nju vidiš samo ti.",
             "Kad obrišeš račun (Profil → Obriši račun, ili mailom bez appa, vidi laktarenje.com/obrisi-racun), brišemo profil, runde, fotke, profilnu i sve vezano uz tebe. Fotke brišemo s poslužitelja; kopija u međuspremniku mreže može ostati najviše godinu dana, a kopiju koju je app nekog pajdaša već spremio na njegov mobitel briše taj mobitel kad mu zatreba mjesta.",
             "Kad obrišeš račun prijavljen s Appleom, prijavu opozivamo i kod Applea. Ako za stari račun nemamo Appleov token, opozovi je sam u postavkama Apple računa, pod Prijava s Appleom. Ako Apple tad ne odgovori, token čuvamo i pokušavamo ponovno jednom dnevno, najviše 30 dana, pa ga brišemo.",
             "Iznimka: ako smo nešto prijavili policiji ili drugom nadležnom tijelu, prijavljeni sadržaj i podatke potrebne za istragu čuvamo koliko zakon traži, i nakon brisanja računa.",
