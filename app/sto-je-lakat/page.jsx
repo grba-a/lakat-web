@@ -2,9 +2,9 @@ import Link from "next/link";
 import { AppStoreBadge } from "@/components/app-store-badge";
 import { Stranica } from "@/components/stranica";
 import { faqZa } from "@/lib/faq";
-import { FEATURES, JOS, JOS_11, TURA_11, jos12Sad } from "@/lib/features";
+import { FEATURES, JOS, JOS_11, TURA_11, jos12Sad, jos13Sad } from "@/lib/features";
 import { faqGraf, mrvice } from "@/lib/jsonld";
-import { APP_STORE, LAKAT_11, LAKAT_12, isLive, isPreorder } from "@/lib/launch";
+import { APP_STORE, LAKAT_11, LAKAT_12, LAKAT_13, isLive, isPreorder } from "@/lib/launch";
 import { KAD, MREZE, ODLOMAK, kadSad } from "@/lib/opis";
 import { jsonLd, stranica } from "@/lib/seo";
 
@@ -57,6 +57,22 @@ export default function StoJeLakat() {
             </div>
           ))}
         </dl>
+        {/* 1.3 (Petar 15. 12.): novosti iz 1.3 iznad 1.2. */}
+        {LAKAT_13 && (
+          <>
+            <h3 id="novo-13" className="scroll-mt-24 pt-4 font-display text-[22px] leading-none text-fg uppercase">
+              Novo u 1.3<span className="text-accent">.</span>
+            </h3>
+            <dl className="grid gap-4">
+              {jos13Sad().map((f) => (
+                <div key={f.id} className="grid gap-1">
+                  <dt className="font-semibold text-fg">{f.name}</dt>
+                  <dd>{f.line}</dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        )}
         {/* 1.2 (Petar 2. 12.): novosti iz 1.2 iznad 1.1, samo kad je 1.2 pušten. */}
         {LAKAT_12 && (
           <>
