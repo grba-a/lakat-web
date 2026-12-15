@@ -20,7 +20,7 @@ export default function PrivatnostPage() {
   return (
     <PravnaStranica
       naslov="Pravila privatnosti"
-      verzija="Verzija 11 · 16. 12. 2026. (iOS 1.3: Imenik, Faca, Pajdaš je blizu, slike rundi 72 sata, misije, rekorderi)"
+      verzija="Verzija 11 · 15. 12. 2026. (iOS 1.3: Imenik, Faca, Pajdaš je blizu, slike rundi 72 sata, misije, rekorderi)"
       sazetak={[
         "Tvoje runde, slike i lokaciju vide samo tvoji prihvaćeni pajdaši. Iznimka je runda koju sam staviš „Javno u blizini”.",
         "Ne prodajemo ti podatke. Nema reklama, nema praćenja po drugim appovima.",
@@ -245,7 +245,7 @@ export default function PrivatnostPage() {
             "Poglede pina, poslane laktove i zahtjeve „Pokaži se” brišemo nakon 7 dana, u dnevnom čišćenju.",
             "Javna runda je javna 24 sata; nakon toga je vide samo pajdaši.",
             "Od LAKAT-a 1.3 fotke i videe rundi, i javnih, brišemo sa servera 72 sata nakon kraja večeri (kraj večeri je 06:00 sljedećeg jutra). Ostaje zapis da je runda bila (vrijeme, piće, mjesto, za rang i statistiku).",
-            "Fotke i videe rundi od prije 1.3 (do 16. 12. 2026. u 06:00) brišemo 30. 12. 2026. u 06:00, po istom pravilu: zapis runde ostaje.",
+            "Fotke i videe rundi snimljenih do 16. 12. 2026. u 06:00 brišemo 30. 12. 2026. u 06:00; zapis runde ostaje.",
             "Iznimka od 72 sata: prijavljeni sadržaj čuvamo dok ga ne pregledamo, najdulje 30 dana.",
             "Uspomena, jedna slika večeri koju sam odabereš, ostaje dok je ne obrišeš; vidiš je samo ti. Kad obrišeš rundu, briše se i uspomena napravljena od nje.",
             <>
