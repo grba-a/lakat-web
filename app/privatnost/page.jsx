@@ -20,7 +20,7 @@ export default function PrivatnostPage() {
   return (
     <PravnaStranica
       naslov="Pravila privatnosti"
-      verzija="Verzija 11 · 14. 12. 2026. (iOS 1.3: Imenik, Faca, Pajdaš je blizu, slike rundi 72 sata, misije, rekorderi)"
+      verzija="Verzija 11 · 16. 12. 2026. (iOS 1.3: Imenik, Faca, Pajdaš je blizu, slike rundi 72 sata, misije, rekorderi)"
       sazetak={[
         "Tvoje runde, slike i lokaciju vide samo tvoji prihvaćeni pajdaši. Iznimka je runda koju sam staviš „Javno u blizini”.",
         "Ne prodajemo ti podatke. Nema reklama, nema praćenja po drugim appovima.",
@@ -46,7 +46,9 @@ export default function PrivatnostPage() {
           stavke={[
             <>
               <b>Račun</b>: e-mail, lozinka (ne spremamo je u čitljivom obliku), ime, username i profilna. Bez toga nema
-              računa (čl. 6. st. 1. t. b GDPR-a, izvršenje ugovora). Ako se prijaviš s Appleom, Apple nam da oznaku tvog Apple
+              računa (čl. 6. st. 1. t. b GDPR-a, izvršenje ugovora). Do verzije 1.3 pri registraciji smo pitali i kako si
+              čuo za LAKAT; odgovor služi samo da znamo što radi (t. f). Od verzije 1.3 to više ne pitamo, a odgovori
+              koje već imamo ostaju uz račun i brišu se s njim. Ako se prijaviš s Appleom, Apple nam da oznaku tvog Apple
               računa i e-mail (može biti Appleova skrivena adresa), a ime samo ako ga sam podijeliš. Čuvamo i Appleov
               token za tu prijavu, samo da je pri brisanju računa opozovemo. Ako se prijaviš s Googleom, Google nam da
               oznaku tvog Google računa, e-mail, ime i adresu profilne slike s Googlea; ime koristimo samo da ga ne
@@ -98,9 +100,10 @@ export default function PrivatnostPage() {
               runde i tvoji pajdaši koji vide tu rundu, samo taj dan; sljedeće jutro brišemo i sliku i zapis.
             </>,
             <>
-              <b>Pajdaš je blizu</b>: ako ste ti i pajdaš oboje „Vani sam” na „Točno” i do 200 m, jednom dnevno
-              javimo jednom drugome. Ne uzimamo nikakvu novu lokaciju, nego točku koju već dijeliš s pajdašima; pamtimo
-              samo da je obavijest za taj par danas poslana. Osnova je privola koju daješ kad upališ „Vani sam” na
+              <b>Pajdaš je blizu</b> (od verzije 1.3): ako ste ti i pajdaš oboje „Vani sam” na „Točno” i do 200 m, jednom
+              dnevno javimo jednom drugome. Ne uzimamo nikakvu novu lokaciju, nego točku koju već dijeliš s pajdašima.
+              Pamtimo samo par, dan, vrijeme i udaljenost zaokruženu na metre, da obavijest za taj par ne ide dvaput;
+              taj zapis brišemo u dnevnom čišćenju nakon kraja tog dana. Osnova je privola koju daješ kad upališ „Vani sam” na
               „Točno”: tamo piše i da pajdaši dobiju obavijest kad si do 200 m od njih (t. a). Obavijesti za sebe gasiš
               u Profil → Postavke („Javi mi kad je pajdaš blizu”). Da pajdaš ne dobije obavijest o tebi, prebaci se s
               „Točno” ili se od njega sakrij.
@@ -240,7 +243,8 @@ export default function PrivatnostPage() {
             "„Vani sam” s lokacijom brišemo najkasnije dan nakon što istekne.",
             "Poglede pina, poslane laktove i zahtjeve „Pokaži se” brišemo nakon 7 dana, u dnevnom čišćenju.",
             "Javna runda je javna 24 sata; nakon toga je vide samo pajdaši.",
-            "Fotke i videe rundi, i javnih, brišemo sa servera 72 sata nakon kraja večeri (kraj večeri je 06:00 sljedećeg jutra). Ostaje zapis da je runda bila (vrijeme, piće, mjesto, za rang i statistiku).",
+            "Od LAKAT-a 1.3 fotke i videe rundi, i javnih, brišemo sa servera 72 sata nakon kraja večeri (kraj večeri je 06:00 sljedećeg jutra). Ostaje zapis da je runda bila (vrijeme, piće, mjesto, za rang i statistiku).",
+            "Fotke i videe rundi od prije 1.3 (do 16. 12. 2026. u 06:00) brišemo 30. 12. 2026. u 06:00, po istom pravilu: zapis runde ostaje.",
             "Iznimka od 72 sata: prijavljeni sadržaj čuvamo dok ga ne pregledamo, najdulje 30 dana.",
             "Uspomena, jedna slika večeri koju sam odabereš, ostaje dok je ne obrišeš; vidiš je samo ti. Kad obrišeš rundu, briše se i uspomena napravljena od nje.",
             <>
