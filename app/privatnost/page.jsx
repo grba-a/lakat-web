@@ -244,7 +244,7 @@ export default function PrivatnostPage() {
             "„Vani sam” s lokacijom brišemo najkasnije dan nakon što istekne.",
             "Poglede pina, poslane laktove i zahtjeve „Pokaži se” brišemo nakon 7 dana, u dnevnom čišćenju.",
             "Javna runda je javna 24 sata; nakon toga je vide samo pajdaši.",
-            "Od LAKAT-a 1.3 fotke i videe rundi, i javnih, brišemo sa servera u prvom jutarnjem čišćenju nakon što prođe 72 sata od kraja večeri (kraj večeri je 06:00 sljedećeg jutra; čišćenje je oko 06:30). Ostaje zapis da je runda bila (vrijeme, piće, mjesto, za rang i statistiku).",
+            "Od LAKAT-a 1.3 fotke i videe rundi, i javnih, brišemo sa servera u prvom jutarnjem čišćenju nakon što prođe 72 sata od kraja večeri (kraj večeri je 06:00 sljedećeg jutra; čišćenje je rano ujutro). Ostaje zapis da je runda bila (vrijeme, piće, mjesto, za rang i statistiku).",
             "Fotke i videe rundi snimljenih do 16. 12. 2026. u 06:00 počinjemo brisati 30. 12. 2026. u jutarnjem čišćenju; zbog količine to traje nekoliko jutara. Zapis runde ostaje.",
             "Iznimka od 72 sata: prijavljeni sadržaj čuvamo dok ga ne pregledamo, najdulje 30 dana.",
             "Uspomena, jedna slika večeri koju sam odabereš, ostaje dok je ne obrišeš; vidiš je samo ti. Kad obrišeš rundu, briše se i uspomena napravljena od nje.",
