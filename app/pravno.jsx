@@ -24,10 +24,10 @@ export function PravnaStranica({ naslov, verzija, sazetak, children }) {
         <span className="text-accent">.</span>
       </h1>
       <p className="mt-3 text-sm text-muted">{verzija}</p>
-      <nav className="mt-8 hidden flex-col gap-3 text-sm text-muted md:flex">
-        <Link href="/uvjeti" className="underline underline-offset-4 hover:text-fg">Uvjeti korištenja</Link>
-        <Link href="/privatnost" className="underline underline-offset-4 hover:text-fg">Pravila privatnosti</Link>
-        <a href={`mailto:${VODITELJ.mail}`} className="underline underline-offset-4 hover:text-fg">{VODITELJ.mail}</a>
+      <nav className="mt-6 hidden flex-col items-start text-sm text-muted md:flex">
+        <Link href="/uvjeti" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-fg">Uvjeti korištenja</Link>
+        <Link href="/privatnost" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-fg">Pravila privatnosti</Link>
+        <a href={`mailto:${VODITELJ.mail}`} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-fg">{VODITELJ.mail}</a>
       </nav>
       </div>
 
@@ -37,8 +37,8 @@ export function PravnaStranica({ naslov, verzija, sazetak, children }) {
           Ukratko<span className="text-accent">.</span>
         </h2>
         <ul className="mt-4 flex flex-col gap-3 text-[15px] leading-relaxed">
-          {sazetak.map((s) => (
-            <li key={s} className="flex gap-3">
+          {sazetak.map((s, i) => (
+            <li key={i} className="flex gap-3">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
               <span>{s}</span>
             </li>
@@ -50,10 +50,11 @@ export function PravnaStranica({ naslov, verzija, sazetak, children }) {
         {children}
       </div>
 
-      <nav className="mt-14 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted md:hidden">
-        <Link href="/uvjeti" className="underline underline-offset-4">Uvjeti korištenja</Link>
-        <Link href="/privatnost" className="underline underline-offset-4">Pravila privatnosti</Link>
-        <a href={`mailto:${VODITELJ.mail}`} className="underline underline-offset-4">{VODITELJ.mail}</a>
+      {/* Tap ciljevi 44 px (WEB-05). */}
+      <nav className="mt-12 flex flex-wrap gap-x-6 text-sm text-muted md:hidden">
+        <Link href="/uvjeti" className="inline-flex min-h-11 items-center underline underline-offset-4">Uvjeti korištenja</Link>
+        <Link href="/privatnost" className="inline-flex min-h-11 items-center underline underline-offset-4">Pravila privatnosti</Link>
+        <a href={`mailto:${VODITELJ.mail}`} className="inline-flex min-h-11 items-center underline underline-offset-4">{VODITELJ.mail}</a>
       </nav>
       </div>
     </Stranica>
