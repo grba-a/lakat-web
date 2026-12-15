@@ -202,8 +202,9 @@ export default function PrivatnostPage() {
               temelji na okviru EU–SAD za privatnost podataka ili standardnim ugovornim klauzulama.
             </>,
             <>
-              <b>Brevo</b> (Sendinblue SAS, Francuska): šalje mail dobrodošlice (tvoj e-mail i username) i
-              administratoru e-mail o svakoj prijavi (tko, koga, razlog).
+              <b>Brevo</b> (Sendinblue SAS, Francuska): šalje mail dobrodošlice (tvoj e-mail i username),
+              obavijest kad mijenjamo ova pravila ili uvjete (tvoj e-mail) i administratoru e-mail o svakoj prijavi
+              (tko, koga, razlog).
             </>,
             <>
               <b>OpenStreetMap Foundation</b> (Nominatim): iz lokacije runde, zaokružene na oko 100 m, dobivamo ime
