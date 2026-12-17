@@ -7,7 +7,7 @@ import { Upisan } from "@/components/upisan";
 import { KRIGLA_RAZINE } from "@/lib/krigla-slike";
 import { mjestoNaUlaznici } from "@/lib/gradovi";
 import { AppStoreBadge } from "@/components/app-store-badge";
-import { isLive } from "@/lib/launch";
+import { isLive, naslovUlaznice } from "@/lib/launch";
 import { dbReady, poRefu, pozvani } from "@/lib/lista";
 import { stranica } from "@/lib/seo";
 
@@ -60,7 +60,7 @@ export default async function Potvrdeno({ searchParams }) {
           {android ? "Na listi si za Android. Javim ti kad stigne. Do tada ništa, obećajem." : isLive() ? "LAKAT je vani." : "Javim ti 1. 12. u 9 ujutro. Do tada ništa, obećajem."}
         </Krigla>
         {!android && isLive() && <AppStoreBadge ct="web-potvrdeno" height={52} label="Skini LAKAT na App Storeu" />}
-        {row && <Ticket refKod={row.ref_kod} ime={row.ime} mjesto={mjestoNaUlaznici(row.grad)} doveo={doveo} />}
+        {row && <Ticket refKod={row.ref_kod} naslov={naslovUlaznice(row.platforma)} ime={row.ime} mjesto={mjestoNaUlaznici(row.grad)} doveo={doveo} />}
         <ConfirmedActions refKod={row?.ref_kod} live={isLive()} />
       </div>
       {/* Nakon lansiranja (1. 12.): rok kvarta je prošao, a igra s listom vodi do „sedme funkcije“ koje nema. */}

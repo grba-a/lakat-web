@@ -34,7 +34,7 @@ const nextConfig = {
   // Stare adrese web aplikacije (zabilješke, početni ekran, linkovi iz pusheva) nakon prelaska vode
   // na početnu, gdje instalirani web app vidi „Račun ti je spremljen“. Privremeno (307), da ne zaglavi u cacheu.
   async redirects() {
-    const stare = ["/login", "/register", "/welcome", "/uskoro", "/mapa", "/rang", "/igre", "/liga", "/upute", "/profil/:path*", "/profil", "/korisnik/:path*"];
+    const stare = ["/login", "/register", "/welcome", "/uskoro", "/mapa", "/rang", "/igre", "/liga", "/upute", "/profil/:path*", "/profil", "/korisnik/:path*", "/i/:path*"];
     // TestFlight link NIKAD na webu (Petar 6. 11.): testeri ga dobiju isključivo u WhatsApp grupi „LAKAT testeri".
     return stare.map((source) => ({ source, destination: "/", permanent: false }));
   },

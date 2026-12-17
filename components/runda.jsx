@@ -120,8 +120,7 @@ export function Runda() {
   const live = isLive(sad);
   const preorder = !live && isPreorder(sad);
   return (
-    <div className="bez-lova relative overflow-x-clip">
-      <style>{`.bez-lova [data-lov] { display: none }`}</style>
+    <div className="relative overflow-x-clip">
       <ZaglavljeWeb />
       <main className="overflow-x-clip">
         <section aria-labelledby="runda-naslov" className="runda-hero relative isolate">

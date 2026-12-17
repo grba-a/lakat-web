@@ -38,7 +38,7 @@ function Blok({ id, rb, naslov, desno, children }) {
 // Android zatvoreni test (docs/supabase-admin19.sql, Petar 11. 12. „test“ Da): jedan redak u „Treba tebe“.
 // Google traži ≥ 12 prijavljenih 14 dana zaredom. Dan = koliko je zadnjih uzastopnih upisanih dana imalo ≥ 12 (procjena;
 // presudna je Play konzola).
-// Ide u popis na ploči, NE u provjere(), pa ga /admin/provjera nikad ne šalje. Upis stariji od 3 dana = test gotov, redak nestaje.
+// Ide u popis na ploči, NE u provjere(), pa ga /admin/provjera nikad ne šalje. Upis stariji od 1 dana = upozorenje „nije upisano N dana“.
 export const ANDROID_TEST_PRAG = 12;
 export const ANDROID_TEST_DANA = 14;
 export function androidTestRedak(niz, danas) {
@@ -49,7 +49,17 @@ export function androidTestRedak(niz, danas) {
   const zadnji = redovi.at(-1);
   if (!zadnji || !danas) return null;
   const dana = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
-  if (dana(zadnji.dan, danas) > 3) return null;
+  // Petar 17. 12. (ploča brenda, „admin-android“ Da): red više ne nestaje. Bez upisa > 1 dan kaže koliko dugo nije upisan,
+  // jer je nestali red izgledao kao „test gotov“. Kad Android izađe u produkciju, red se makne u kodu.
+  const bez = dana(zadnji.dan, danas);
+  if (bez > 1) {
+    return {
+      kljuc: "android-test",
+      razina: "vazno",
+      naslov: `Android test: nije upisano ${bez} dana`,
+      detalj: `zadnji upis ${datum(zadnji.dan)}: ${zadnji.prijavljeni} prijavljenih${zadnji.popis != null ? ` · popis ${zadnji.popis}` : ""} · upiši broj iz Play konzole`,
+    };
+  }
   let niz12 = 0;
   for (let i = redovi.length - 1; i >= 0; i--) {
     const r = redovi[i];

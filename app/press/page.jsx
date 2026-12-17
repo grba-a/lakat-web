@@ -174,9 +174,10 @@ export default function Press() {
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
-        <a href="/video/najava.mp4" download className="grid gap-2 rounded-2xl border border-line bg-surface p-5 hover:border-[#3f3f46]">
-          <b className="font-display text-[24px] leading-none font-normal uppercase">Najava · 0:49</b>
-          <span className="text-[14px] text-muted">Video 9:16, MP4. Preuzmi.</span>
+        {/* Promo za 1.3 (Petar 17. 12., „press-video“: Da), umjesto najave iz listopada. */}
+        <a href="/video/kauc-je-prazan.mp4" download="LAKAT 1.3 Kauč je prazan.mp4" className="grid gap-2 rounded-2xl border border-line bg-surface p-5 hover:border-[#3f3f46]">
+          <b className="font-display text-[24px] leading-none font-normal uppercase">Kauč je prazan · 0:32</b>
+          <span className="text-[14px] text-muted">Promo za 1.3, video 9:16, MP4. Preuzmi.</span>
         </a>
         <a href="/img/krigla/puna.webp" download className="grid grid-cols-[64px_1fr] items-center gap-4 rounded-2xl border border-line bg-surface p-5 hover:border-[#3f3f46]">
           <img src="/img/krigla/puna.webp" alt="Krigla" width={64} height={64} className="size-16 object-contain" />

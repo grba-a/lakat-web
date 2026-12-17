@@ -20,7 +20,7 @@ export default function PrivatnostPage() {
   return (
     <PravnaStranica
       naslov="Pravila privatnosti"
-      verzija="Verzija 11 · 15. 12. 2026. (iOS 1.3: Imenik, Faca, Pajdaš je blizu, slike rundi 72 sata, misije, rekorderi)"
+      verzija="Verzija 11 · 15. 12. 2026. (iOS 1.3: Imenik, Faca, Pajdaš je blizu, slike rundi 72 sata, misije, rekorderi) · dopuna 17. 12. 2026. (točka 9: lista čekanja bez imena i kvarta)"
       sazetak={[
         "Tvoje runde, slike i lokaciju vide samo tvoji prihvaćeni pajdaši. Iznimka je runda koju sam staviš „Javno u blizini”.",
         "Ne prodajemo ti podatke. Nema reklama, nema praćenja po drugim appovima.",
@@ -287,21 +287,23 @@ export default function PrivatnostPage() {
         </p>
       </Odjeljak>
 
-      {/* Lista čekanja (Petar q9, pregledao 2026-10-05). */}
+      {/* Lista čekanja (Petar q9, pregledao 2026-10-05; nakon lansiranja skraćeno 2026-12-17: nema više imena ni kvarta). */}
       <Odjeljak broj="9" naslov="Lista čekanja i ova stranica">
-        <p>Kad se na laktarenje.com upišeš na listu čekanja, spremamo:</p>
+        <p>Kad se na laktarenje.com upišeš na listu čekanja (danas samo za Android), spremamo:</p>
         <Popis
           stavke={[
             "tvoj e-mail,",
             "je li ti mobitel iPhone ili Android,",
             "odakle si došao na stranicu (npr. Instagram ili link koji ti je poslao pajdaš, i čiji je to link),",
-            "ako ih upišeš: grad, kvart i ime koje želiš rezervirati u aplikaciji,",
             "vrijeme upisa i potvrde.",
           ]}
         />
         <p>
-          <b>Zašto:</b> da ti pošaljemo mail za potvrdu i jedan mail kad LAKAT izađe (ako imaš Android, kad izađe Android
-          verzija). Grad i kvart koristimo samo za poredak kvartova na stranici, gdje se vidi samo kvart, nikad ti.
+          Upisi prije lansiranja (1. 12. 2026.) mogli su sadržavati i grad, kvart i ime rezervirano za aplikaciju. Ta polja
+          više ne skupljamo, a stari upisi brišu se po istom pravilu kao i ostatak liste (vidi „Koliko dugo”).
+        </p>
+        <p>
+          <b>Zašto:</b> da ti pošaljemo mail za potvrdu i jedan mail kad LAKAT izađe na Android.
         </p>
         <p>
           <b>Osnova:</b> tvoja privola (čl. 6. st. 1. t. a GDPR-a). Povlačiš je kad hoćeš, linkom za odjavu u mailu ili mailom
@@ -314,18 +316,16 @@ export default function PrivatnostPage() {
         </p>
         <p>
           <b>Koliko dugo:</b> do 60 dana nakon što ti pošaljemo zadnji najavljeni mail, ili dok ne povučeš privolu. Ako se
-          registriraš u aplikaciji, rezervirano ime prelazi na tvoj račun, a upis na listi se briše.
+          registriraš u aplikaciji, rezervirano ime iz starog upisa prelazi na tvoj račun, a upis na listi se briše.
         </p>
         <p>
           <b>Na ovoj stranici:</b> posjete brojimo preko Vercel Web Analyticsa i svog zbirnog brojača (vidi „Web” u točki 2),
           bez kolačića i bez praćenja po drugim stranicama.
-          Kad potvrdiš mail, postavimo kolačić lakat_upis na 30 dana, samo da ti možemo spremiti grad i kvart bez nove prijave.
-          Postavke zvuka, tvoj rekord u igri i lov na Krigle pamti samo tvoj preglednik i ne šalju se nama.
+          Postavke zvuka, tvoj link za pozivanje i to jesi li se već upisao na listu pamti samo tvoj preglednik i ne šalje se nama.
         </p>
         <p>
-          <b>Ljestvica igre:</b> ako se sam upišeš na ljestvicu dana, spremamo nadimak koji upišeš, rezultat i dan. Nadimak i
-          rezultat vide svi na stranici. Da nitko ne zatrpa ljestvicu, jedan dan čuvamo i šifrirani otisak tvoje IP adrese (ne samu
-          adresu). Osnova je tvoja privola (upis je dobrovoljan), a upis brišemo nakon 30 dana ili ranije, na zahtjev mailom.
+          <b>Ljestvica igre:</b> igre na stranici više nema (od 1. 12. 2026.). Dok je bila, za ljestvicu dana spremali smo nadimak
+          koji si upisao, rezultat, dan i šifrirani otisak IP adrese. Svi ti upisi su obrisani.
         </p>
       </Odjeljak>
 

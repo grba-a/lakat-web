@@ -378,7 +378,7 @@ export function Waitlist({ prefix = "", android: androidLive = false, firstRef, 
     <div className="grid gap-2 text-[13px] leading-snug text-muted text-pretty">
       {!gotovo && (
         <p>
-          {android ? "Android stiže kasnije. Javim ti kad stigne. " : null}
+          {android ? "Android je u zatvorenom testu. Javim ti kad izađe za sve. " : null}
           <button
             type="button"
             aria-pressed={android}

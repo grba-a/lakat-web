@@ -3,6 +3,7 @@
 //   BREVO_API_KEY, BREVO_LIST_ID, BREVO_DOI_TEMPLATE_ID, (opcionalno) BREVO_DOI_REDIRECT
 //   BREVO_ATTRS=1 kad u Brevu postoje atributi PLATFORMA i IZVOR (w20, w24); bez toga ih ne šaljemo.
 import { GRADOVI } from "@/lib/gradovi";
+import { isLive } from "@/lib/launch";
 import { dbReady, imeSlobodno, mailReady, posaljiPotvrdu, upis } from "@/lib/lista";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -31,10 +32,12 @@ export async function POST(request) {
   if (dbReady() && mailReady()) {
     const platforma = body?.platforma === "android" ? "android" : "iphone";
     const izvor = clean(body?.izvor || "direkt", 40).replace(/[^a-z0-9-]/gi, "") || "direkt";
-    const grad = GRADOVI.includes(body?.grad) ? body.grad : null;
-    const kvart = clean(body?.kvart, 40) || null;
+    // Nakon lansiranja lista je samo za Android: imena, grada i kvarta više nema (privatnost §9, 17. 12.).
+    const prije = !isLive();
+    const grad = prije && GRADOVI.includes(body?.grad) ? body.grad : null;
+    const kvart = (prije && clean(body?.kvart, 40)) || null;
     const pozvao = /^[A-Z2-9]{6}$/.test(body?.pozvao || "") ? body.pozvao : null;
-    let ime = clean(body?.ime, 20).toLowerCase() || null;
+    let ime = (prije && clean(body?.ime, 20).toLowerCase()) || null;
     if (ime && !/^[a-z0-9_.]{3,20}$/.test(ime)) {
       return Response.json({ poruka: "Ime: 3 do 20 slova, brojki, točka ili donja crta." }, { status: 400 });
     }

@@ -1,10 +1,13 @@
 import { cookies } from "next/headers";
 import { GRADOVI } from "@/lib/gradovi";
+import { isLive } from "@/lib/launch";
 import { dbReady, postaviKvart } from "@/lib/lista";
 
 // Grad i kvart nakon potvrde maila (j-kvart-poslije, forma-dva-koraka). Nije obavezno.
 // Tko je tko zna samo kolačić postavljen u /potvrdi (token iz maila), nikad ref kod iz javnog linka.
 export async function POST(request) {
+  // Nakon lansiranja kvartova više nema (privatnost §9, 17. 12.).
+  if (isLive()) return Response.json({ poruka: "Kvartova više nema." }, { status: 410 });
   if (!dbReady()) return Response.json({ poruka: "Lista još nije spojena." }, { status: 503 });
   const token = (await cookies()).get("lakat_upis")?.value;
   if (!token) return Response.json({ poruka: "Otvori link iz maila pa probaj opet." }, { status: 401 });

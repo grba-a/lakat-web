@@ -2,9 +2,9 @@ import Link from "next/link";
 import { AppStoreBadge } from "@/components/app-store-badge";
 import { Stranica } from "@/components/stranica";
 import { faqZa } from "@/lib/faq";
-import { FEATURES, JOS, JOS_11, TURA_11, jos12Sad, jos13Sad } from "@/lib/features";
+import { STO_RADI, jos13Sad } from "@/lib/features";
 import { faqGraf, mrvice } from "@/lib/jsonld";
-import { APP_STORE, LAKAT_11, LAKAT_12, LAKAT_13, isLive, isPreorder } from "@/lib/launch";
+import { APP_STORE, LAKAT_13, isLive, isPreorder } from "@/lib/launch";
 import { KAD, MREZE, ODLOMAK, kadSad } from "@/lib/opis";
 import { jsonLd, stranica } from "@/lib/seo";
 
@@ -50,14 +50,14 @@ export default function StoJeLakat() {
 
       <Blok naslov="Što radi">
         <dl className="grid gap-4">
-          {[...FEATURES, ...JOS].map((f) => (
+          {STO_RADI.map((f) => (
             <div key={f.id} className="grid gap-1">
               <dt className="font-semibold text-fg">{f.name}</dt>
               <dd>{f.line}</dd>
             </div>
           ))}
         </dl>
-        {/* 1.3 (Petar 15. 12.): novosti iz 1.3 iznad 1.2. */}
+        {/* 1.3 (Petar 15. 12.); 1.1 i 1.2 maknuti 17. 12. (ploča brenda), ostaje jedan popis „Što radi“. */}
         {LAKAT_13 && (
           <>
             <h3 id="novo-13" className="scroll-mt-24 pt-4 font-display text-[22px] leading-none text-fg uppercase">
@@ -73,39 +73,7 @@ export default function StoJeLakat() {
             </dl>
           </>
         )}
-        {/* 1.2 (Petar 2. 12.): novosti iz 1.2 iznad 1.1, samo kad je 1.2 pušten. */}
-        {LAKAT_12 && (
-          <>
-            <h3 id="novo-12" className="scroll-mt-24 pt-4 font-display text-[22px] leading-none text-fg uppercase">
-              Novo u 1.2<span className="text-accent">.</span>
-            </h3>
-            <dl className="grid gap-4">
-              {jos12Sad().map((f) => (
-                <div key={f.id} className="grid gap-1">
-                  <dt className="font-semibold text-fg">{f.name}</dt>
-                  <dd>{f.line}</dd>
-                </div>
-              ))}
-            </dl>
-          </>
-        )}
-        {/* 1.1 (kartica „stojelakat“): novosti iz 1.1, samo kad je 1.1 upaljen. */}
-        {LAKAT_11 && (
-          <>
-            <h3 className="pt-4 font-display text-[22px] leading-none text-fg uppercase">
-              Novo u 1.1 i 1.1.1<span className="text-accent">.</span>
-            </h3>
-            <dl className="grid gap-4">
-              {[...TURA_11, ...JOS_11].map((f) => (
-                <div key={f.id} className="grid gap-1">
-                  <dt className="font-semibold text-fg">{f.name}</dt>
-                  <dd>{f.line}</dd>
-                </div>
-              ))}
-            </dl>
-          </>
-        )}
-      </Blok>
+        </Blok>
 
       <Blok naslov="Tko te vidi">
         <p>Runde, fotke i gdje si vide samo pajdaši koje prihvatiš. To provodi baza, ne samo aplikacija.</p>

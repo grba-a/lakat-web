@@ -18,6 +18,7 @@ export const ODJELJCI = [
   ["angazman", "Angažman", "><", "korisnici"],
   ["igre", "Igre", "[+]", "aktivnost"],
   ["push", "Push", ">>", "aktivnost"],
+  ["novo13", "Iz 1.3", "[3]", "aktivnost"],
   ["kafici", "Kafići", "[_]", "aktivnost"],
   ["instagram", "Instagram", "[@]", "aktivnost"],
   ["sustav", "Sustav", "</>", "tehnika"],
@@ -40,7 +41,7 @@ const IGRE = {
   kula: "Kula",
   burek_u_cetiri: "Pekara",
   gajba: "Gajba",
-  do_krigle: "Spoji",
+  do_krigle: "Spoji (ugašena)",
   pikado: "Pikado",
 };
 const PUSH = {
@@ -55,6 +56,18 @@ const PUSH = {
   lakat: "Lakat",
   pokazi: "Pokaži",
   fomo: "Fomo",
+  // Vrste iz servera 1.2 i 1.3 (notifyUser u lakat-pwa-1-3, provjereno 17. 12.); bez njih se poslani pushevi u bazi jesu brojali, ali se ovdje nisu prikazivali.
+  saziv: "Saziv",
+  sustize: "Sustiže",
+  streak: "Niz",
+  blizu: "Pajdaš je blizu",
+  izazov: "Izazov",
+  dvoboj: "Dvoboj",
+  quest: "Misija",
+  papucar: "Papučar",
+  potjernica: "Potjernica",
+  prsten: "Prsten",
+  prvi_tjedan: "Prvi tjedan",
 };
 const ULAZI = { ikona: "Ikona", push: "Push", link: "Link" };
 const RADNJE = { app: "Otvorio app", runda: "Objavio rundu", igra: "Igrao", reakcija: "Reagirao", komentar: "Komentirao" };
@@ -336,6 +349,35 @@ export function Igre({ p }) {
       <Kartica id="igre-tablica" naslov="Po igri">
         <Tablica naziv="igre" stupci={["Igra", "Partije", "Prije", "Igrača"]} redovi={redovi} />
       </Kartica>
+    </Odjeljak>
+  );
+}
+
+// Značajke iz 1.3 (Petar 17. 12., „admin-13“): koliko se koristi ono što je 1.3 donio. null = manje od 3 ljudi.
+const MISIJE = { runda_ponoc: "Runda do ponoći", laktanje: "Laktanje", igra_dana: "Igra dana", krigla: "Runda na 2 različita mjesta" };
+const m3 = (v) => (v == null ? "< 3" : v);
+export function Novo13({ z }) {
+  if (!z?.podaci) {
+    return (
+      <Odjeljak id="novo13" naslov="Iz 1.3." pod={z?.greska ?? "Nema podataka."} />
+    );
+  }
+  const d = z.podaci;
+  const mis = (d.misije ?? []).map((x) => ({ k: MISIJE[x.misija] ?? x.misija, v: x.puta ?? null, n: x.ljudi == null ? null : `${x.ljudi} ljudi` }));
+  return (
+    <Odjeljak id="novo13" naslov="Iz 1.3." pod={`Zadnjih ${d.dana} dana, osim Pajdaš je blizu i Face, koji žive samo jedan dan pa su za danas. Bez testnih računa. „< 3“ znači manje od troje ljudi, pa se broj ne prikazuje.`}>
+      <Plocice stupaca={4}>
+        <Plocica i={0} oznaka="Imenik: sinkronizirali" vrijednost={m3(d.imenik?.sinkro_ljudi)} ispod={`spremljen broj: ${m3(d.imenik?.s_brojem)} · imaju obostrani par: ${m3(d.imenik?.nasli)}`} mala />
+        <Plocica i={1} oznaka="Pajdaš je blizu: parova danas" vrijednost={m3(d.blizu?.parova)} ispod={`ljudi: ${m3(d.blizu?.ljudi)} · ugasili javljanje: ${m3(d.blizu?.ugasili)}`} mala />
+        <Plocica i={2} oznaka="Faca: slika danas" vrijednost={m3(d.faca?.facki)} ispod={`ljudi: ${m3(d.faca?.ljudi)}`} mala />
+        <Plocica i={3} oznaka="Izazovi poslani" vrijednost={m3(d.izazovi?.poslano)} ispod={`odgovoreno: ${m3(d.izazovi?.odgovoreno)} · izazivača: ${m3(d.izazovi?.ljudi)}`} mala />
+        <Plocica i={4} oznaka="Pikado dvoboji" vrijednost={m3(d.dvoboji?.pocetih)} ispod={`odigrano do kraja: ${m3(d.dvoboji?.odigranih)} · ljudi: ${m3(d.dvoboji?.ljudi)}`} mala />
+      </Plocice>
+      {mis.length > 0 && (
+        <Kartica id="misije" naslov="Misije" pod="Koliko je puta svaka misija pokupljena.">
+          <Trake redovi={mis} />
+        </Kartica>
+      )}
     </Odjeljak>
   );
 }
