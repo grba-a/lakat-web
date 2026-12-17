@@ -10,9 +10,9 @@ const PROMJENA_12 = new Set(["", "/sto-je-lakat", "/uvjeti"]);
 const WEB_8_12 = "2026-12-08";
 
 const IZMJENA = {
-  "": "2026-12-15",
-  "/sto-je-lakat": "2026-12-15",
-  "/press": "2026-12-02",
+  "": "2026-12-17",
+  "/sto-je-lakat": "2026-12-17",
+  "/press": "2026-12-17",
   "/privatnost": "2026-12-15",
   "/obrisi-racun": "2026-12-09",
   "/sigurnost-djece": "2026-12-10",

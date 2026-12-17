@@ -24,16 +24,15 @@ const POZE = [
   ["duh", "Krigla kao duh"],
 ];
 
-// Ekrani s App Storea 1.1 (lakat-appstore-video/slike/out-2211, 1320×2868); naslovi su s istih slika (Petar 28. 11.: /press
-// osvježen prije maila medijima, stari ekrani iz simulatora i popis funkcija iz listopada maknuti).
+// Ekrani s App Storea 1.3 (15. 12., ~/Desktop/nove-slike-asc/gotovo, 1320×2868); naslovi su s istih slika, istim redom kao u trgovini.
 const SLIKE = [
   ["Sad ili nikad", "Zazvoni svima odjednom. Dvije minute."],
-  ["Nazdravi", "Krigla umjesto lajka."],
   ["Tko je vani?", "Pajdaši na karti. Uživo, ne jučer."],
-  ["Osam igara", "Igra dana, jedan pokušaj za sve."],
-  ["Prvak igre", "Rekord vidi cijeli LAKAT."],
-  ["Zovi narod", "Mjesto i vrijeme. Pajdaši kažu Stižem."],
-  ["Krigla te zeza", "Pajdaš koji nikad ne šuti."],
+  ["Pikado", "Baci strelice. Izazovi pajdaša."],
+  ["Na rekord", "Osam igara. Igra dana, jedan pokušaj za sve."],
+  ["Nazdravi", "Krigla umjesto lajka."],
+  ["Rekorderi", "Najbolji u svakoj igri."],
+  ["Obuci Kriglu", "Dućan. Plaćaš aurom, ne novcem."],
 ];
 
 // Pisali su o nama (Petar 1. 12., DuList 2. 12. dodan 2. 12.): naslovi doslovno (og:title), datumi provjereni na stranicama. Najnovije prvo.

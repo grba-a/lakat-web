@@ -44,7 +44,7 @@ export default async function Izazov({ params, searchParams }) {
         {z.od} ima {z.broj}
         <span className="text-accent">.</span>
       </h1>
-      <KriglaTyping size={72} text="Sruši to. Jedan prst, bez kraja, na rekord. I na WC-u se broji." />
+      <KriglaTyping size={72} text="Sruši to. Iz prvog pokušaja. I na WC-u se broji." />
       <a
         href={app}
         className="inline-flex min-h-[56px] items-center justify-center rounded-full bg-accent px-6 text-[17px] font-bold text-[#052e16]"

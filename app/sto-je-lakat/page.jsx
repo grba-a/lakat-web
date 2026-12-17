@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = stranica({
   naslov: "Što je LAKAT · aplikacija za druženje s ekipom",
-  opis: "Što je LAKAT: aplikacija za druženje s ekipom. Funkcije, tko te vidi, kad izlazi i tko stoji iza.",
+  opis: "Što je LAKAT: aplikacija za druženje s ekipom. Funkcije, tko te vidi, gdje ga skinuti i tko stoji iza.",
   put: "/sto-je-lakat",
 });
 

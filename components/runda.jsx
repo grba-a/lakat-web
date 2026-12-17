@@ -18,14 +18,15 @@ import { APP_STORE, LAKAT_12, LAKAT_13, docekDolazi, isLive, isPreorder, nowMs, 
 // jedno pitanje, jedan gumb, proizvod u pokretu. Krigla izviruje sa strane dok skrolaš.
 // Hero je samo CSS (pravilo: GSAP na naslovu košta 5 s LCP-a na mobitelu).
 
+// Slike s App Storea 1.3 (15. 12., ~/Desktop/nove-slike-asc/gotovo), istim redom kao u trgovini.
 const SLIKE = [
   ["lakat-1", "Sad ili nikad. Zazvoni svima odjednom."],
-  ["lakat-3", "Tko je vani? Pajdaši na karti."],
-  ["lakat-6", "Zovi narod. Pajdaši kažu Stižem."],
-  ["lakat-2", "Nazdravi. Krigla umjesto lajka."],
-  ["lakat-4", "Osam igara. Igra dana."],
-  ["lakat-5", "Prvak igre. Rekord vidi cijeli LAKAT."],
-  ["lakat-7", "Krigla te zeza."],
+  ["lakat-2", "Tko je vani? Pajdaši na karti."],
+  ["lakat-3", "Pikado. Baci strelice, izazovi pajdaša."],
+  ["lakat-4", "Na rekord. Osam igara, igra dana."],
+  ["lakat-5", "Nazdravi. Krigla umjesto lajka."],
+  ["lakat-6", "Rekorderi. Najbolji u svakoj igri."],
+  ["lakat-7", "Obuci Kriglu. Plaćaš aurom, ne novcem."],
 ];
 
 const PAJDASI = ["mase", "psst", "puna", "sok"];
