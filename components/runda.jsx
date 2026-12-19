@@ -201,8 +201,8 @@ export function Runda() {
           <p className="mt-3 max-w-[34ch] text-[17px] leading-snug text-soft text-pretty">Zazvoni svima odjednom. Dvije minute.</p>
           </div>
           <ul tabIndex={0} className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-4 md:scroll-px-[max(2rem,calc((100%-80rem)/2+2rem))] md:px-[max(2rem,calc((100%-80rem)/2+2rem))] lg:scroll-px-[max(3rem,calc((100%-80rem)/2+3rem))] lg:px-[max(3rem,calc((100%-80rem)/2+3rem))] md:gap-5 outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-scrollbar]:hidden" aria-label="Ekrani aplikacije, pomakni vodoravno">
-            {/* Vrpca kreće od druge slike (Petar 8. 12.): prva ponavlja naslov iznad. */}
-            {SLIKE.slice(1).map(([s, alt]) => (
+            {/* Sve slike s App Storea, kao na /press (Petar 19. 12.; do tada je vrpca preskakala „Sad ili nikad“). */}
+            {SLIKE.map(([s, alt]) => (
               <li key={s} className="w-[min(72vw,300px)] shrink-0 snap-start md:w-[300px] lg:w-[320px]">
                 <img
                   src={`/img/appstore/${s}-400.webp`}
