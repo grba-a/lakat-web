@@ -3,6 +3,7 @@
 import { Kartica, Plocica, Plocice, Trake, broj, datum } from "./ui";
 import { GrafPoDanu, IGRE, Promjena, Uzbune } from "./odjeljci";
 import { Tablica } from "./tablica";
+import { LinkoviKartica } from "./linkovi";
 
 export const STANJA = {
   PREORDER_READY_FOR_SALE: "Prednarudžba",
@@ -177,6 +178,7 @@ export function Rast({ p, nz, mjera, asc, izvori, od, oznaka }) {
             <p className="mono text-[11px] normal-case text-[color:var(--a-mute)]">Još nema posjeta s oznakom izvora.</p>
           )}
         </Kartica>
+        <LinkoviKartica web={web} />
       </div>
     </Blok>
   );

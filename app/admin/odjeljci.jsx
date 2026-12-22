@@ -3,6 +3,7 @@
 import { Kartica, Naslov, Plocica, Plocice, Stupci, Trake, broj, datum, posto, vrijeme } from "./ui";
 import { mb } from "@/lib/upozorenja";
 import { Tablica } from "./tablica";
+import { LinkoviKartica } from "./linkovi";
 import { Vrijeme } from "./vrijeme";
 
 export { IGRE, PUSH };
@@ -235,6 +236,7 @@ export function Rast({ p, izvori, odIzvora }) {
         <Kartica id="lijevak-app" naslov="Lijevak · aplikacija" pod="Novi profili iz ovog razdoblja: koliko ih je objavilo prvu rundu i dobilo prvog pajdaša.">
           <Lijevak koraci={[["Registracija", l.registracija ?? 0], ["Prva runda", l.prva_runda ?? 0], ["Prvi pajdaš", l.prvi_pajdas ?? 0]]} />
         </Kartica>
+        <LinkoviKartica web={web} />
       </div>
       <div className="grid gap-3 xl:grid-cols-12">
         <div className="min-w-0 xl:col-span-7">

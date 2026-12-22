@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { jednom, korak } from "@/lib/korak";
 
 // Ponoć 31. 12. po zagrebačkom vremenu (CET = UTC+1), kad Krigla zvoni svima (In-App Event Doček s Kriglom).
 const PONOC = Date.UTC(2026, 11, 31, 23, 0, 0);
@@ -62,11 +63,27 @@ export function Dijeli({ url, className = "" }) {
     } catch {}
   };
   return (
-    <button type="button" onClick={dijeli} aria-label="Podijeli linkove" className={className}>
+    <button type="button" onClick={dijeli} data-lk="dijeli" aria-label="Podijeli linkove" className={className}>
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M12 15V3M7.5 7.5 12 3l4.5 4.5" />
         <path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12" />
       </svg>
     </button>
   );
+}
+
+// Mjerenje /linkovi za /admin (Petar 22. 12.), u istoj anonimnoj tablici web_koraci (samo brojač po danu):
+// „linkovi“ jednom po posjetu, s izvorom iz Instagramova UTM-a (ig-linkinbio) ili preglednika,
+// i „linkovi_<pločica>“ za svaki dodir (web, app_store, docek, sto_je_lakat, press, mreže, dijeli).
+export function MjeriLinkove() {
+  useEffect(() => {
+    jednom("linkovi");
+    const klik = (e) => {
+      const id = e.target instanceof Element ? e.target.closest("[data-lk]")?.getAttribute("data-lk") : null;
+      if (id && /^[a-z_]{2,20}$/.test(id)) korak(`linkovi_${id}`);
+    };
+    document.addEventListener("click", klik, { capture: true });
+    return () => document.removeEventListener("click", klik, { capture: true });
+  }, []);
+  return null;
 }

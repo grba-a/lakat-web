@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { jednom, korak } from "@/lib/korak";
+import { source } from "@/lib/share";
 
 // Petar 2. 12.: svaki klik na App Store (badge, sticky, roleta, QR, /press, /z…) ide u web_koraci kao „app_store“
 // s izvorom posjeta, da admin vidi koji izvor stvarno šalje ljude na App Store. Jedan slušač za cijeli web.
@@ -11,6 +12,9 @@ export function KlikAppStore() {
   // Po putanji, ne jednom na mount: logo s podstranice ide na „/“ bez novog layouta (Codex 8. 12.).
   const put = usePathname();
   useEffect(() => {
+    // Izvor (src / utm_*) se sprema pri dolasku na svaku stranicu, ne tek pri prvom koraku: inače /linkovi → /press?utm…
+    // → logo na početnu izgubi „linkovi-press“ prije nego išta pošalje (Codex 22. 12.).
+    if (!put.startsWith("/admin")) source();
     if (put === "/") jednom("posjet");
   }, [put]);
   useEffect(() => {

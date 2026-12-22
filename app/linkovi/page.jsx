@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Instrument_Serif } from "next/font/google";
-import { Dijeli, Odbrojavanje } from "@/components/linkovi";
+import { Dijeli, MjeriLinkove, Odbrojavanje } from "@/components/linkovi";
 import { docekDolazi, nowMs, storeLink } from "@/lib/launch";
 import { MREZE } from "@/lib/opis";
 import { stranica } from "@/lib/seo";
@@ -22,6 +22,11 @@ export const metadata = stranica({
 export const dynamic = "force-dynamic";
 
 const APP_STORE_HR = "https://apps.apple.com/hr/app/lakat/id6823792924";
+
+// UTM na pločicama koje vode na naš web (Petar 22. 12.): lib/share.js source() od utm_source + utm_content
+// složi izvor „linkovi-web“, „linkovi-docek“…, pa ih /admin vidi u „Odakle dolaze“. Mreže i App Store ne dobivaju UTM
+// (Instagram, TikTok… ga ne čitaju; App Store već ima ct=web-linkovi), nego se broje klikom (MjeriLinkove).
+const utm = (put, sadrzaj, sidro = "") => `${put}?utm_source=linkovi&utm_medium=linktree&utm_content=${sadrzaj}${sidro}`;
 
 // Znakovi mreža u bojama brendova, okrugli (kao Ulaznice u prijedlozima). Ista ikona kao MrezaIkona u mreze.jsx.
 const ZNAK = {
@@ -77,10 +82,11 @@ export default function Linkovi() {
 
   return (
     <main className={`${s.stranica} min-h-dvh`}>
+      <MjeriLinkove />
       <div className="relative mx-auto flex w-full max-w-[430px] flex-col gap-[22px] px-4 pt-7 pb-10">
         <Dijeli url="https://laktarenje.com/linkovi" className={`${s.tap} absolute top-4 right-3.5 z-10 grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-surface-2/85 text-soft`} />
 
-        <header className={`${s.ulaz} ${kartica} relative mt-32 flex flex-col items-center gap-1 rounded-[28px] bg-surface px-5 pt-[30px] pb-6 text-center`}>
+        <header className={`${s.ulaz} ${kartica} relative mt-40 flex flex-col items-center gap-1 rounded-[28px] bg-surface px-5 pt-[30px] pb-6 text-center`}>
           <span aria-hidden="true" className={`${s.disanje} pointer-events-none absolute top-[-120px] left-1/2 -ml-[150px] h-[220px] w-[300px]`} style={{ background: "radial-gradient(closest-side, rgb(74 222 128 / 0.24), rgb(74 222 128 / 0))" }} />
           {/* Kutija završava 8 px ispod ruba: ravno dno krigle stoji na rubu, preko njega prelaze samo prsti. */}
           <span className={`${s.rez} absolute top-[-170px] left-1/2 -ml-[130px] flex h-[178px] w-[260px] items-end justify-center`}>
@@ -99,6 +105,7 @@ export default function Linkovi() {
               <a
                 key={m.id}
                 href={m.href}
+                data-lk={m.id}
                 aria-label={m.ime}
                 className={`${s.tap} ${s.pop} grid size-[50px] place-items-center rounded-full text-white shadow-[0_8px_18px_rgb(0_0_0/0.35)] ${ZNAK[m.id].rub ? "box-border border border-line" : ""}`}
                 style={{ background: ZNAK[m.id].bg, animationDelay: `${0.55 + i * 0.08}s` }}
@@ -110,7 +117,7 @@ export default function Linkovi() {
         </header>
 
         <div className="grid grid-cols-2 gap-2.5">
-          <a href="https://laktarenje.com" className={`${s.ulaz} ${s.tap} ${kartica} relative col-span-2 block aspect-[358/168] overflow-hidden rounded-3xl bg-[#0f1a2b] [container-type:inline-size]`} style={{ animationDelay: ".08s" }}>
+          <a href={utm("/", "web")} data-lk="web" className={`${s.ulaz} ${s.tap} ${kartica} relative col-span-2 block aspect-[358/168] overflow-hidden rounded-3xl bg-[#0f1a2b] [container-type:inline-size]`} style={{ animationDelay: ".08s" }}>
             <img src="/img/scr-karta.webp" alt="" aria-hidden="true" width={560} height={1152} loading="lazy" className="absolute top-[-41.96cqw] left-0 h-auto w-full max-w-none" />
             <span aria-hidden="true" className={`${s.puls} absolute top-[calc(30.36cqw-16px)] left-[calc(69.64cqw-16px)] box-border size-8 rounded-full border-2 border-accent`} />
             <span aria-hidden="true" className={`${s.puls2} absolute top-[calc(30.36cqw-16px)] left-[calc(69.64cqw-16px)] box-border size-8 rounded-full border-2 border-accent`} />
@@ -130,7 +137,7 @@ export default function Linkovi() {
             </span>
           </a>
 
-          <a href={appStore} className={`${s.ulaz} ${s.tap} relative row-span-2 flex min-h-[316px] flex-col overflow-hidden rounded-3xl bg-accent p-4 text-bg`} style={{ animationDelay: ".14s" }}>
+          <a href={appStore} data-lk="app_store" className={`${s.ulaz} ${s.tap} relative row-span-2 flex min-h-[316px] flex-col overflow-hidden rounded-3xl bg-accent p-4 text-bg`} style={{ animationDelay: ".14s" }}>
             <span className="text-[12px] font-bold tracking-[0.16em]">IPHONE</span>
             <span className="mt-2 font-display text-[38px] leading-[0.9]">
               SKINI
@@ -159,7 +166,7 @@ export default function Linkovi() {
             <span className="text-[13px] leading-snug text-muted">Na Google Playu, čim izađe.</span>
           </div>
 
-          <Link href="/sto-je-lakat" className={`${s.ulaz} ${s.tap} relative box-border flex min-h-[153px] flex-col overflow-hidden rounded-3xl bg-amber p-4 text-[#151518]`} style={{ animationDelay: ".26s" }}>
+          <Link href={utm("/sto-je-lakat", "sto-je-lakat")} data-lk="sto_je_lakat" className={`${s.ulaz} ${s.tap} relative box-border flex min-h-[153px] flex-col overflow-hidden rounded-3xl bg-amber p-4 text-[#151518]`} style={{ animationDelay: ".26s" }}>
             <span className="relative font-display text-[26px] leading-[0.95]">
               ŠTO JE
               <br />
@@ -170,7 +177,7 @@ export default function Linkovi() {
           </Link>
 
           {docek && (
-            <Link href="/#docek" className={`${s.ulaz} ${s.tap} ${kartica} col-span-2 flex min-h-[196px] items-stretch overflow-hidden rounded-3xl bg-surface`} style={{ animationDelay: ".32s" }}>
+            <Link href={utm("/", "docek", "#docek")} data-lk="docek" className={`${s.ulaz} ${s.tap} ${kartica} col-span-2 flex min-h-[196px] items-stretch overflow-hidden rounded-3xl bg-surface`} style={{ animationDelay: ".32s" }}>
               <span className="flex min-w-0 flex-1 flex-col gap-2 p-4">
                 <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.16em] text-soft">
                   <span className={`${s.treperiSporo} size-[7px] rounded-full bg-amber`} />
@@ -186,7 +193,7 @@ export default function Linkovi() {
             </Link>
           )}
 
-          <Link href="/press" className={`${s.ulaz} ${s.tap} col-span-2 flex min-h-16 items-center gap-3 rounded-[20px] border border-line bg-surface py-0 pr-4 pl-3`} style={{ animationDelay: ".38s" }}>
+          <Link href={utm("/press", "press")} data-lk="press" className={`${s.ulaz} ${s.tap} col-span-2 flex min-h-16 items-center gap-3 rounded-[20px] border border-line bg-surface py-0 pr-4 pl-3`} style={{ animationDelay: ".38s" }}>
             <span className="box-border grid size-10 flex-none place-items-center rounded-xl border border-line bg-surface-2 text-fg">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 5.5h12.5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
