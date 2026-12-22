@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Stranica } from "@/components/stranica";
 import { KriglaSays } from "@/components/brand";
-import { APP_STORE, isLive, isPreorder } from "@/lib/launch";
+import { APP_STORE, isLive, isPreorder, storeLink } from "@/lib/launch";
 import { cinjenice, tekstEn, tekstHr } from "@/lib/press-tekst";
 import { mrvice } from "@/lib/jsonld";
 import { KAD, MREZE, ODLOMAK, kadSad } from "@/lib/opis";
@@ -89,7 +89,7 @@ export default function Press() {
           <p>{KAD[kadSad(live, preorder)]}</p>
           {(live || preorder) && APP_STORE ? (
             <p>
-              <a href={APP_STORE} target="_blank" rel="noopener" className="inline-flex min-h-[48px] items-center rounded-full bg-accent px-5 text-[15px] font-bold text-black">
+              <a href={storeLink("web-press")} target="_blank" rel="noopener" className="inline-flex min-h-[48px] items-center rounded-full bg-accent px-5 text-[15px] font-bold text-black">
                 {live ? "LAKAT na App Storeu" : "Prednaruči na App Storeu"}
               </a>
             </p>
