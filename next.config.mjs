@@ -36,7 +36,11 @@ const nextConfig = {
   async redirects() {
     const stare = ["/login", "/register", "/welcome", "/uskoro", "/mapa", "/rang", "/igre", "/liga", "/upute", "/profil/:path*", "/profil", "/korisnik/:path*", "/i/:path*"];
     // TestFlight link NIKAD na webu (Petar 6. 11.): testeri ga dobiju isključivo u WhatsApp grupi „LAKAT testeri".
-    return stare.map((source) => ({ source, destination: "/", permanent: false }));
+    return [
+      ...stare.map((source) => ({ source, destination: "/", permanent: false })),
+      // Linktree za Instagram bio (Petar 22. 12.): /links vodi na /linkovi.
+      { source: "/links", destination: "/linkovi", permanent: true },
+    ];
   },
   async headers() {
     // Novi service worker mora stići odmah, inače stari na instaliranim web appovima čeka 24 h.
