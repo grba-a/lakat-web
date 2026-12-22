@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Instrument_Serif } from "next/font/google";
 import { Dijeli, MjeriLinkove, Odbrojavanje } from "@/components/linkovi";
-import { docekDolazi, nowMs, storeLink } from "@/lib/launch";
+import { ANDROID_PLAY, docekDolazi, nowMs, playLink, storeLink } from "@/lib/launch";
 import { MREZE } from "@/lib/opis";
 import { stranica } from "@/lib/seo";
 import s from "./linkovi.module.css";
@@ -11,12 +11,15 @@ import s from "./linkovi.module.css";
 // Kurzivna rečenica ispod naslova (design system: aside). Učitava se samo na ovoj stranici.
 const serif = Instrument_Serif({ weight: "400", style: "italic", subsets: ["latin", "latin-ext"] });
 
-export const metadata = stranica({
+const meta = stranica({
   naslov: "Linkovi · LAKAT",
   opis: "LAKAT na jednom mjestu: aplikacija, web, Instagram, TikTok, YouTube i Facebook.",
   put: "/linkovi",
   indeks: false,
 });
+// Vlastita slika za dijeljenje (Petar 22. 12., prijedlozi „og-slika“): Krigla preko ruba, kao na stranici.
+const SLIKA_LINKOVI = { url: "/img/linkovi/og-linkovi.jpg", width: 1200, height: 630, alt: "LAKAT. Tko je vani večeras? Krigla viri preko ruba." };
+export const metadata = { ...meta, openGraph: { ...meta.openGraph, images: [SLIKA_LINKOVI] }, twitter: { ...meta.twitter, images: [SLIKA_LINKOVI.url] } };
 
 // Doček traka vrijedi do kraja eventa (docekDolazi), pa se stranica računa pri svakom posjetu, kao početna.
 export const dynamic = "force-dynamic";
@@ -70,6 +73,13 @@ function Ikona({ id }) {
 const Strelica = ({ className = "", size = 20 }) => (
   <svg className={className} viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M7 17L17 7M9 7h8v8" />
+  </svg>
+);
+
+const PlayZnak = () => (
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#8b8b94" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 3.5v17l9.5-8.5z" />
+    <path d="M5 3.5l12 7-2.5 2M5 20.5l12-7-2.5-2" />
   </svg>
 );
 
@@ -154,17 +164,29 @@ export default function Linkovi() {
             <img src="/img/appstore/lakat-1-400.webp" alt="Ekran aplikacije LAKAT" width={400} height={869} loading="lazy" className={`${s.ekran} absolute top-[178px] left-[18px] h-auto w-[150px] rounded-[18px] shadow-[0_18px_34px_rgb(0_0_0/0.45),0_4px_10px_rgb(0_0_0/0.3)]`} />
           </a>
 
-          <div className={`${s.ulaz} box-border flex min-h-[153px] flex-col gap-2 rounded-3xl border-[1.5px] border-dashed border-[#3f3f46] p-4`} style={{ animationDelay: ".2s" }}>
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#8b8b94" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
-              <path d="M5 3.5v17l9.5-8.5z" />
-              <path d="M5 3.5l12 7-2.5 2M5 20.5l12-7-2.5-2" />
-            </svg>
-            <span className="mt-auto text-[12px] font-semibold tracking-[0.16em] text-muted">ANDROID</span>
-            <span className="font-display text-[28px] leading-[0.95]">
-              USKORO<Zelena>.</Zelena>
-            </span>
-            <span className="text-[13px] leading-snug text-muted">Na Google Playu, čim izađe.</span>
-          </div>
+          {/* Android (Petar 22. 12.): ista pločica i boje; kad je na Playu (ANDROID_PLAY), postaje link s UTM-om u referreru. */}
+          {ANDROID_PLAY ? (
+            <a href={playLink("linkovi", "android")} data-lk="android" className={`${s.ulaz} ${s.tap} relative box-border flex min-h-[153px] flex-col gap-2 rounded-3xl border-[1.5px] border-dashed border-[#3f3f46] p-4`} style={{ animationDelay: ".2s" }}>
+              <PlayZnak />
+              <span className="mt-auto text-[12px] font-semibold tracking-[0.16em] text-muted">ANDROID</span>
+              <span className="font-display text-[28px] leading-[0.95]">
+                SKINI<Zelena>.</Zelena>
+              </span>
+              <span className="flex items-center justify-between gap-2 text-[13px] leading-snug text-muted">
+                Na Google Playu.
+                <Strelica className={`${s.strelica} text-fg`} size={18} />
+              </span>
+            </a>
+          ) : (
+            <div className={`${s.ulaz} box-border flex min-h-[153px] flex-col gap-2 rounded-3xl border-[1.5px] border-dashed border-[#3f3f46] p-4`} style={{ animationDelay: ".2s" }}>
+              <PlayZnak />
+              <span className="mt-auto text-[12px] font-semibold tracking-[0.16em] text-muted">ANDROID</span>
+              <span className="font-display text-[28px] leading-[0.95]">
+                USKORO<Zelena>.</Zelena>
+              </span>
+              <span className="text-[13px] leading-snug text-muted">Na Google Playu, čim izađe.</span>
+            </div>
+          )}
 
           <Link href={utm("/sto-je-lakat", "sto-je-lakat")} data-lk="sto_je_lakat" className={`${s.ulaz} ${s.tap} relative box-border flex min-h-[153px] flex-col overflow-hidden rounded-3xl bg-amber p-4 text-[#151518]`} style={{ animationDelay: ".26s" }}>
             <span className="relative font-display text-[26px] leading-[0.95]">

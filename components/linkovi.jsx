@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { jednom, korak } from "@/lib/korak";
+import { source } from "@/lib/share";
 
 // Ponoć 31. 12. po zagrebačkom vremenu (CET = UTC+1), kad Krigla zvoni svima (In-App Event Doček s Kriglom).
 const PONOC = Date.UTC(2026, 11, 31, 23, 0, 0);
@@ -73,10 +74,22 @@ export function Dijeli({ url, className = "" }) {
 }
 
 // Mjerenje /linkovi za /admin (Petar 22. 12.), u istoj anonimnoj tablici web_koraci (samo brojač po danu):
-// „linkovi“ jednom po posjetu, s izvorom iz Instagramova UTM-a (ig-linkinbio) ili preglednika,
+// „linkovi“ i „linkovi_s_<mreža>“ jednom po posjetu (izvor iz UTM-a: ig-linkinbio, tiktok… ili preglednika),
 // i „linkovi_<pločica>“ za svaki dodir (web, app_store, docek, sto_je_lakat, press, mreže, dijeli).
 export function MjeriLinkove() {
   useEffect(() => {
+    // S koje mreže (Petar 22. 12.: čisti bio linkovi; mrežu daju UTM, preglednik ili referrer u source()).
+    // Samo uz prvo otvaranje u sesiji: povratak s /press bi inače dodao „ostalo“ (izvor je tad linkovi-press, Codex).
+    // Bez sessionStoragea jednom() broji svako otvaranje, pa i mreža ide uz svako (zbrojevi se slažu, Codex).
+    let prvo = true;
+    try {
+      prvo = !sessionStorage.getItem("lakat-k-linkovi");
+    } catch {}
+    if (prvo) {
+      const iz = source();
+      const mreza = /^(ig|instagram)/.test(iz) ? "instagram" : /^(tiktok|youtube|facebook)/.exec(iz)?.[1] || "ostalo";
+      korak(`linkovi_s_${mreza}`);
+    }
     jednom("linkovi");
     const klik = (e) => {
       const id = e.target instanceof Element ? e.target.closest("[data-lk]")?.getAttribute("data-lk") : null;
